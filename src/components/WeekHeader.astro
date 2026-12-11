@@ -1,0 +1,97 @@
+---
+interface Props {
+	week: number;
+	phase: string;
+	aim: string;
+	outputs: string[];
+	gate?: string;
+}
+const { week, phase, aim, outputs, gate } = Astro.props;
+---
+
+<section class="week-header not-content">
+	<div class="num" aria-hidden="true">{String(week).padStart(2, '0')}</div>
+	<div class="body">
+		<p class="phase">Week {week} · {phase}</p>
+		<p class="aim">{aim}</p>
+		<p class="leave">You’ll leave with</p>
+		<ul class="outputs">
+			{outputs.map((o) => <li>{o}</li>)}
+		</ul>
+		{gate && <p class="gate">{gate}</p>}
+	</div>
+</section>
+
+<style>
+	.week-header {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 1.5rem;
+		align-items: start;
+		background: var(--ac-teal);
+		color: #ffffff;
+		border-radius: 1.25rem;
+		padding: 1.75rem 2rem;
+		margin: 0.5rem 0 2rem;
+	}
+	.num {
+		font-size: 5rem;
+		font-weight: 900;
+		line-height: 0.9;
+		color: var(--ac-yellow);
+	}
+	.phase {
+		margin: 0;
+		font-size: var(--sl-text-xs);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		opacity: 0.9;
+	}
+	.aim {
+		margin: 0.4rem 0 1rem;
+		font-size: var(--sl-text-lg);
+		font-weight: 700;
+		line-height: 1.35;
+	}
+	.leave {
+		margin: 0 0 0.4rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 800;
+	}
+	.outputs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	.outputs li {
+		background: rgb(255 255 255 / 0.16);
+		border-radius: 999px;
+		padding: 0.25rem 0.85rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		margin: 0;
+	}
+	.gate {
+		display: inline-block;
+		margin: 1rem 0 0;
+		background: var(--ac-yellow);
+		color: #111111;
+		font-weight: 800;
+		font-size: var(--sl-text-sm);
+		border-radius: 999px;
+		padding: 0.3rem 0.9rem;
+	}
+	@media (max-width: 40rem) {
+		.week-header {
+			grid-template-columns: 1fr;
+			padding: 1.5rem;
+		}
+		.num {
+			font-size: 3.5rem;
+		}
+	}
+</style>

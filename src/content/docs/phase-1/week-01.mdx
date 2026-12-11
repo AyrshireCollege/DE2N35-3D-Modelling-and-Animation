@@ -1,0 +1,144 @@
+---
+title: 'Week 1: Studio onboarding'
+description: Find your way around Blender, build the Last Light lantern at real scale, and pick your game.
+sidebar:
+  label: 'Week 1 · Studio onboarding'
+  order: 1
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import WeekHeader from '../../../components/WeekHeader.astro';
+import Figure from '../../../components/Figure.astro';
+import splash from '../../../assets/screens/h1_splash.jpg';
+import ui from '../../../assets/screens/h1_interface.jpg';
+import units from '../../../assets/screens/h1_units.jpg';
+import addMenu from '../../../assets/screens/h1_add_menu.jpg';
+import adjust from '../../../assets/screens/h1_adjust_panel.jpg';
+import done from '../../../assets/screens/h1_lantern_done.jpg';
+import dims from '../../../assets/screens/h1_dimensions.jpg';
+
+<WeekHeader
+	week={1}
+	phase="Phase 1 · Pre-production"
+	aim="Move around Blender, build a real-scale object from primitives, save versions properly, and choose a game idea you’re excited about."
+	outputs={['Lantern blockout (.blend)', 'Your game idea', 'Mood board', 'Production log entry 1']}
+/>
+
+## Today
+
+| Time | What we’re doing |
+| --- | --- |
+| 0:00 | Watch three game teasers: genre and mood in three words |
+| 0:20 | The studio, the brief and your team |
+| 0:45 | Breaking down a teaser, beat by beat |
+| 1:00 | **Tutorial:** Blender basics and the Last Light lantern |
+| 2:30 | Break |
+| 2:40 | **Challenge:** your game idea and mood board |
+| 3:35 | Show-and-tell |
+| 3:50 | Production log, entry 1 |
+
+### How a teaser works
+
+A teaser has five beats in 30 seconds: **hook** (0–5 s, a mood or a mystery), **hero** (5–12 s), **key object** (12–18 s), **reveal** (18–25 s) and **title** (25–30 s). We’ll label them together in a real teaser.
+
+## Tutorial: build the Last Light lantern
+
+<span class="label label-tut">Tutorial · about 90 minutes</span>
+
+You’ll make the Last Light lantern, about 30 cm tall, built only from primitives at real-world size.
+
+<Aside>Screenshots were captured in Blender 5.1. Everything here looks and works the same in 5.2 LTS. Orange boxes mark what to look at.</Aside>
+
+### Part A: Find your way around (20 min)
+
+<Figure src={splash} alt="Blender splash screen with General highlighted" caption="On the splash screen, choose General." width={900} />
+
+<Figure src={ui} alt="Blender's main areas labelled: 3D Viewport, Outliner, Properties and Timeline" caption="The four areas you’ll use every week." />
+
+<Steps>
+
+1. Open Blender and choose **General**. You’ll see the 3D Viewport (centre), the Outliner (top right: a list of everything in the scene), Properties (bottom right: settings) and the Timeline (bottom).
+
+2. Click the default cube, press <kbd>X</kbd> and choose **Delete**. Then press <kbd>Shift</kbd>+<kbd>C</kbd> to reset the 3D cursor to the centre of the world.
+
+3. In Properties, click the **Scene** tab. Under **Units**, check that Unit System is *Metric* and Unit Scale is *1.000*. One Blender unit is one metre, the same as game engines.
+
+	<Figure src={units} alt="The Units panel with Unit System Metric and Unit Scale 1.000000 highlighted" width={520} />
+
+4. Practise navigating: orbit with the middle mouse button, pan with <kbd>Shift</kbd> + middle mouse, zoom with the scroll wheel. Then press <kbd>Numpad 1</kbd>, <kbd>3</kbd>, <kbd>7</kbd> and <kbd>0</kbd> and watch the view label in the top-left.
+
+5. Practise transforms. Add a cube (<kbd>Shift</kbd>+<kbd>A</kbd> › Mesh › Cube). Type <kbd>G</kbd> <kbd>Z</kbd> <kbd>1</kbd> <kbd>Enter</kbd> to move it up 1 m, <kbd>R</kbd> <kbd>X</kbd> <kbd>45</kbd> <kbd>Enter</kbd> to rotate it, and <kbd>S</kbd> <kbd>0.5</kbd> <kbd>Enter</kbd> to halve it. Press <kbd>N</kbd> to see the exact values, then delete the cube.
+
+</Steps>
+
+### Part B: Build the lantern (60 min)
+
+For each part, use <kbd>Shift</kbd>+<kbd>A</kbd> › Mesh and add the shape. Then, *before clicking anything else*, open the panel in the bottom-left corner of the viewport (or press <kbd>F9</kbd>) and type the values from the table.
+
+<Figure src={addMenu} alt="The Add menu open at Mesh, with Cylinder highlighted" caption="Shift+A › Mesh › Cylinder." width={640} />
+
+<Aside type="tip" title="Type the units">
+Blender shows sizes in metres, so type `8cm` rather than `8` into a field. Blender converts it for you and shows 0.08 m.
+</Aside>
+
+| Part | Shape | Settings | Location Z |
+| --- | --- | --- | --- |
+| Base | Cylinder | Vertices 16, Radius 8 cm, Depth 3 cm | 1.5 cm |
+| Glass | Cylinder | Vertices 16, Radius 6.5 cm, Depth 16 cm | 11 cm |
+| Bar (×4) | Cylinder | Vertices 8, Radius 0.6 cm, Depth 16 cm; X ±7 cm or Y ±7 cm | 11 cm |
+| Roof | Cone | Vertices 16, Radius 1: 8.5 cm, Radius 2: 2 cm, Depth 6 cm | 22 cm |
+| Knob | UV Sphere | Segments 16, Rings 8, Radius 1.5 cm | 26.5 cm |
+| Handle | Torus | Major Radius 3.5 cm, Minor Radius 0.5 cm; Rotation X 90° | 28 cm |
+
+<Figure src={adjust} alt="The Add Cylinder panel set to 16 vertices, 0.08 m radius, 0.03 m depth and Z 0.015 m" caption="The base, typed into the Add Cylinder panel." width={560} />
+
+<Steps>
+
+1. Add the **Base** and **Glass**, then press <kbd>Numpad 1</kbd> to check the glass sits on the base.
+
+2. Add one **Bar** at X 7 cm. For the other three, press <kbd>Shift</kbd>+<kbd>D</kbd>, right-click to drop the copy in place, and change its location in the <kbd>N</kbd> sidebar: X −7 cm, then Y 7 cm, then Y −7 cm (X 0).
+
+3. Add the **Roof**, **Knob** and **Handle**.
+
+4. Name everything: select a part, press <kbd>F2</kbd> and type `lantern_base`, `lantern_glass`, `lantern_bar_01` and so on.
+
+5. Make it move as one: <kbd>Shift</kbd>-click every part, clicking `lantern_base` **last**, then press <kbd>Ctrl</kbd>+<kbd>P</kbd> › Object.
+
+6. Keep it tidy: with everything selected, press <kbd>M</kbd> › New Collection and name it `PROP_lantern`.
+
+7. Save into your Last Light folder as `prop_lantern_blockout_v001.blend`.
+
+</Steps>
+
+<Figure src={done} alt="The finished lantern in front view, with every part named in the Outliner under PROP_lantern" caption="The finished blockout: front view, parts parented to lantern_base inside PROP_lantern." />
+
+### Part C: Check it (10 min)
+
+<Figure src={dims} alt="The sidebar Item tab showing Dimensions 0.16 m, 0.16 m, 0.03 m" width={420} />
+
+- [ ] `lantern_base` shows Dimensions of 0.16 m × 0.16 m × 0.03 m in the <kbd>N</kbd> sidebar
+- [ ] In front view, the lantern stands on Z = 0 and is about 30 cm tall
+- [ ] Every object has a proper name and sits in `PROP_lantern`
+- [ ] The file is saved with a `_v001` version number
+- [ ] Screenshot taken for your production log
+
+## Challenge: find your game
+
+<span class="label label-chal">Challenge · assessed project</span>
+
+<Steps>
+
+1. **Three ideas.** Write three one-sentence game ideas. Each needs one hero, one key object and one location.
+
+2. **Pick one.** Read them to your team and choose the one they react to most.
+
+3. **Mood board.** Collect 12–20 images in PureRef: character, props, location, colour and lighting. Label any AI images.
+
+4. **Finished early?** Block out one object from your world with primitives at real size. A cup is about 10 cm, a door about 2 m, a chair seat about 45 cm high.
+
+</Steps>
+
+## Before you go
+
+- [ ] Production log entry 1: lantern screenshot, mood board and two lines
+- [ ] This week (about 1 hour): install Blender 5.2 LTS at home, rewatch the tutorial, add five more images to your mood board

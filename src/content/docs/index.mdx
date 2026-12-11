@@ -1,0 +1,58 @@
+---
+title: Welcome to the studio
+description: Build, light and animate a 30-second teaser for a game of your own invention, in Blender.
+template: splash
+hero:
+  tagline: For the next 18 weeks you’re a junior 3D artist. Your job is a 30-second teaser trailer for a game that doesn’t exist yet. You’ll design it, model it, light it, animate it and premiere it.
+  image:
+    file: ../../assets/screens/hero_lantern.jpg
+    alt: The Last Light lantern, built from simple shapes in Blender
+  actions:
+    - text: Read the brief
+      link: start/the-brief/
+      icon: right-arrow
+    - text: Week 1
+      link: phase-1/week-01/
+      variant: secondary
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Gates from '../../components/Gates.astro';
+import Figure from '../../components/Figure.astro';
+import grid from '../../assets/screens/storyboard_grid.jpg';
+
+## What you’re making
+
+<CardGrid>
+	<Card title="One hero character" icon="seti:image">
+		Stylised, posed and animated. Chunky shapes and mitten hands are fine.
+	</Card>
+	<Card title="Three or more props" icon="puzzle">
+		One hero prop that matters to the story, plus two that dress the set.
+	</Card>
+	<Card title="One location" icon="laptop">
+		Built from a small modular kit: floor, walls, a doorway and one landmark.
+	</Card>
+	<Card title="30 seconds, moving camera" icon="rocket">
+		720 frames at 24 fps, delivered as a 1920×1080 MP4.
+	</Card>
+</CardGrid>
+
+## Learn it together, then make it yours
+
+Every week has two halves. In the **tutorial** we all build *Last Light*, a small teaser about a lighthouse keeper who finds an old lantern. In the **challenge** you use the same skill on your own game.
+
+<Figure src={grid} alt="Ten storyboard frames from the Last Light greybox, labelled with shot number, length and type" caption="Last Light by the end of Week 3: a greybox storyboard rendered straight from Blender." />
+
+## The road to the premiere
+
+<Gates />
+
+## Phase 1: Pre-production
+
+<CardGrid>
+	<LinkCard title="Week 1 · Studio onboarding" description="Find your way around Blender and pick your game." href="phase-1/week-01/" />
+	<LinkCard title="Week 2 · The pitch" description="Write a treatment and find your hero’s shape." href="phase-1/week-02/" />
+	<LinkCard title="Week 3 · Shots and turnarounds" description="Storyboard your 30 seconds and draw your reference sheets." href="phase-1/week-03/" />
+	<LinkCard title="Week 4 · Greenlight" description="Plan it, set it up and pitch it to the client." href="phase-1/week-04/" />
+</CardGrid>

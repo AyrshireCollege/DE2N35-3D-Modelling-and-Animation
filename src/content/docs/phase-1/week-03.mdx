@@ -1,0 +1,181 @@
+---
+title: 'Week 3: Shots and turnarounds'
+description: Plan your 30 seconds shot by shot with a 3D storyboard, and draw the sheets your models will be built from.
+sidebar:
+  label: 'Week 3 · Shots and turnarounds'
+  order: 3
+---
+
+import { Aside, Steps, Card, CardGrid } from '@astrojs/starlight/components';
+import WeekHeader from '../../../components/WeekHeader.astro';
+import Figure from '../../../components/Figure.astro';
+import greybox from '../../../assets/screens/h3_greybox.jpg';
+import camview from '../../../assets/screens/h3_camera_view.jpg';
+import markers from '../../../assets/screens/h3_markers.jpg';
+import grid from '../../../assets/screens/storyboard_grid.jpg';
+import b01 from '../../../assets/screens/board_01.jpg';
+import b02 from '../../../assets/screens/board_02.jpg';
+import b06 from '../../../assets/screens/board_06.jpg';
+import b07 from '../../../assets/screens/board_07.jpg';
+import b08 from '../../../assets/screens/board_08.jpg';
+import { Image } from 'astro:assets';
+
+<WeekHeader
+	week={3}
+	phase="Phase 1 · Pre-production"
+	aim="Plan your teaser shot by shot, and produce the reference drawings your models will be built from."
+	outputs={['Storyboard (8+ frames)', '3 A4 reference sheets', 'Production log entry 3']}
+/>
+
+## Today
+
+| Time | What we’re doing |
+| --- | --- |
+| 0:00 | Warm-up: speed-model a potion bottle (about 20 cm) |
+| 0:15 | Treatment peer review |
+| 0:30 | Shots, camera moves and pacing |
+| 0:50 | Turnarounds and reference sheets |
+| 1:05 | **Tutorial:** the Last Light 3D storyboard |
+| 2:20 | Break |
+| 2:30 | **Challenge:** your storyboard and reference sheets |
+| 3:35 | Show-and-tell: storyboards against the clock |
+| 3:50 | Production log, entry 3 |
+
+## Camera language
+
+### Five shot sizes
+
+<div class="shot-sizes not-content">
+	<figure><Image src={b08} alt="Extreme wide shot of the whole room" width={480} /><figcaption><b>Extreme wide</b> · where are we?</figcaption></figure>
+	<figure><Image src={b01} alt="Wide shot of the room with the keeper" width={480} /><figcaption><b>Wide</b> · the character in their space</figcaption></figure>
+	<figure><Image src={b02} alt="Medium shot of the keeper" width={480} /><figcaption><b>Medium</b> · action and body language</figcaption></figure>
+	<figure><Image src={b06} alt="Close-up of the lantern" width={480} /><figcaption><b>Close-up</b> · emotion and detail</figcaption></figure>
+	<figure><Image src={b07} alt="Extreme close-up of the lantern" width={480} /><figcaption><b>Extreme close-up</b> · tension</figcaption></figure>
+</div>
+
+### Four camera moves
+
+<CardGrid>
+	<Card title="Pan">The camera turns left or right on the spot.</Card>
+	<Card title="Tilt">The camera turns up or down. Great for revealing height.</Card>
+	<Card title="Dolly">The camera moves forward or back. Push in for drama, pull out to reveal.</Card>
+	<Card title="Orbit">The camera circles the subject to show off a hero or hero prop.</Card>
+</CardGrid>
+
+<Aside title="The 180-degree rule">Draw an imaginary line through the two things that matter in a scene, and keep every camera on one side of it. Cross it and characters seem to swap places on screen.</Aside>
+
+### Pacing
+
+30 seconds is about 10–12 shots, averaging around 3 seconds each. Short shots build tension; one long shot makes a good payoff.
+
+## Tutorial: a 3D storyboard for Last Light
+
+<span class="label label-tut">Tutorial · about 75 minutes</span>
+
+### Part A: Greybox the room
+
+<Steps>
+
+1. Start a new **General** file, delete the cube and press <kbd>Shift</kbd>+<kbd>C</kbd>.
+
+2. **Floor:** Mesh › Plane, Size `4m`. Rename it `ENV_floor`.
+
+3. **Back wall:** a cube with Dimensions `4m`, `0.2m`, `3m` at Y `2.1m`, Z `1.5m`. Rename it `ENV_wall_back`.
+
+4. **Left wall:** duplicate the back wall (<kbd>Shift</kbd>+<kbd>D</kbd>, right-click), Rotation Z `90`, Location X `-2.1m`, Y `0`. Rename it `ENV_wall_left`.
+
+5. **Landmark and table:** a cylinder (Radius `0.6m`, Depth `3m`) at X `1.3m`, Y `1.3m`, Z `1.5m` for the stair; a cube of `1m` × `0.6m` × `0.75m` at Z `0.375m` for the table.
+
+6. **Bring in earlier work:** File › Append your lantern and your winning keeper collection. Put the lantern on the table and stand the keeper at the open side.
+
+</Steps>
+
+<Figure src={greybox} alt="Greybox room with floor, two walls, stair cylinder, table, lantern, keeper and cameras" caption="The finished greybox with all ten cameras placed." />
+
+### Part B: One camera per shot
+
+<Steps>
+
+1. In the **Output** tab, set Resolution `1920 × 1080`, Frame Rate `24` and Frame End `720`.
+
+2. Add a camera, rename it `CAM_01`, and press <kbd>Ctrl</kbd>+<kbd>Numpad 0</kbd> to look through it.
+
+3. In the <kbd>N</kbd> sidebar’s **View** tab, tick **Camera to View**, frame the shot, then untick it.
+
+4. Choose a lens in the Camera tab: `24mm` wide, `50mm` medium, `85mm` close-up.
+
+5. Repeat for every shot in the shot list below.
+
+</Steps>
+
+<Figure src={camview} alt="Looking through a camera at the lantern on the table, with Camera to View ticked" caption="Camera to View ticked in the View tab, framing shot 4." />
+
+| Shot | Starts at frame | Length | Shot type | Action |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | 3 s | Wide | Dark, dusty room; the door creaks open |
+| 2 | 73 | 3 s | Medium | The keeper steps inside |
+| 3 | 145 | 2 s | Close-up | The keeper looks around |
+| 4 | 193 | 3 s | Medium | The lantern on the table, covered in dust |
+| 5 | 265 | 3 s | Medium | The keeper walks to the table |
+| 6 | 337 | 2 s | Close-up | A hand reaches for the lantern |
+| 7 | 385 | 2 s | Extreme close-up | The lantern flickers alight |
+| 8 | 433 | 5 s | Wide, dolly out | Warm light reveals the whole room |
+| 9 | 553 | 3 s | Low angle | The keeper lifts the lantern high |
+| 10 | 625 | 4 s | Title card | LAST LIGHT |
+
+### Part C: Bind cameras to the timeline
+
+<Steps>
+
+1. Set the current frame to `1`, hover over the Timeline and press <kbd>M</kbd> to add a marker.
+
+2. Select `CAM_01`, select the marker, and choose **Marker › Bind Camera to Markers** (<kbd>Ctrl</kbd>+<kbd>B</kbd>).
+
+3. Repeat for each shot’s start frame and camera.
+
+4. Press <kbd>Numpad 0</kbd>, then <kbd>Space</kbd>. The view cuts from camera to camera on time: a rough animatic.
+
+</Steps>
+
+<Figure src={markers} alt="The Timeline with ten markers, each showing a camera icon and camera name" caption="Bound markers show a camera icon and the camera’s name." />
+
+### Part D: Render the storyboard frames
+
+<Steps>
+
+1. In the **Render** tab, set the engine to **Workbench**: it renders almost instantly.
+
+2. Go to each shot’s start frame, press <kbd>F12</kbd>, then **Image › Save As** `LL_shot01_v001.png` and so on.
+
+3. Lay the frames out as panels. Under each, write the shot number, timing, shot type and one line of action. Draw arrows for anything that moves.
+
+</Steps>
+
+<Figure src={grid} alt="Ten greybox storyboard frames from the Last Light cameras, each labelled with shot number, length and shot type" caption="The Last Light storyboard frames, straight from Blender." />
+
+### Part E: Reference sheets (self-study)
+
+One A4 page each, by hand or in a drawing app, with **real sizes written on**:
+
+- **Character turnaround:** front and side views at the same scale, lined up on guide lines (head, eyes, chin, shoulders, hips, knees, feet).
+- **Hero prop sheet:** front, side and top views with height and width.
+- **Environment sheet:** a plan from above and a front elevation. Tip: screenshot your greybox in top and front view and draw over it.
+
+## Challenge: board your teaser
+
+<span class="label label-chal">Challenge · assessed project</span>
+
+<Steps>
+
+1. **Greybox** your own location with simple boxes.
+
+2. **Storyboard** your teaser: at least 8 frames (aim for 10–12) adding up to 30 seconds. Drawing by hand is fine.
+
+3. **Reference sheets:** your three A4 sheets, with real sizes.
+
+</Steps>
+
+## Before you go
+
+- [ ] Production log entry 3: storyboard and one reference sheet
+- [ ] This week (about 1.5 hours): finish your three reference sheets

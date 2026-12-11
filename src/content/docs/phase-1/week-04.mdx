@@ -1,0 +1,128 @@
+---
+title: 'Week 4: Greenlight'
+description: Plan it, set up your production file, and pitch your teaser to the client. Outcome 1 is handed in.
+sidebar:
+  label: 'Week 4 · Greenlight'
+  order: 4
+---
+
+import { Aside, Steps, Card, CardGrid, FileTree } from '@astrojs/starlight/components';
+import WeekHeader from '../../../components/WeekHeader.astro';
+import Figure from '../../../components/Figure.astro';
+import output from '../../../assets/screens/h4_output.jpg';
+import engine from '../../../assets/screens/h4_render_engine.jpg';
+import cols from '../../../assets/screens/h4_collections.jpg';
+import filemenu from '../../../assets/screens/h4_file_menu.jpg';
+
+<WeekHeader
+	week={4}
+	phase="Phase 1 · Pre-production"
+	aim="Leave with a signed-off, achievable plan and a Blender project set up and ready for modelling."
+	outputs={['Production plan', 'Master scene file', 'Signed greenlight form']}
+	gate="Gate: Outcome 1 handed in today"
+/>
+
+## Today
+
+| Time | What we’re doing |
+| --- | --- |
+| 0:00 | Warm-up: speed-model a treasure chest (about 80 cm wide) |
+| 0:15 | Writing a production plan; cutting scope |
+| 0:35 | **Tutorial:** setting up the production file |
+| 1:20 | **Challenge:** your plan, your file, final polish |
+| 2:00 | Break |
+| 2:10 | **Greenlight pitches:** 3 minutes each, plus 2 for questions |
+| 3:45 | Outcome 1 hand-in check |
+| 3:55 | Production log, entry 4 |
+
+## Planning and scope
+
+Your production plan has one row per week from Week 5 to Week 17: the task, the asset, and what “done” looks like. The gate weeks (9, 12, 15 and 17) are already marked in the template. Leave some buffer time.
+
+<CardGrid>
+	<Card title="Must">The teaser fails without it: one hero, three props, one location, 30 seconds, a moving camera.</Card>
+	<Card title="Should">Makes it better, and there’s a plan for it: a walk cycle, a lighting change, a title card.</Card>
+	<Card title="Could">Only if there’s time: particles, cloth, a cameo, sound.</Card>
+</CardGrid>
+
+## Tutorial: production file setup
+
+<span class="label label-tut">Tutorial · about 45 minutes</span>
+
+### Part A: Project folders
+
+<FileTree>
+- LastLight/
+	- 01_Planning/ treatment, storyboard, production plan
+	- 02_Reference/ mood board, reference sheets
+	- 03_Blender/ all .blend files
+	- 04_Textures/ image textures (from Week 11)
+	- 05_Renders/ turntables, frames
+	- 06_Final/ the finished teaser
+</FileTree>
+
+### Part B: The master scene file
+
+<Steps>
+
+1. Open your storyboard `.blend` and choose **File › Save As**: `03_Blender/scene_lastlight_v001.blend`. Starting from the storyboard keeps your cameras and markers.
+
+2. **Units:** in the Scene tab, check Metric and Unit Scale `1.000`.
+
+3. **Format:** in the Output tab, check `1920 × 1080` at `100%`, `24` fps, frames `1` to `720`.
+
+4. **Render engine:** switch back to **EEVEE** in the Render tab.
+
+5. **Output path:** set it to `//../05_Renders/frames/LL_` with File Format **PNG**. The `//` means “next to this .blend file”, so the path still works if the folder moves.
+
+6. **Collections:** in the Outliner, add `CHAR`, `PROPS`, `ENV`, `CAMERAS` and `LIGHTS`, and give each a colour tag.
+
+7. **Sort everything** into its collection, and rename greybox pieces with a `GREY_` prefix.
+
+8. **Save Incremental** (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd>) to make `v002`.
+
+</Steps>
+
+<div class="shot-row not-content">
+	<Figure src={output} alt="Output properties: 1920 by 1080, 24 fps, frames 1 to 720, output path and PNG highlighted" caption="Steps 3 and 5: the Output tab." />
+	<Figure src={engine} alt="Render properties with Render Engine set to EEVEE" caption="Step 4: the Render tab." />
+	<Figure src={cols} alt="Outliner with colour-tagged collections and GREY_ objects" caption="Steps 6 and 7: colour-tagged collections." />
+</div>
+
+<Figure src={filemenu} alt="The File menu with Save Incremental highlighted" caption="Step 8: File › Save Incremental. It’s greyed out until the file has been saved once." width={420} />
+
+<Aside>From Week 5, each finished asset lives in its own file, such as `char_keeper_v001.blend`. In Week 15 you’ll bring them into the master scene with File › Link or Append. One broken file never takes down the whole teaser.</Aside>
+
+## Challenge: get pitch-ready
+
+<span class="label label-chal">Challenge · assessed project</span>
+
+<Steps>
+
+1. **Production plan:** Weeks 5–17, task, asset and what done looks like.
+
+2. **Production file:** same folders and settings as Last Light, built from your storyboard, in `Surname_Teaser/`.
+
+3. **Final polish:** treatment, storyboard and reference sheets checked against the [Greenlight checklist](../../assessment/gates/#week-4-greenlight).
+
+</Steps>
+
+## Your greenlight pitch
+
+<span class="label label-gate">Gate · Outcome 1</span>
+
+Three minutes, then two for client questions.
+
+| Time | Show |
+| --- | --- |
+| 30 s | The hook: your game in one sentence, plus your mood board |
+| 90 s | The teaser: walk through your storyboard, beat by beat |
+| 30 s | The assets: one reference sheet (your hero or hero prop) |
+| 30 s | The plan: your must-haves and when each is done |
+
+<Aside type="caution" title="Fair warning">The client’s job today is to make it smaller. A second character becomes a prop or a shadow in the doorway; a 20-shot storyboard becomes 12 stronger shots; a city becomes one street corner. A cut isn’t a criticism. It’s how teasers get finished.</Aside>
+
+## Before you go
+
+- [ ] Outcome 1 pack saved in `01_Planning` and `02_Reference`
+- [ ] Production log entry 4: your signed-off plan and what the client changed

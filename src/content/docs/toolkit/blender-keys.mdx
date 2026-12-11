@@ -1,0 +1,55 @@
+---
+title: Blender keys
+description: The Blender 5.2 LTS shortcuts you’ll use every week.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Figure from '../../../components/Figure.astro';
+import ui from '../../../assets/screens/h1_interface.jpg';
+
+Hover over the area you want to act on before pressing a shortcut, because Blender sends keys to whichever area the mouse is over.
+
+<Figure src={ui} alt="Blender's main areas labelled: 3D Viewport, Outliner, Properties and Timeline" />
+
+## Moving around
+
+| Key | Does |
+| --- | --- |
+| Middle mouse drag | Orbit the view |
+| <kbd>Shift</kbd> + middle mouse | Pan |
+| Scroll wheel | Zoom |
+| <kbd>Numpad 1</kbd> / <kbd>3</kbd> / <kbd>7</kbd> | Front / right / top view |
+| <kbd>Numpad 0</kbd> | Look through the camera |
+| <kbd>Numpad .</kbd> | Zoom to selected |
+| <kbd>Home</kbd> | Show everything |
+| <kbd>`</kbd> (key under Esc) | View pie menu |
+
+## Making and changing things
+
+| Key | Does |
+| --- | --- |
+| <kbd>Shift</kbd>+<kbd>A</kbd> | Add an object |
+| <kbd>G</kbd> / <kbd>R</kbd> / <kbd>S</kbd> | Move / rotate / scale |
+| then <kbd>X</kbd>, <kbd>Y</kbd> or <kbd>Z</kbd> | Lock to that axis |
+| then type a number | Exact value, then <kbd>Enter</kbd> |
+| Right-click or <kbd>Esc</kbd> | Cancel the move |
+| <kbd>Shift</kbd>+<kbd>D</kbd> | Duplicate |
+| <kbd>X</kbd> | Delete |
+| <kbd>F2</kbd> | Rename |
+| <kbd>F9</kbd> | Reopen the last operation’s settings |
+| <kbd>N</kbd> | Sidebar with exact sizes |
+
+## Saving
+
+| Key | Does |
+| --- | --- |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd> | Save |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | Save Incremental (new version number) |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Undo |
+| <kbd>Shift</kbd>+<kbd>C</kbd> | Reset the 3D cursor and show everything |
+
+<Aside type="tip" title="No numpad on your laptop?">
+Go to **Edit › Preferences › Input** and tick **Emulate Numpad**. The number keys along the top then switch views. You can also click the coloured axis circles on the gizmo in the top-right of the viewport.
+</Aside>

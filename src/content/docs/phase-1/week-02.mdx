@@ -1,0 +1,138 @@
+---
+title: 'Week 2: The pitch'
+description: Write a treatment a client would sign, cost the job, and test your hero’s silhouette.
+sidebar:
+  label: 'Week 2 · The pitch'
+  order: 2
+---
+
+import { Aside, Steps, Card, CardGrid } from '@astrojs/starlight/components';
+import WeekHeader from '../../../components/WeekHeader.astro';
+import Figure from '../../../components/Figure.astro';
+import keepers from '../../../assets/screens/h2_keepers_solid.jpg';
+import popover from '../../../assets/screens/h2_shading_popover.jpg';
+import sil from '../../../assets/screens/h2_silhouettes.jpg';
+
+<WeekHeader
+	week={2}
+	phase="Phase 1 · Pre-production"
+	aim="Write a one-page treatment a client would sign, and test a character design by its silhouette before drawing any detail."
+	outputs={['Treatment draft', 'Concept sketches', 'Silhouette test', 'Production log entry 2']}
+/>
+
+## Today
+
+| Time | What we’re doing |
+| --- | --- |
+| 0:00 | Warm-up: speed-model a crate (about 60 cm, primitives only) |
+| 0:15 | Stand-up: your chosen idea |
+| 0:25 | The treatment, and costing a job |
+| 0:50 | Shape language |
+| 1:00 | **Tutorial:** the keeper silhouette test |
+| 2:15 | Break |
+| 2:25 | **Challenge:** sketches, silhouettes and treatment draft |
+| 3:35 | Show-and-tell: silhouette line-up |
+| 3:50 | Production log, entry 2 |
+
+## The treatment
+
+Your treatment is one A4 page with seven headings. It’s a communication tool, not an essay: the client should be able to see exactly what they’re paying for.
+
+| Heading | What it answers | Last Light example |
+| --- | --- | --- |
+| Title | What is it called? | Last Light: announcement teaser |
+| Duration | How long? | 30 seconds |
+| Target audience | Who is it for? | 12+, cosy puzzle fans on Steam and console |
+| Aims | What should viewers feel and do? | Curious and charmed; wishlist the game |
+| Structure | What happens, beat by beat? | 0–5 s hook, 5–12 s keeper, 12–18 s lantern, 18–26 s reveal, 26–30 s title |
+| Equipment | What hardware and software? | Lab PC, Blender 5.2 LTS, drawing tablet |
+| Budget | What will it cost? | Days × day rate, plus equipment and software |
+
+### Costing the job
+
+**Budget = days of work × day rate + equipment + software.** Blender is free, but your time and hardware aren’t. Estimate the days for pre-production, modelling and surfacing, and animation and rendering, then use the day rate agreed in class.
+
+## Shape language
+
+<CardGrid>
+	<Card title="Circle">Friendly, soft, safe. Helpers and cosy heroes.</Card>
+	<Card title="Square">Sturdy, reliable, stubborn. Tanks and guardians.</Card>
+	<Card title="Triangle">Dangerous, sharp, mysterious. Villains and tricksters.</Card>
+</CardGrid>
+
+## Tutorial: the keeper silhouette test
+
+<span class="label label-tut">Tutorial · about 75 minutes</span>
+
+Players recognise characters by outline long before they notice detail. If a character reads well as a black shape at thumbnail size, the design works.
+
+### Part A: Set up
+
+<Steps>
+
+1. Start a new **General** file, delete the cube and press <kbd>Shift</kbd>+<kbd>C</kbd>.
+
+2. Make a height stick: add a cube, and in the <kbd>N</kbd> sidebar set Dimensions to `10cm`, `10cm`, `1.6m`, Location X `-2.5m` and Z `0.8m`. Rename it `ref_height_1.6m`.
+
+</Steps>
+
+### Part B: Build three keepers
+
+Build each keeper at its own X position, from primitives only, **1.6 m tall**, holding a lantern **away from the body**.
+
+| Version | X position | Built mostly from | Personality |
+| --- | --- | --- | --- |
+| A: Round | −1.5 m | UV spheres | Friendly, gentle, a bit clumsy |
+| B: Square | 0 m | Cubes | Sturdy, reliable, stubborn |
+| C: Triangle | 1.5 m | Cones | Mysterious, watchful, a little eerie |
+
+Put each keeper’s parts in its own collection (<kbd>M</kbd> › New Collection): `keeper_A_round`, `keeper_B_square`, `keeper_C_triangle`.
+
+<Figure src={keepers} alt="Three blocked-out keepers beside a height stick: round, square and triangle versions, each holding a lantern" caption="The three keepers in front view, next to the 1.6 m height stick." />
+
+<Aside type="tip">Exaggerate. A stylised head can be a quarter of the body height. Leave gaps between the arms and body, because gaps make a silhouette readable.</Aside>
+
+### Part C: Make the silhouettes
+
+<Steps>
+
+1. Open the **Viewport Shading** drop-down in the viewport header. Set **Lighting** to *Flat*, **Color** to *Custom* (choose black), and **Background** to *Custom* (choose white).
+
+	<Figure src={popover} alt="The Viewport Shading popover with Lighting Flat, Object Colour Custom and Background Custom highlighted" width={460} />
+
+2. Turn off **Overlays** so the grid disappears. Hide the height stick (<kbd>H</kbd>) if you don’t want it in the picture.
+
+3. Press <kbd>Numpad 1</kbd> for front view, then <kbd>Home</kbd> to fit all three keepers.
+
+4. Choose **View › Render Viewport Preview**. In the window that opens, choose **Image › Save As** and save `keeper_silhouettes_front_v001.png`.
+
+5. Repeat in side view (<kbd>Numpad 3</kbd>).
+
+</Steps>
+
+<Figure src={sil} alt="Rendered black silhouettes of the three keepers" caption="The result: judge the shapes, not the details." />
+
+### Part D: Judge them
+
+- **Thumbnail test:** zoom out until each keeper is about 2 cm tall. Can you still tell them apart?
+- **Squint test:** which one still says “lighthouse keeper with a lantern”?
+- **Team vote:** each team-mate picks one and gives one reason. Write the winner in your log.
+
+## Challenge: shape your game
+
+<span class="label label-chal">Challenge · assessed project</span>
+
+<Steps>
+
+1. **Sketch** your hero, hero prop and location. Rough is fine.
+
+2. **Silhouettes:** build three versions of your hero (circle, square, triangle) and run the same tests. Your team votes.
+
+3. **Treatment draft:** all seven headings, on one A4 page, using the template.
+
+</Steps>
+
+## Before you go
+
+- [ ] Production log entry 2: winning silhouette and concept sketches
+- [ ] This week (about 1 hour): finish your treatment draft, ready for peer review

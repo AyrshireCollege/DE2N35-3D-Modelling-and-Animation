@@ -1,0 +1,55 @@
+---
+// Site title with a small lantern mark and the unit code.
+const base = import.meta.env.BASE_URL;
+const home = base.endsWith('/') ? base : base + '/';
+---
+
+<a href={home} class="site-title">
+	<svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+		<rect width="64" height="64" rx="14" fill="#00818A"></rect>
+		<rect x="22" y="22" width="20" height="26" rx="4" fill="none" stroke="#FFFFFF" stroke-width="4"></rect>
+		<path d="M18 22 L32 12 L46 22 Z" fill="#FFFFFF"></path>
+		<path d="M32 26 C27 32 28 38 32 42 C36 38 37 32 32 26 Z" fill="#FFD350"></path>
+		<rect x="18" y="48" width="28" height="5" rx="2" fill="#FFFFFF"></rect>
+	</svg>
+	<span class="words">
+		<span class="name">3D Modelling &amp; Animation</span>
+		<span class="code">HNC · DE2N 35 · Ayrshire College</span>
+	</span>
+</a>
+
+<style>
+	.site-title {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		text-decoration: none;
+		color: var(--sl-color-white);
+		white-space: nowrap;
+	}
+	.mark {
+		width: 2.25rem;
+		height: 2.25rem;
+		flex: none;
+	}
+	.words {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.1;
+	}
+	.name {
+		font-weight: 800;
+		font-size: var(--sl-text-lg);
+	}
+	.code {
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+		color: var(--sl-color-gray-3);
+		letter-spacing: 0.04em;
+	}
+	@media (max-width: 40rem) {
+		.code {
+			display: none;
+		}
+	}
+</style>

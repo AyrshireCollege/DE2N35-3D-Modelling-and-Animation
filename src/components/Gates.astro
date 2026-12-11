@@ -1,0 +1,133 @@
+---
+// Horizontal timeline of the unit's gates across 18 weeks.
+const gates = [
+	{ week: 4, name: 'Greenlight', what: 'Planning pack (Outcome 1)', kind: 'gate' },
+	{ week: 9, name: 'Check-in', what: 'Feedback on models', kind: 'check' },
+	{ week: 12, name: 'Asset review', what: 'Surfaced models (Outcome 2)', kind: 'gate' },
+	{ week: 15, name: 'Animatic', what: 'Feedback on blocking', kind: 'check' },
+	{ week: 17, name: 'Delivery', what: 'Final teaser (Outcome 3)', kind: 'gate' },
+	{ week: 18, name: 'Premiere', what: 'Screening and portfolio', kind: 'party' },
+];
+const phases = [
+	{ name: 'Pre-production', from: 1, to: 4 },
+	{ name: 'Modelling and surfacing', from: 5, to: 12 },
+	{ name: 'Animation and render', from: 13, to: 17 },
+	{ name: 'Premiere', from: 18, to: 18 },
+];
+const pct = (w: number) => ((w - 0.5) / 18) * 100;
+---
+
+<div class="gates not-content" role="img" aria-label="Timeline of the 18-week unit: Greenlight in week 4, check-in week 9, asset review week 12, animatic week 15, delivery week 17, premiere week 18.">
+	<div class="phases">
+		{
+			phases.map((p) => (
+				<div class="phase" style={`grid-column: ${p.from} / ${p.to + 1}`}>
+					{p.name}
+				</div>
+			))
+		}
+	</div>
+	<div class="track">
+		{Array.from({ length: 18 }, (_, i) => <span class="tick">{i + 1}</span>)}
+	</div>
+	<div class="markers">
+		{
+			gates.map((g) => (
+				<div class={`marker ${g.kind}`} style={`left: ${pct(g.week)}%`}>
+					<span class="dot" />
+					<span class="name">{g.name}</span>
+					<span class="what">Week {g.week} · {g.what}</span>
+				</div>
+			))
+		}
+	</div>
+</div>
+
+<style>
+	.gates {
+		margin: 2rem 0;
+		overflow-x: auto;
+		padding-bottom: 0.5rem;
+	}
+	.phases,
+	.track {
+		display: grid;
+		grid-template-columns: repeat(18, minmax(2.2rem, 1fr));
+		gap: 3px;
+		min-width: 44rem;
+	}
+	.phase {
+		background: var(--ac-teal);
+		color: #fff;
+		font-size: var(--sl-text-xs);
+		font-weight: 800;
+		padding: 0.4rem 0.6rem;
+		border-radius: 0.5rem 0.5rem 0 0;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.phase:nth-child(2) {
+		background: var(--ac-teal-deep);
+	}
+	.phase:nth-child(3) {
+		background: var(--ac-purple);
+	}
+	.phase:nth-child(4) {
+		background: var(--ac-yellow);
+		color: #111;
+	}
+	.tick {
+		text-align: center;
+		font-size: var(--sl-text-xs);
+		font-weight: 700;
+		color: var(--sl-color-gray-3);
+		background: var(--ac-card);
+		padding: 0.3rem 0;
+		border-radius: 0 0 0.4rem 0.4rem;
+	}
+	.markers {
+		position: relative;
+		height: 7.5rem;
+		min-width: 44rem;
+	}
+	.marker {
+		position: absolute;
+		top: 0.4rem;
+		transform: translateX(-50%);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		width: 7.5rem;
+	}
+	.marker:nth-child(even) {
+		top: 3.6rem;
+	}
+	.dot {
+		width: 0.9rem;
+		height: 0.9rem;
+		border-radius: 50%;
+		background: var(--ac-teal);
+		border: 3px solid var(--sl-color-black);
+		box-shadow: 0 0 0 2px var(--ac-teal);
+	}
+	.gate .dot {
+		background: var(--ac-yellow);
+		box-shadow: 0 0 0 2px #b58a00;
+	}
+	.party .dot {
+		background: var(--ac-purple);
+		box-shadow: 0 0 0 2px var(--ac-purple);
+	}
+	.name {
+		font-weight: 800;
+		font-size: var(--sl-text-sm);
+		margin-top: 0.2rem;
+	}
+	.what {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+		line-height: 1.25;
+	}
+</style>
