@@ -1,0 +1,153 @@
+---
+title: 'Week 5: Greybox'
+description: Learn Edit Mode properly with loop cuts, Bridge Edge Loops, inset, extrude and bevel, and greybox your whole scene.
+sidebar:
+  label: 'Week 5 · Greybox'
+  order: 5
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import WeekHeader from '../../../components/WeekHeader.astro';
+import Figure from '../../../components/Figure.astro';
+import editmode from '../../../assets/screens/w5_editmode.jpg';
+import loopcuts from '../../../assets/screens/w5_loopcuts.jpg';
+import facesSel from '../../../assets/screens/w5_faces_selected.jpg';
+import holes from '../../../assets/screens/w5_holes.jpg';
+import edgeMenu from '../../../assets/screens/w5_edge_menu.jpg';
+import windowDone from '../../../assets/screens/w5_window_done.jpg';
+import corners from '../../../assets/screens/w5_table_corners.jpg';
+import legs from '../../../assets/screens/w5_table_legs.jpg';
+import bevel from '../../../assets/screens/w5_bevel_panel.jpg';
+import greybox from '../../../assets/screens/w5_greybox_done.jpg';
+
+<WeekHeader
+	week={5}
+	phase="Phase 2 · Modelling"
+	aim="Model in Edit Mode with confidence, and turn your Week 3 blockout into a greybox with real openings, real thickness and real scale."
+	outputs={['Wall-with-window piece', 'Table', 'Greybox scene', 'Production log entry 5']}
+/>
+
+## Today
+
+| Time | What we’re doing |
+| --- | --- |
+| 0:00 | Warm-up: speed-model a stool (seat 45 cm high) |
+| 0:15 | What a greybox is for, and why level designers love them |
+| 0:30 | **Tutorial:** Edit Mode, a wall with a window, and a table |
+| 2:00 | Break |
+| 2:10 | **Challenge:** greybox your scene |
+| 3:35 | Walkthrough: fly the camera through each greybox |
+| 3:50 | Production log, entry 5 |
+
+## Why greybox?
+
+A greybox is the whole scene in plain grey shapes at the right size. Game studios greybox every level before anyone models a detail, because it answers the big questions cheaply: does the camera fit, do the shots work, and is the space the right size for the character? Moving a grey box takes seconds. Moving a finished, textured wall takes an afternoon.
+
+## Tutorial: build the Last Light room pieces
+
+<span class="label label-tut">Tutorial · about 90 minutes</span>
+
+<Aside>Screenshots were captured in Blender 5.1. Everything works the same in 5.2 LTS.</Aside>
+
+### Part A: Edit Mode in five minutes
+
+<Figure src={editmode} alt="A cube in Edit Mode with Face Select active and the top face highlighted" caption="Tab into Edit Mode. The three buttons in the top-left header switch between Vertex, Edge and Face select." />
+
+| Key | Does |
+| --- | --- |
+| <kbd>Tab</kbd> | Switch between Object Mode and Edit Mode |
+| <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> | Vertex / Edge / Face select (top row of the keyboard) |
+| <kbd>Alt</kbd> + click | Select a whole loop |
+| <kbd>Alt</kbd>+<kbd>Z</kbd> | X-ray: see and select through the mesh |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd> | Loop cut |
+| <kbd>I</kbd> / <kbd>E</kbd> | Inset / Extrude |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd> | Bevel |
+
+### Part B: A wall with a window (30 min)
+
+The room is built from 2 m wall pieces, the same size as a level designer’s grid. This one has a window you can see through.
+
+<Steps>
+
+1. Start a new **General** file, delete the cube and press <kbd>Shift</kbd>+<kbd>C</kbd>. Add a cube and set its Dimensions in the <kbd>N</kbd> sidebar to `2m`, `0.3m`, `3m`, with Location Z at `1.5m`. Rename it `KIT_wall_window_2m`.
+
+2. <kbd>Tab</kbd> into Edit Mode. Hover over a top edge, press <kbd>Ctrl</kbd>+<kbd>R</kbd>, scroll the mouse wheel to **2 cuts** and click. Right-click so the cuts stay in the middle, then press <kbd>S</kbd> <kbd>X</kbd> and type `0.45` to spread them to the window width.
+
+3. Do the same on a side edge for two horizontal cuts, and move them to the bottom and top of the window: about `1m` and `2.3m` up.
+
+	<Figure src={loopcuts} alt="The wall in Edit Mode divided into a 3 by 3 grid by four loop cuts" caption="Four loop cuts make a window-shaped face in the middle, front and back." />
+
+4. Press <kbd>3</kbd> for face select and <kbd>Alt</kbd>+<kbd>Z</kbd> for X-ray. Click the middle face at the front, then <kbd>Shift</kbd>-click the middle face at the back.
+
+	<Figure src={facesSel} alt="X-ray view with the front and back window faces selected" />
+
+5. Press <kbd>X</kbd> › **Faces**. You now have two holes but no inside to the window.
+
+6. Press <kbd>2</kbd> for edge select. <kbd>Alt</kbd>-click the edge loop round the front hole, then <kbd>Shift</kbd>+<kbd>Alt</kbd>-click the loop round the back hole.
+
+	<Figure src={holes} alt="The wall with both hole edge loops selected" />
+
+7. Choose **Edge › Bridge Edge Loops**. Blender joins the two loops with new faces: the window reveal.
+
+	<Figure src={edgeMenu} alt="The Edge menu open with Bridge Edge Loops near the top" width={1100} />
+
+</Steps>
+
+<Figure src={windowDone} alt="The finished wall piece with a clean window opening through its thickness" caption="A window you can see through, made from one cube with no booleans." />
+
+<Aside type="tip" title="Make the door the same way">For the door piece, `KIT_wall_door_2m`, make cuts at ±0.5 m and 2.1 m, delete the front and back door faces, bridge them, then delete the two faces left across the bottom.</Aside>
+
+### Part C: A table from one cube (40 min)
+
+<Steps>
+
+1. Add a cube, set Dimensions to `1.2m`, `0.7m`, `0.05m` and Location Z to `0.725m`. Rename it `PROP_table`.
+
+2. In Edit Mode, select the **bottom** face. Press <kbd>I</kbd> and type `0.04` to inset it.
+
+3. Add loop cuts close to each end in both directions (<kbd>Ctrl</kbd>+<kbd>R</kbd>, then slide them out) so that the inset face has a small square at each corner.
+
+4. Select the four corner squares. Press <kbd>E</kbd>, then type `-0.7` and <kbd>Enter</kbd>: four legs, all exactly 70 cm long.
+
+	<div class="shot-row two not-content">
+		<Figure src={corners} alt="Underneath the table top with the four corner faces selected" caption="Step 4: four corner faces." />
+		<Figure src={legs} alt="The table with four legs extruded down to the floor" caption="One extrude makes all four legs." />
+	</div>
+
+5. Select the top edge loop with <kbd>Alt</kbd>-click. Press <kbd>Ctrl</kbd>+<kbd>B</kbd>, type `0.012` and press <kbd>Enter</kbd>. In the **Bevel** panel bottom-left, set **Segments** to `3`.
+
+	<Figure src={bevel} alt="The Bevel adjust panel showing Width 0.012 m and Segments 3" caption="A small bevel catches the light. Real tables don’t have razor-sharp edges, and game assets shouldn’t either." />
+
+6. Save as `prop_table_v001.blend`.
+
+</Steps>
+
+### Part D: Assemble the greybox (20 min)
+
+Duplicate the wall pieces (<kbd>Shift</kbd>+<kbd>D</kbd>) and rotate them (<kbd>R</kbd> <kbd>Z</kbd> <kbd>90</kbd>) to make a back wall and a side wall. Add a 4 m floor, a cylinder for the stair column, the table and your lantern from Week 1.
+
+<Figure src={greybox} alt="The greybox lighthouse room: floor, back wall with window, side wall with door, stair column, table and lantern" caption="The Last Light greybox. Fly a camera through it: everything fits." />
+
+- [ ] Walls are 0.3 m thick and 3 m tall
+- [ ] The window and door go all the way through
+- [ ] Table top is 75 cm from the floor
+- [ ] Everything is named and in `ENV` or `PROPS` collections
+
+## Challenge: greybox your scene
+
+<span class="label label-chal">Challenge · assessed project</span>
+
+<Steps>
+
+1. **Rebuild your Week 3 blockout** with Edit Mode tools: real thickness, real openings, real heights. Use your environment reference sheet for sizes.
+
+2. **Check every storyboard shot.** Look through each camera (<kbd>Numpad 0</kbd>). If a wall is in the way or a room is too small, fix it now.
+
+3. **Block your three props** at the right size, even if they’re still simple.
+
+</Steps>
+
+## Before you go
+
+- [ ] Production log entry 5: a screenshot of your greybox from your hero camera
+- [ ] This week (about 1 hour): finish the greybox and save a new version

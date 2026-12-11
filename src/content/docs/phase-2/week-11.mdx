@@ -1,0 +1,148 @@
+---
+title: 'Week 11: Surfacing'
+description: Make PBR materials with the Principled BSDF, build procedural wood, add a glowing flame, texture-paint a prop and light a first render.
+sidebar:
+  label: 'Week 11 · Surfacing'
+  order: 11
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import WeekHeader from '../../../components/WeekHeader.astro';
+import Figure from '../../../components/Figure.astro';
+import metal from '../../../assets/screens/w11_metal.jpg';
+import wood from '../../../assets/screens/w11_wood_nodes.jpg';
+import flame from '../../../assets/screens/w11_flame.jpg';
+import paint from '../../../assets/screens/w11_texture_paint.jpg';
+import preview from '../../../assets/screens/w11_material_preview.jpg';
+import render from '../../../assets/screens/w11_render.jpg';
+
+<WeekHeader
+	week={11}
+	phase="Phase 2 · Surfacing"
+	aim="Give every asset believable materials, so metal looks like metal and wood looks like wood, and see your scene lit for the first time."
+	outputs={['Materials on every asset', 'One painted texture', 'First lit render', 'Production log entry 11']}
+/>
+
+## Today
+
+| Time | What we’re doing |
+| --- | --- |
+| 0:00 | Warm-up: metal or not? Sort ten photos into metal and non-metal |
+| 0:15 | PBR in plain English |
+| 0:30 | **Tutorial:** Last Light materials and a first render |
+| 2:00 | Break |
+| 2:10 | **Challenge:** surface your assets |
+| 3:35 | Render gallery |
+| 3:50 | Production log, entry 11 |
+
+## PBR in plain English
+
+Game engines and Blender use **physically based rendering (PBR)**: describe what a surface is made of, and the lighting does the rest. In Blender that’s one node, the **Principled BSDF**, and most materials need only four inputs:
+
+| Input | Question it answers | Examples |
+| --- | --- | --- |
+| **Base Color** | What colour is it? | Navy coat, brown wood |
+| **Metallic** | Is it metal? Almost always `0` or `1` | Lantern frame `1`, wood `0` |
+| **Roughness** | Blurry or sharp reflections? | Polished brass `0.3`, plaster `0.9` |
+| **Normal** | Small bumps the mesh doesn’t have | Wood grain, brushed metal |
+
+## Tutorial: Last Light materials
+
+<span class="label label-tut">Tutorial · about 90 minutes</span>
+
+Use the **Shading** workspace: Material Preview at the top, the **Shader Editor** below.
+
+### Part A: Dark metal and brass (15 min)
+
+<Steps>
+
+1. Select `lantern_base` and click **New** in the Shader Editor header. Rename the material `M_metal_dark`.
+
+2. Set Base Color nearly black, **Metallic** `1`, **Roughness** `0.35`.
+
+3. Select the other frame parts, then the base last, and press <kbd>Ctrl</kbd>+<kbd>L</kbd> › **Link Materials** to share it.
+
+4. Make `M_brass` the same way (gold-brown Base Color, Metallic `1`, Roughness `0.3`) for the cap ring, knob and handle.
+
+</Steps>
+
+<Figure src={metal} alt="The Shading workspace with the lantern bars selected and the Principled BSDF showing Metallic 1.0 and Roughness 0.35" caption="Metallic 1, Roughness 0.35: one node, done." />
+
+<Aside type="caution" title="Glass needs one more setting">For `M_glass`, open the **Transmission** panel on the Principled node and set **Weight** to `1`, Roughness `0.03`. Then in **Material › Settings**, set **Render Method** to *Blended*, so EEVEE shows the glass properly.</Aside>
+
+### Part B: Procedural wood (25 min)
+
+No photo needed: build wood from nodes. Press <kbd>Shift</kbd>+<kbd>A</kbd> in the Shader Editor to add each node.
+
+<Steps>
+
+1. **Texture Coordinate** (use *Object*) → **Mapping** → **Wave Texture** (Bands, direction Y, Scale `6`, Distortion `3`).
+
+2. Wave **Fac** → **Color Ramp**. Set the two stops to a dark and a mid brown → **Base Color**.
+
+3. Wave **Fac** → **Bump** (Strength `0.12`) → **Normal**. Roughness `0.6`.
+
+</Steps>
+
+<Figure src={wood} alt="The wood node tree: Texture Coordinate, Mapping, Wave Texture, Color Ramp and Bump feeding a Principled BSDF" caption="Procedural wood. Change the Color Ramp for oak, pine or old painted wood." />
+
+### Part C: A flame that glows (10 min)
+
+Delete the Principled BSDF on `lantern_flame` and add an **Emission** node instead: orange colour, **Strength** `25`. It emits light colour in the render, but to actually light the room you’ll add a real light in Part E.
+
+<Figure src={flame} alt="The flame material: an Emission node with Strength 25 connected to Material Output" />
+
+### Part D: Texture painting (20 min)
+
+Procedural is quick; painting gives you control. Try it on the crate.
+
+<Steps>
+
+1. Give the crate a material with an **Image Texture** node. Click **New**, name it `T_crate_basecolor`, pick a wood colour, and connect it to **Base Color**.
+
+2. Open the **Texture Paint** workspace. The texture is on the left and the model on the right.
+
+3. Choose a colour and brush size in the header or sidebar, and paint straight onto the model. Strokes appear on the image too.
+
+4. **Image › Save As** (<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd>) into your `04_Textures` folder. Painted images aren’t saved with the `.blend` unless you save or pack them.
+
+</Steps>
+
+<Figure src={paint} alt="Texture Paint workspace: a yellow X painted on the 3D crate, appearing on the flat texture on the left" caption="Paint on the model, and it lands on the texture through the UVs from Week 10." />
+
+### Part E: Light it (20 min)
+
+<Steps>
+
+1. **World:** in the World tab, make the colour a very dark blue for night.
+
+2. **Lantern light:** add a **Point** light inside the lantern. Colour warm orange, Power `70W`, Radius `1cm`. Then select the glass, flame and candle and, in **Object › Visibility**, untick **Shadow**, so they don’t block the light.
+
+3. **Moonlight:** add an **Area** light outside the window, pale blue, about `450W`, angled in.
+
+4. Point your camera at the scene, set the Render Engine to **EEVEE**, and press <kbd>F12</kbd>.
+
+</Steps>
+
+<Figure src={preview} alt="Material Preview of the whole room through the camera" caption="Material Preview through the camera: check materials before you render." />
+
+<Figure src={render} alt="EEVEE render of the lighthouse room at night: the keeper holds a glowing lantern that throws warm light and shadows across the plank floor, cool moonlight through the window" caption="The first Last Light render: warm lantern against cool moonlight." />
+
+## Challenge: surface your assets
+
+<span class="label label-chal">Challenge · assessed project</span>
+
+<Steps>
+
+1. **Every asset gets a material:** at least one metal and one non-metal, plus one procedural material.
+
+2. **Paint at least one texture** on your hero prop or character.
+
+3. **Light a first render** from your hero camera, with a key light that tells the story.
+
+</Steps>
+
+## Before you go
+
+- [ ] Production log entry 11: your first render
+- [ ] This week (about 1.5 hours): finish materials; check the Week 12 hand-in list on the [gates page](../../assessment/gates/#week-12-asset-review)

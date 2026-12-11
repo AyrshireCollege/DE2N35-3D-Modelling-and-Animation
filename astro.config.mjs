@@ -44,6 +44,19 @@ export default defineConfig({
 					],
 				},
 				{
+					label: 'Phase 2 · Modelling & surfacing',
+					items: [
+						{ slug: 'phase-2/week-05' },
+						{ slug: 'phase-2/week-06' },
+						{ slug: 'phase-2/week-07' },
+						{ slug: 'phase-2/week-08' },
+						{ slug: 'phase-2/week-09' },
+						{ slug: 'phase-2/week-10' },
+						{ slug: 'phase-2/week-11' },
+						{ slug: 'phase-2/week-12' },
+					],
+				},
+				{
 					label: 'Assessment',
 					items: [{ slug: 'assessment/gates' }],
 				},

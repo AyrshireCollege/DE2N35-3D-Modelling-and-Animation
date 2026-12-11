@@ -1,0 +1,109 @@
+---
+title: 'Week 12: Asset review'
+description: Present your models like a studio does, with turntables, wireframes and reference comparisons, and hand in Outcome 2.
+sidebar:
+  label: 'Week 12 · Asset review'
+  order: 12
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import WeekHeader from '../../../components/WeekHeader.astro';
+import Figure from '../../../components/Figure.astro';
+import bezier from '../../../assets/screens/w12_graph_bezier.jpg';
+import linear from '../../../assets/screens/w12_graph_linear.jpg';
+import interp from '../../../assets/screens/w12_interp_menu.jpg';
+import strip from '../../../assets/screens/w12_turntable_strip.jpg';
+import wire from '../../../assets/screens/w12_wireframe_stats.jpg';
+import compare from '../../../assets/screens/w12_ref_compare.jpg';
+
+<WeekHeader
+	week={12}
+	phase="Phase 2 · Surfacing"
+	aim="Present every model professionally so the client can sign off your assets before you animate them."
+	outputs={['Turntable per asset', 'Wireframes', 'Reference comparisons', '.blend files']}
+	gate="Gate: Outcome 2 handed in today"
+/>
+
+## Today
+
+| Time | What we’re doing |
+| --- | --- |
+| 0:00 | Warm-up: watch three studio asset reels. What do they all show? |
+| 0:15 | **Tutorial:** turntable, wireframe and comparison sheet |
+| 1:15 | **Challenge:** build your review pack |
+| 2:15 | Break |
+| 2:25 | **Asset review:** 4 minutes each, client sign-off |
+| 3:45 | Outcome 2 hand-in check |
+| 3:55 | Production log, entry 12 |
+
+## Tutorial: the review pack
+
+<span class="label label-tut">Tutorial · about 60 minutes</span>
+
+### Part A: A turntable (30 min)
+
+The camera circles the model once, so the client sees every side.
+
+<Steps>
+
+1. Add an **Empty › Circle** at the centre of the asset and name it `TT_pivot`.
+
+2. Add a camera, point it at the asset, and parent it to the empty: select the camera, then the empty, then <kbd>Ctrl</kbd>+<kbd>P</kbd> › **Object**.
+
+3. Set the frame range to `1`–`120` (5 seconds at 24 fps).
+
+4. On frame `1`, select the empty and key **Rotation Z** at `0°`: hover over the field and press <kbd>I</kbd>. On frame `121`, key it at `360°`.
+
+5. Play it. It eases in and out because Blender uses Bézier curves by default, so the camera slows down at the ends.
+
+	<Figure src={bezier} alt="The Graph Editor showing an S-shaped curve for Z rotation from frame 1 to 121" caption="Bézier: the S-curve speeds up and slows down. Wrong for a turntable." />
+
+6. In the **Graph Editor**, select all keys (<kbd>A</kbd>), press <kbd>T</kbd> and choose **Linear**.
+
+	<Figure src={interp} alt="The Set Keyframe Interpolation menu with Constant, Linear and Bézier, and easing options" width={1300} />
+
+	<Figure src={linear} alt="The Graph Editor showing a straight diagonal line for Z rotation" caption="Linear: a straight line, so a constant speed and a perfect loop." />
+
+7. Add simple lights (key, fill and rim), set the output to your `05_Renders` folder, and render the animation (<kbd>Ctrl</kbd>+<kbd>F12</kbd>).
+
+</Steps>
+
+<Figure src={strip} alt="Four frames of the lantern turntable showing it from four sides" caption="Frames 1, 31, 61 and 91 of the lantern turntable." />
+
+### Part B: Wireframe (10 min)
+
+Turn on **Overlays › Wireframe** and **Statistics**, frame the asset, and capture it with **View › Render Viewport Preview** or a screenshot. This shows the client your topology and polycount.
+
+<Figure src={wire} alt="The keeper in Solid view with wireframe overlay and statistics showing 7,960 triangles" caption="Wireframe and count in one image." />
+
+### Part C: Reference comparison (20 min)
+
+Render your character from an **orthographic** front and side camera at the same scale as the drawing (Camera › Type *Orthographic*, Orthographic Scale `2`, transparent film), then lay the render over the reference.
+
+<Figure src={compare} alt="Keeper reference drawings next to the same drawings with the 3D render laid over them, front and side" caption="Drawing, then render over drawing. The proportions line up, so the model was built to scale." />
+
+<Aside type="tip">Do this for the hero prop too. It’s the quickest way to show the assessor your models are “to scale”.</Aside>
+
+## Challenge: your review pack
+
+<span class="label label-chal">Challenge · assessed project</span>
+
+For **each of your four or more assets**:
+
+- [ ] A turntable render (MP4, 5 seconds, linear)
+- [ ] A wireframe screenshot with the triangle count
+- [ ] A side-by-side with its reference drawing
+- [ ] The `.blend` file, versioned and named properly
+
+## Asset review
+
+<span class="label label-gate">Gate · Outcome 2</span>
+
+Four minutes each: play your turntables, show one wireframe, and show one comparison. The client signs off, or gives you a fix list for Week 13.
+
+The full checklist is on the [gates page](../../assessment/gates/#week-12-asset-review). Hand in through **MyLearning**.
+
+## Before you go
+
+- [ ] Outcome 2 pack saved in `05_Renders` and submitted
+- [ ] Production log entry 12: what the client said, and your fix list

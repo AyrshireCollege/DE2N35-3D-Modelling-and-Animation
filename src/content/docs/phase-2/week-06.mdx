@@ -1,0 +1,145 @@
+---
+title: 'Week 6: Hero prop'
+description: Rebuild the Last Light lantern as a finished hero prop with Bevel, Array, Solidify and Mirror modifiers, inside a polycount budget.
+sidebar:
+  label: 'Week 6 · Hero prop'
+  order: 6
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import WeekHeader from '../../../components/WeekHeader.astro';
+import Figure from '../../../components/Figure.astro';
+import addMod from '../../../assets/screens/w6_add_modifier.jpg';
+import bevel from '../../../assets/screens/w6_bevel.jpg';
+import array from '../../../assets/screens/w6_array.jpg';
+import solidify from '../../../assets/screens/w6_solidify.jpg';
+import mirror from '../../../assets/screens/w6_mirror.jpg';
+import stats from '../../../assets/screens/w6_stats.jpg';
+import done from '../../../assets/screens/w6_lantern_done.jpg';
+import tt from '../../../assets/screens/w12_turntable_strip.jpg';
+
+<WeekHeader
+	week={6}
+	phase="Phase 2 · Modelling"
+	aim="Use modifiers to build a detailed, game-ready hero prop quickly, without losing the ability to change your mind."
+	outputs={['Lantern v2 (or your hero prop)', 'Polycount screenshot', 'Production log entry 6']}
+/>
+
+## Today
+
+| Time | What we’re doing |
+| --- | --- |
+| 0:00 | Warm-up: what makes a hero prop? Three game examples |
+| 0:15 | Modifiers, the stack, and non-destructive modelling |
+| 0:30 | Polycount budgets: why games count triangles |
+| 0:45 | **Tutorial:** lantern v2 |
+| 2:15 | Break |
+| 2:25 | **Challenge:** your hero prop |
+| 3:35 | Show-and-tell: triangle counts on the board |
+| 3:50 | Production log, entry 6 |
+
+## Modifiers and budgets
+
+A **modifier** changes an object without changing its mesh. You can tweak it, reorder it or switch it off at any time, which is why it’s called **non-destructive**. Modifiers run from top to bottom, so order matters.
+
+Game engines draw triangles, and every triangle costs performance. Studios give each asset a **budget**. Ours, for a teaser that stays in Blender, are:
+
+| Asset | Triangle budget |
+| --- | --- |
+| Hero prop | up to 2,000 |
+| Small prop | up to 500 |
+| Kit piece (wall, floor tile) | up to 300 |
+| Hero character | up to 10,000 |
+
+## Tutorial: lantern v2
+
+<span class="label label-tut">Tutorial · about 90 minutes</span>
+
+Open your Week 1 lantern and save it as `prop_lantern_v002.blend`. Every part is rebuilt or upgraded below. Modifiers live in the **wrench** tab of the Properties editor.
+
+<Figure src={addMod} alt="The Add Modifier menu with categories Edit, Generate, Deform, Normals, Physics, Geometry, Hair and Instances" caption="Properties › wrench tab › Add Modifier. Bevel, Array, Mirror, Solidify and Subdivision Surface are under Generate." width={900} />
+
+### Part A: Bevel the base (10 min)
+
+<Steps>
+
+1. Select `lantern_base` and set its cylinder to **24 vertices**: delete it and re-add it with the same sizes, or start fresh.
+
+2. **Add Modifier › Generate › Bevel**. Set Amount to `4mm`, Segments to `2` and Limit Method to **Angle**.
+
+3. Right-click the object › **Shade Auto Smooth**. Smooth faces, crisp edges.
+
+</Steps>
+
+<Figure src={bevel} alt="The lantern base selected, with the Bevel modifier panel showing Amount 0.004 m and Segments 2" />
+
+### Part B: Radial Array for the bars (25 min)
+
+Instead of placing four bars by hand, model **one** and let an Array spin copies round the centre.
+
+<Steps>
+
+1. Add a cylinder (8 vertices, radius `6mm`, depth `17cm`). In **Edit Mode**, move its geometry `68mm` along X. The object’s origin stays in the centre of the lantern, and that’s the point the copies will turn around.
+
+2. Add an **Empty › Plain Axes** at the centre and name it `lantern_array_pivot`. Rotate it `90°` on Z.
+
+3. On the bar, **Add Modifier › Array**. Set Count to `4`, untick **Relative Offset**, tick **Object Offset** and choose `lantern_array_pivot`.
+
+</Steps>
+
+<Figure src={array} alt="One bar with an Array modifier making four bars around the base, Object Offset set to the pivot empty" caption="Four bars from one. Change the Count to 6 and the empty’s rotation to 60° for a hexagonal lantern." />
+
+### Part C: Solidify the glass and roof (15 min)
+
+<Steps>
+
+1. Add the glass as a 24-sided cylinder **without caps**: in the Add Cylinder panel, set **Cap Fill Type** to *Nothing*. Add **Solidify** with Thickness `3mm`.
+
+2. Do the same for the roof: a cone with no cap, plus **Solidify** at `4mm` and a small **Bevel**.
+
+</Steps>
+
+<Figure src={solidify} alt="The lantern roof selected with Solidify and Bevel modifiers stacked in the panel" caption="Solidify gives thin shells real thickness. Order matters: Solidify first, then Bevel the edges it creates." />
+
+### Part D: Mirror the hinges (10 min)
+
+<Steps>
+
+1. Model **one** handle hinge (a small box) on the right-hand side of the knob.
+
+2. Add **Mirror** on X. Its partner appears on the other side and copies every change you make.
+
+</Steps>
+
+<Figure src={mirror} alt="Close-up of the lantern top with two hinges, the Mirror modifier set to the X axis" />
+
+### Part E: Check the budget (10 min)
+
+Open the **Viewport Overlays** drop-down and tick **Statistics**. Select the whole lantern and read **Triangles**.
+
+<Figure src={stats} alt="The viewport statistics overlay showing 11 objects and 1,840 triangles for the lantern" caption="1,840 triangles: under the 2,000 hero-prop budget." width={1100} />
+
+<Aside type="caution" title="Over budget?">Lower the segments first: Bevel segments, cylinder vertices and Array count. The roof doesn’t need 64 sides, and nobody will count them.</Aside>
+
+<Figure src={done} alt="The finished lantern v2 in solid view: bevelled base, four bars, glass, roof, knob, hinges and handle" caption="Lantern v2. Compare it with your Week 1 blockout." />
+
+<Figure src={tt} alt="Four turntable renders of the lantern with dark metal, brass trim and glass" caption="Where it’s heading: the same lantern after UVs and materials in Weeks 10 and 11." />
+
+## Challenge: your hero prop
+
+<span class="label label-chal">Challenge · assessed project</span>
+
+<Steps>
+
+1. **Model your hero prop** from its reference sheet, using at least **three different modifiers**.
+
+2. **Keep the modifiers live** until you’re happy, and save versions as you go.
+
+3. **Check the budget** with Statistics and screenshot it for your log.
+
+</Steps>
+
+## Before you go
+
+- [ ] Production log entry 6: hero prop screenshot plus triangle count
+- [ ] This week (about 1.5 hours): finish the hero prop; add bevels to everything that catches light

@@ -1,0 +1,140 @@
+---
+title: 'Week 8: Character I'
+description: Box-model the keeper from reference images, using the Mirror and Subdivision Surface modifiers.
+sidebar:
+  label: 'Week 8 · Character I'
+  order: 8
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import WeekHeader from '../../../components/WeekHeader.astro';
+import Figure from '../../../components/Figure.astro';
+import reference from '../../../assets/screens/w8_reference.jpg';
+import mirror from '../../../assets/screens/w8_mirror.jpg';
+import torso from '../../../assets/screens/w8_torso_side.jpg';
+import shoulder from '../../../assets/screens/w8_shoulder_faces.jpg';
+import arm from '../../../assets/screens/w8_arm_extrude.jpg';
+import subd from '../../../assets/screens/w8_subdivision.jpg';
+import blockout from '../../../assets/screens/w8_blockout.jpg';
+
+<WeekHeader
+	week={8}
+	phase="Phase 2 · Modelling"
+	aim="Block out a whole character from your turnaround in one session: body, arms, legs and head, all in proportion."
+	outputs={['Character blockout', 'Reference set-up', 'Production log entry 8']}
+/>
+
+## Today
+
+| Time | What we’re doing |
+| --- | --- |
+| 0:00 | Warm-up: draw your hero in 60 seconds, then in 10 |
+| 0:15 | Box modelling, symmetry, and why A-pose |
+| 0:30 | **Tutorial:** the keeper blockout |
+| 2:00 | Break |
+| 2:10 | **Challenge:** your character blockout |
+| 3:35 | Line-up: every character next to the 1.6 m height stick |
+| 3:50 | Production log, entry 8 |
+
+## Box modelling
+
+**Box modelling** means starting from a simple box and shaping it with loop cuts, extrudes and scaling. With a **Mirror** modifier you only model half; with **Subdivision Surface** the blocky cage turns into smooth forms. Model the arms in an **A-pose** (pointing down at about 40°), because it bends more naturally when you rig in Week 14 than a T-pose.
+
+## Tutorial: the keeper
+
+<span class="label label-tut">Tutorial · about 90 minutes</span>
+
+The reference sheets are available here: [front](../../ref/keeper_front.png) and [side](../../ref/keeper_side.png). They’re drawn at 1.6 m to the hat brim and 400 px per metre.
+
+### Part A: Set up the reference (15 min)
+
+<Steps>
+
+1. Press <kbd>Numpad 1</kbd> for front view. Choose **Add › Image › Reference** and pick `keeper_front.png`.
+
+2. In the empty’s **Object Data** tab (the image icon), set Size to `2m`, then move the image so the **ground** line sits on the red X axis and the image is behind the character (Y `0.6m`).
+
+3. Press <kbd>Numpad 3</kbd> and add `keeper_side.png` the same way, at X `-0.6m`.
+
+4. In each empty’s data tab, tick **Opacity** and set it to about `0.5`. In the Outliner, click the arrow icon to make the empties unselectable.
+
+</Steps>
+
+<Figure src={reference} alt="Front orthographic view with the keeper front reference behind a simple box, ground line on the X axis" caption="The reference image sits behind the model, with its ground line on Z = 0." />
+
+### Part B: Half a box with Mirror (15 min)
+
+<Steps>
+
+1. Add a cube, then scale and move it to cover the coat from hem to chin.
+
+2. <kbd>Tab</kbd> into Edit Mode, add a vertical loop cut down the middle (<kbd>Ctrl</kbd>+<kbd>R</kbd>, then right-click), and delete the left half of the faces.
+
+3. Add **Mirror**. Tick **Clipping**: the centre vertices now stay stuck to the middle.
+
+</Steps>
+
+<Figure src={mirror} alt="The half box in Edit Mode, mirrored, with the Mirror modifier panel showing Axis X and Clipping ticked" caption="Model the right-hand side; Blender draws the left." />
+
+### Part C: Shape the coat (20 min)
+
+<Steps>
+
+1. Add horizontal loop cuts at **knee**, **waist**, **chest** and **shoulder** (use the guide lines on the reference).
+
+2. Go through each loop: <kbd>Alt</kbd>-click it, then scale (<kbd>S</kbd>, or <kbd>S</kbd> <kbd>X</kbd> / <kbd>S</kbd> <kbd>Y</kbd>) until it matches the front **and** side drawings. Check both views as you go.
+
+3. Pull the top loop in to make a neck.
+
+</Steps>
+
+<Figure src={torso} alt="Side view of the coat with loops at knee, waist, chest and shoulder matching the reference, waist loop selected" caption="Side view: the waist loop matches the drawing." />
+
+### Part D: Extrude the arm (20 min)
+
+<Steps>
+
+1. Front view. Select the two side faces between the chest and shoulder loops.
+
+	<Figure src={shoulder} alt="Front view with the two shoulder side faces selected" />
+
+2. Press <kbd>E</kbd> and pull the arm out a little, then keep pressing <kbd>E</kbd> to add segments down to the wrist, following the drawn arm. Scale each new ring (<kbd>S</kbd>) to taper towards the wrist.
+
+	<Figure src={arm} alt="The arm extruded in an A-pose along the reference arm" caption="An A-pose arm in a few extrudes." />
+
+</Steps>
+
+### Part E: Legs, head and hat (15 min)
+
+- **Legs:** a separate object. A cylinder (6 vertices) from the hem to the floor, with a Mirror for the second leg and an extruded front face for the boot.
+- **Head:** a cube with **Subdivide** (right-click › Subdivide, twice). It rounds off nicely under Subdivision Surface.
+- **Hat:** two cylinders, a brim and a crown, which don’t need subdividing.
+
+### Part F: Subdivision Surface (5 min)
+
+Add **Subdivision Surface** below the Mirror on the body, legs and head (Levels Viewport `2`). Press <kbd>Ctrl</kbd>+<kbd>2</kbd> as a shortcut.
+
+<Figure src={subd} alt="The keeper smoothed by Subdivision Surface level 2, in front of the reference images" caption="Same cage, now smooth. Modifier order: Mirror first, then Subdivision." />
+
+<Figure src={blockout} alt="The keeper blockout in perspective: coat, A-pose arms, legs, head and hat" caption="The keeper blockout, done in one session." />
+
+## Challenge: your character blockout
+
+<span class="label label-chal">Challenge · assessed project</span>
+
+<Steps>
+
+1. **Set up your turnaround** from Week 3 as reference images, ground line on Z = 0.
+
+2. **Box-model the body** with Mirror and Clipping, matching front *and* side.
+
+3. **Arms in A-pose**, legs, head and any big costume shapes (hat, cape, backpack).
+
+4. **Check the height** against a 1.6 m stick, or your character’s real height.
+
+</Steps>
+
+## Before you go
+
+- [ ] Production log entry 8: blockout next to the reference
+- [ ] This week (about 1.5 hours): tidy proportions; watch a deformation topology video from the class list

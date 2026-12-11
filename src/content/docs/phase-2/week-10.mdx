@@ -1,0 +1,139 @@
+---
+title: 'Week 10: UVs'
+description: Unwrap your models with seams, Smart UV Project and a checker texture, and keep texel density consistent across every asset.
+sidebar:
+  label: 'Week 10 · UVs'
+  order: 10
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import WeekHeader from '../../../components/WeekHeader.astro';
+import Figure from '../../../components/Figure.astro';
+import seams from '../../../assets/screens/w10_seams.jpg';
+import unwrap from '../../../assets/screens/w10_unwrap.jpg';
+import smart from '../../../assets/screens/w10_smart_uv.jpg';
+import before from '../../../assets/screens/w10_density_before.jpg';
+import after from '../../../assets/screens/w10_density_after.jpg';
+import kseams from '../../../assets/screens/w10_keeper_seams.jpg';
+import kuvs from '../../../assets/screens/w10_keeper_uvs.jpg';
+import uvMenu from '../../../assets/screens/w10_uv_menu.jpg';
+
+<WeekHeader
+	week={10}
+	phase="Phase 2 · Surfacing"
+	aim="Flatten your models into UV maps that a texture can wrap round without stretching, at the same detail level everywhere."
+	outputs={['Every asset unwrapped', 'Checker screenshots', 'Production log entry 10']}
+/>
+
+## Today
+
+| Time | What we’re doing |
+| --- | --- |
+| 0:00 | Warm-up: peel an orange (really). Where would you cut it to lay it flat? |
+| 0:15 | UVs, seams and texel density |
+| 0:30 | **Tutorial:** barrel, crate, props and keeper |
+| 2:00 | Break |
+| 2:10 | **Challenge:** unwrap everything |
+| 3:35 | Checker parade: every asset with the grid on |
+| 3:50 | Production log, entry 10 |
+
+## What UVs are
+
+A texture is a flat image; your model is 3D. A **UV map** is the model cut along **seams** and laid flat, like a cardboard box opened out, so Blender knows which part of the image goes where. **U** and **V** are just the names of the image’s horizontal and vertical axes.
+
+**Texel density** is how many texture pixels cover each metre of surface. If it changes from asset to asset, some things look sharp and others blurry. Keep it the same everywhere.
+
+## Tutorial: unwrap the Last Light props
+
+<span class="label label-tut">Tutorial · about 90 minutes</span>
+
+Use the **UV Editing** workspace (tab at the top): the UV Editor on the left, the 3D Viewport on the right.
+
+### Part A: A checker texture (5 min)
+
+In the UV Editor, choose **Image › New**, name it `UV_Grid`, set **Generated Type** to *Color Grid* and click OK. Give your object a material, add an **Image Texture** node with `UV_Grid`, then set **Viewport Shading › Color** to *Texture*. The checker shows stretching straight away.
+
+### Part B: The barrel with seams (25 min)
+
+<Steps>
+
+1. Select the barrel and <kbd>Tab</kbd> into Edit Mode, edge select (<kbd>2</kbd>).
+
+2. <kbd>Alt</kbd>-click the loop round the **top** edge, <kbd>Shift</kbd>+<kbd>Alt</kbd>-click the **bottom** edge loop, and then add one vertical line of edges down the **back**, where nobody will look.
+
+3. Right-click › **Mark Seam**. The seams turn red.
+
+	<Figure src={seams} alt="The barrel in Edit Mode with red seams round the top and bottom and one down the side" caption="Three seams: lid, base, and one cut down the back of the body." />
+
+4. Press <kbd>A</kbd> to select everything, then <kbd>U</kbd> › **Unwrap Angle Based**. The body opens out into a rectangle; the lid and base become circles.
+
+	<Figure src={unwrap} alt="The UV Editor showing the barrel body unwrapped as a rectangle and two circles, over the colour grid" caption="Squares on the checker should look square, not stretched." />
+
+</Steps>
+
+### Part C: Smart UV Project for hard-surface props (10 min)
+
+Boxy objects like the crate can skip the seams: select all, press <kbd>U</kbd> › **Smart UV Project**, and set Island Margin to `0.02`. Blender cuts wherever the angle is sharp.
+
+<Figure src={smart} alt="The crate unwrapped by Smart UV Project, its islands laid out over the grid" />
+
+### Part D: Texel density (25 min)
+
+Unwrap every prop on its own and each one fills the whole square, so a small lantern base gets as many pixels as a big table. Look at the checker sizes:
+
+<div class="shot-row two not-content">
+	<Figure src={before} alt="Barrel, crate, table and lantern base with checker squares of very different sizes" caption="Before: each prop fills the square on its own. Checker sizes don’t match." />
+	<Figure src={after} alt="The same four props with matching checker square sizes" caption="After: Average Islands Scale plus Pack Islands. One density everywhere." />
+</div>
+
+<Steps>
+
+1. Select all the props, then <kbd>Tab</kbd>. Blender edits them together (multi-object editing).
+
+2. Press <kbd>A</kbd>, then in the UV Editor choose **UV › Average Islands Scale**. Islands are rescaled to match their real-world size.
+
+3. **UV › Pack Islands**, with Margin `0.01`. Everything fits in the square with no overlaps.
+
+</Steps>
+
+<Figure src={uvMenu} alt="The UV menu open, showing Unwrap, Mark Seam, Pack Islands and Average Islands Scale" caption="Everything in this tutorial lives in the UV menu." />
+
+### Part E: The keeper (25 min)
+
+Characters need hand-placed seams that hide in natural places: down the back, under the arms, round where parts join.
+
+<Steps>
+
+1. On `keeper_body`, mark seams down the **back centre line**, round the **shoulder** where the arm joins, and along the **underside** of the arm.
+
+2. Hide the mirrored half while you work: Mirror modifier › untick the **Edit Mode** display. Unwrap the half you modelled, because the mirror reuses the same UVs.
+
+3. <kbd>A</kbd>, then <kbd>U</kbd> › **Unwrap**. Check the checker on the coat and sleeve.
+
+</Steps>
+
+<div class="shot-row two not-content">
+	<Figure src={kseams} alt="The keeper's back with a red seam down the centre and round the shoulder" caption="Seams down the back and round the shoulder." />
+	<Figure src={kuvs} alt="The keeper body unwrapped into a coat island and an arm island over the grid" caption="The unwrap: one coat island and one sleeve." />
+</div>
+
+<Aside type="tip" title="Hide your seams">Put seams where the camera won’t see them, or where the real object has a seam: a coat’s side seam, the edge of a lid, the back of a wall.</Aside>
+
+## Challenge: unwrap everything
+
+<span class="label label-chal">Challenge · assessed project</span>
+
+<Steps>
+
+1. **Unwrap every asset**: hero prop, props, kit pieces and character.
+
+2. **Checker test:** no stretched or squashed squares, and the same square size on every asset.
+
+3. **Screenshot** each asset with the checker on for your log. You’ll need these for Outcome 2.
+
+</Steps>
+
+## Before you go
+
+- [ ] Production log entry 10: checker screenshot of every asset
+- [ ] This week (about 1 hour): finish unwrapping; collect colour and material reference for next week

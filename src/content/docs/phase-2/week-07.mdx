@@ -1,0 +1,144 @@
+---
+title: 'Week 7: Environment kit'
+description: Build a modular environment kit with corner pivots, grid snapping and arrays, then assemble the Last Light room and two props.
+sidebar:
+  label: 'Week 7 · Environment kit'
+  order: 7
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import WeekHeader from '../../../components/WeekHeader.astro';
+import Figure from '../../../components/Figure.astro';
+import lineup from '../../../assets/screens/w7_kit_lineup.jpg';
+import cursor from '../../../assets/screens/w7_cursor_corner.jpg';
+import originMenu from '../../../assets/screens/w7_origin_menu.jpg';
+import snapping from '../../../assets/screens/w7_snapping.jpg';
+import planks from '../../../assets/screens/w7_planks_array.jpg';
+import stair from '../../../assets/screens/w7_stair_array.jpg';
+import barrelLoop from '../../../assets/screens/w7_barrel_loop.jpg';
+import propsImg from '../../../assets/screens/w7_props_edit.jpg';
+import room from '../../../assets/screens/w7_room_assembled.jpg';
+
+<WeekHeader
+	week={7}
+	phase="Phase 2 · Modelling"
+	aim="Think like an environment artist: build a small set of reusable pieces that snap together on a grid, and dress the space with props."
+	outputs={['Kit: 4+ pieces', '2 props', 'Assembled environment', 'Production log entry 7']}
+/>
+
+## Today
+
+| Time | What we’re doing |
+| --- | --- |
+| 0:00 | Warm-up: spot the kit. Find repeated pieces in a game screenshot |
+| 0:15 | Modular kits, pivots and the grid |
+| 0:30 | **Tutorial:** the Last Light kit and two props |
+| 2:00 | Break |
+| 2:10 | **Challenge:** your kit and props |
+| 3:35 | Show-and-tell: same kit, three different rooms |
+| 3:50 | Production log, entry 7 |
+
+## Why modular?
+
+Game worlds are huge, so artists don’t model every wall. They build a **kit** of pieces that share a size (a 2 m wall, a 2 m floor tile, a doorway, a window) and snap them together like building bricks. Three rules make a kit work:
+
+1. **One grid size.** Every piece is a multiple of it. Ours is 2 m.
+2. **Pivots at a corner.** Pieces snap edge to edge with no gaps.
+3. **Names that say what it is:** `KIT_wall_window_2m`, not `Cube.017`.
+
+<Figure src={lineup} alt="The Last Light kit lined up: floor planks, plain wall, window wall, door wall, stair step, crate and barrel, each labelled with its name" caption="The Last Light kit and props, with names shown (Object properties › Viewport Display › Name)." />
+
+## Tutorial: build the kit
+
+<span class="label label-tut">Tutorial · about 90 minutes</span>
+
+### Part A: Move the pivot to the corner (15 min)
+
+Your Week 5 wall has its origin (the orange dot) in the middle. For snapping, it needs to sit at the bottom-left corner.
+
+<Steps>
+
+1. In Edit Mode, select the bottom-left-front vertex and press <kbd>Shift</kbd>+<kbd>S</kbd> › **Cursor to Selected**. <kbd>Tab</kbd> back to Object Mode.
+
+	<Figure src={cursor} alt="The wall selected with the 3D cursor sitting on its bottom-left corner" />
+
+2. Choose **Object › Set Origin › Origin to 3D Cursor**.
+
+	<Figure src={originMenu} alt="The Set Origin menu with Origin to 3D Cursor highlighted and its tooltip" />
+
+3. Press <kbd>Shift</kbd>+<kbd>C</kbd> to put the cursor back, then do the same for every kit piece.
+
+</Steps>
+
+### Part B: Snap to the grid (10 min)
+
+Click the **magnet** in the viewport header to turn snapping on. In the drop-down next to it, choose **Increment** and tick **Absolute Increment Snap**. Now <kbd>G</kbd> moves pieces in whole grid steps. Hold <kbd>Ctrl</kbd> while moving to flip snapping on or off for one move.
+
+<Figure src={snapping} alt="The Snapping popover with Increment selected and Absolute Increment Snap ticked" caption="Increment plus Absolute Increment Snap: pieces land exactly on the grid." width={1200} />
+
+### Part C: Floor planks with Array (15 min)
+
+<Steps>
+
+1. Add a cube and size it to one plank: `2m` × `0.19m` × `0.03m`. Move its origin to the corner.
+
+2. Add an **Array** modifier: Count `10`, Relative Offset Factor X `0`, Y `1.05`. That gives ten planks with a small gap between each one, a 2 m × 2 m tile.
+
+3. Add a **Bevel** of `4mm` so each plank catches the light.
+
+</Steps>
+
+<Figure src={planks} alt="One plank turned into a 2 m floor tile by an Array modifier with a Y offset of 1.05" />
+
+### Part D: Spiral stair with Array and an empty (15 min)
+
+The trick from the lantern bars, plus a lift.
+
+<Steps>
+
+1. Model one step: `0.5m` × `0.28m` × `0.05m`, offset out from the centre in Edit Mode so the object origin is at the middle of the stair column.
+
+2. Add an **Empty** at the same place and name it `stair_array_pivot`. Move it **up** `0.19m` (one step) and rotate it `-24°` on Z.
+
+3. On the step, add **Array**: untick Relative Offset, tick **Object Offset**, choose the empty and set Count to `14`.
+
+</Steps>
+
+<Figure src={stair} alt="A spiral stair of 14 steps winding round a stone column, made from one step and an Array with an empty" caption="Each copy is moved and turned by the empty’s transform. Change the empty and the whole stair updates." />
+
+### Part E: Two quick props (25 min)
+
+**Barrel:** add a 20-sided cylinder, `0.26m` radius and `0.9m` tall. Add five horizontal loop cuts, then scale the middle loop out (<kbd>Alt</kbd>-click it, then <kbd>S</kbd> `1.13`) and the next ones a little less, to get the bulge.
+
+<Figure src={barrelLoop} alt="A cylinder with horizontal loops, the middle loop selected ready to scale" width={1100} />
+
+**Crate:** add a `0.6m` cube. Select all faces, press <kbd>I</kbd> **twice** (the second press switches to *individual* insets) and type `0.06`. With the inset faces still selected, extrude them inwards by `-0.02`. Add a Bevel modifier.
+
+<Figure src={propsImg} alt="The finished barrel with a bulge and the crate with inset panels" caption="Two props in 25 minutes. Neither needed a single new technique." />
+
+### Part F: Assemble the room (10 min)
+
+Snap your kit together: four floor tiles, two walls along the back and two down the side, then the stair, table, barrel and two crates (rotate one a little so it doesn’t look copy-pasted).
+
+<Figure src={room} alt="The assembled Last Light room: plank floor, plaster walls with a window and door, spiral stair, table, barrel and stacked crates" caption="A handful of kit pieces and props make a whole room." />
+
+## Challenge: your kit and props
+
+<span class="label label-chal">Challenge · assessed project</span>
+
+<Steps>
+
+1. **Kit:** at least four pieces on one grid size, with pivots at the corner and proper names.
+
+2. **Props:** two more props for your scene, inside the small-prop budget (500 triangles).
+
+3. **Assemble:** rebuild your greybox from the kit and check it through every camera.
+
+</Steps>
+
+<Aside type="tip">Use <kbd>Alt</kbd>+<kbd>D</kbd> (linked duplicate) for repeated pieces. Fix one wall and every copy updates.</Aside>
+
+## Before you go
+
+- [ ] Production log entry 7: kit lineup screenshot plus assembled scene
+- [ ] This week (about 1.5 hours): finish both props; collect character reference for next week
