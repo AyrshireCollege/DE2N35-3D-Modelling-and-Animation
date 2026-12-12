@@ -1,6 +1,6 @@
 ---
 title: 'Week 9: Character II'
-description: Give the keeper joints that bend, a face with a nose and beard, and flat colours, then pass the check-in.
+description: Finish the one-mesh keeper with joint loops, rolled cuffs and boots, a face, and a costume made from material regions, then pass the check-in.
 sidebar:
   label: 'Week 9 · Character II'
   order: 9
@@ -10,9 +10,12 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 import WeekHeader from '../../../components/WeekHeader.astro';
 import Figure from '../../../components/Figure.astro';
 import elbow from '../../../assets/screens/w9_elbow_loops.jpg';
+import cuff from '../../../assets/screens/w9_cuff.jpg';
 import knee from '../../../assets/screens/w9_knee_loops.jpg';
 import face from '../../../assets/screens/w9_face.jpg';
 import beard from '../../../assets/screens/w9_beard_material.jpg';
+import vest from '../../../assets/screens/w9_vest.jpg';
+import extrudeMenu from '../../../assets/screens/w9_extrude_menu.jpg';
 import wire from '../../../assets/screens/w9_wireframe.jpg';
 import done from '../../../assets/screens/w9_keeper_done.jpg';
 import front from '../../../assets/screens/w9_keeper_front.jpg';
@@ -21,7 +24,7 @@ import side from '../../../assets/screens/w9_keeper_side.jpg';
 <WeekHeader
 	week={9}
 	phase="Phase 2 · Modelling"
-	aim="Finish your character with joints that will bend when it’s rigged and a face with personality, and show your progress at the check-in."
+	aim="Finish your character with joints that bend, clothing shapes and a face, all on the same mesh, and show your progress at the check-in."
 	outputs={['Finished character model', 'Wireframe screenshot', 'Check-in', 'Production log entry 9']}
 	gate="Check-in: modelling progress"
 />
@@ -31,16 +34,16 @@ import side from '../../../assets/screens/w9_keeper_side.jpg';
 | Time | What we’re doing |
 | --- | --- |
 | 0:00 | Warm-up: bend your own elbow. Where does the sleeve fold? |
-| 0:15 | Edge flow and deformation |
+| 0:15 | Edge flow, and clothing without separate objects |
 | 0:30 | **Tutorial:** finishing the keeper |
-| 1:45 | Break |
-| 1:55 | **Challenge:** finish your character |
+| 1:50 | Break |
+| 2:00 | **Challenge:** finish your character |
 | 2:45 | **Check-in:** 5 minutes each with the client |
 | 3:50 | Production log, entry 9 |
 
 ## Edge flow
 
-**Edge flow** is the direction your loops travel across the surface. When a character is rigged, the mesh bends wherever there’s a joint, and it can only bend cleanly where there are loops to bend. Low-poly or not, the rules are the same:
+**Edge flow** is the direction your loops travel across the surface. When a character is rigged, the mesh bends wherever there’s a joint, and it can only bend cleanly where there are loops to bend.
 
 - **Three loops at every bending joint** (elbow, knee, wrist): one either side and one in the middle.
 - **Loops go round limbs**, like rings, not along them in a spiral.
@@ -49,78 +52,83 @@ import side from '../../../assets/screens/w9_keeper_side.jpg';
 
 ## Tutorial: finish the keeper
 
-<span class="label label-tut">Tutorial · about 75 minutes</span>
+<span class="label label-tut">Tutorial · about 80 minutes</span>
 
-### Part A: Elbows, wrists and knees (20 min)
+### Part A: Joint loops (15 min)
 
 <Steps>
 
-1. On the sleeve, find the elbow (just above the rolled cuff). <kbd>Ctrl</kbd>+<kbd>R</kbd>, scroll to **2 cuts**, click and right-click. With the existing loop that gives three, close together.
+1. Hover over an edge running *along* the upper arm, just above where the sleeve will roll. <kbd>Ctrl</kbd>+<kbd>R</kbd>, scroll to **2 cuts**, click, right-click. With the loop already there, that’s three around the elbow.
 
-2. Do the same near the wrist on the forearm.
-
-3. On the trousers, add the same trio at the knee and pull the middle loop forward a touch for a kneecap.
+2. Do the same at the wrist, and at the knee on the leg.
 
 </Steps>
 
 <div class="shot-row two not-content">
-	<Figure src={elbow} alt="Close-up of the keeper's arm in Edit Mode with three loops selected near the elbow, above the rolled cuff" caption="Three loops at the elbow." />
-	<Figure src={knee} alt="Side view of the trousers with three loops selected at the knee" caption="Three loops at the knee." />
+	<Figure src={elbow} alt="The keeper's arm in Edit Mode with three loops selected at the elbow" caption="Three loops at the elbow." />
+	<Figure src={knee} alt="Side view of the leg with three loops selected at the knee" caption="Three loops at the knee." />
 </div>
 
-### Part B: The face (25 min)
+### Part B: Rolled cuffs and boot tops: extrude and scale (15 min)
 
-Low-poly faces read from a few big shapes: a strong nose, a heavy brow and a beard.
-
-<Steps>
-
-1. On the head, select the middle face on the front. Press <kbd>E</kbd> and pull it out about `3.5cm` for the nose. Scale the top of it narrower (<kbd>S</kbd> <kbd>X</kbd>) so it becomes a wedge.
-
-2. Select the front vertices just above the nose and pull them forward (<kbd>G</kbd> <kbd>Y</kbd>) for a brow that shadows the eyes.
-
-3. Select the faces under the chin and extrude them down and forward (<kbd>E</kbd>) for the beard’s shape.
-
-</Steps>
-
-<Figure src={face} alt="The keeper's head in Edit Mode with the wedge nose faces selected, brow pushed forward and chin beard extruded" caption="Nose: one extrude, tapered. Brow: a few vertices pulled forward." />
-
-### Part C: Colour a beard without modelling one (10 min)
-
-Here’s the low-poly trick: the beard isn’t a separate object. It’s the head’s own faces, given a second material.
+A rolled sleeve is just a **step** in the surface. Make it with two loops and a scale, not a separate object.
 
 <Steps>
 
-1. With the head selected, open the **Material** tab. Click **+** to add a second slot and make a new material, `M_k_beard`, in a dark brown.
+1. Add two loop cuts where the cuff starts and ends (<kbd>Ctrl</kbd>+<kbd>R</kbd>, 2 cuts).
 
-2. In Edit Mode, select the faces of the jaw, chin and cheeks.
+2. Select the face ring between them (<kbd>Alt</kbd>-click in face select). Press <kbd>Alt</kbd>+<kbd>E</kbd> › **Extrude Faces Along Normals** and type `0.015`: the cuff stands proud of the arm all the way round.
 
-3. With `M_k_beard` highlighted in the list, click **Assign**.
-
-4. Add a small box for the moustache, tilted down at the ends.
+3. Do the same for the top of each boot, so it sits proud of the trousers. Pull the front loops of the foot forward (<kbd>G</kbd> <kbd>Y</kbd>) for the toe.
 
 </Steps>
 
-<Figure src={beard} alt="The head in Edit Mode with the beard faces selected and the Material tab showing two slots, M_k_skin and M_k_beard" caption="Two material slots on one mesh: skin and beard. Select faces, then Assign." />
+<Figure src={cuff} alt="The arm with the two cuff loops selected, the cuff stepping out from the sleeve" caption="The rolled cuff: two loops, then extrude along normals. One mesh." />
 
-### Part D: Colour everything (10 min)
+### Part C: The face (20 min)
 
-Give each piece one flat material: Principled BSDF, a Base Color, Roughness about `0.8`. Pick a small palette and stick to it. The keeper uses only nine colours:
+<Steps>
 
-| Piece | Colour |
-| --- | --- |
-| Shirt and collar | Cream, slightly lighter on the cuffs |
-| Waistcoat | Dark brown |
-| Trousers | Olive brown |
-| Boots | Mid brown |
-| Belt and buttons | Very dark brown |
-| Buckle | Brass (Metallic `1`) |
-| Skin / beard | Warm tan / dark brown |
+1. **Nose:** select the face on the front of the head at nose height, just off the centre line. <kbd>E</kbd> and pull it forward about `3cm`, then scale the top of it narrower (<kbd>S</kbd> <kbd>X</kbd>) for a wedge. Delete any face that appears *on* the centre line: with the Mirror on it would sit inside the nose.
+
+2. **Brow:** select the front vertices of the ring above the eyes and pull them forward (<kbd>G</kbd> <kbd>Y</kbd>) so they shadow the eyes.
+
+3. **Beard shape:** select the front vertices of the jaw and under-jaw rings and pull them forward and down (<kbd>G</kbd>) into a pointed beard.
+
+</Steps>
+
+<Figure src={face} alt="The keeper's head in Edit Mode with the wedge nose selected and the brow and beard pulled forward" caption="Nose: one extrude, tapered. Brow and beard: vertices pulled forward." />
+
+### Part D: The costume is materials (20 min)
+
+The waistcoat, belt, shirt and beard aren’t separate objects. They’re **regions of faces** on the same mesh, each with its own material.
+
+<Steps>
+
+1. With the body selected, open the **Material** tab and add slots (<kbd>+</kbd>, then **New**) for: shirt, skin, cuff, waistcoat, trousers, boots, belt and beard. Give each a flat Base Color and Roughness about `0.8`.
+
+2. In Edit Mode, select the faces for one region, highlight its material in the list, and click **Assign**. Start with the beard: the jaw and chin faces.
+
+	<Figure src={beard} alt="The head in Edit Mode with the beard faces selected and the Material tab listing shirt, skin, cuff, waistcoat, trousers, boots, belt and beard" caption="Select faces, pick the material, click Assign." />
+
+3. **Waistcoat:** select the side and back faces of the chest, leaving a V down the front for the shirt. Assign `M_k_waistcoat`. Then <kbd>Alt</kbd>+<kbd>E</kbd> › **Extrude Faces Along Normals** by `0.012` so it sits on top of the shirt. Delete any faces this creates on the centre line.
+
+	<div class="shot-row two not-content">
+		<Figure src={vest} alt="The waistcoat faces selected on the keeper's torso" caption="The waistcoat region, selected." />
+		<Figure src={extrudeMenu} alt="The Extrude menu with Extrude Faces Along Normals highlighted" caption="Alt+E › Extrude Faces Along Normals." />
+	</div>
+
+4. **Belt:** the face ring between the two belt loops, assigned and extruded by `0.01` the same way.
+
+5. **Accessories:** the brass buckle, pouch and three buttons are small boxes. These are fine as separate objects: parent them to the body (select them, then the body, <kbd>Ctrl</kbd>+<kbd>P</kbd> › Object).
+
+</Steps>
 
 ### Part E: Check the topology (10 min)
 
-Open **Viewport Overlays** and tick **Wireframe**. Look for long, thin faces, missing joint loops, and places where loops spiral.
+Turn on **Overlays › Wireframe** and **Statistics**. Look for long, thin faces, missing joint loops, spiralling loops, and doubled vertices (Merge › By Distance).
 
-<Figure src={wire} alt="Front view of the coloured keeper with the wireframe overlay showing simple rings round every limb and extra loops at elbows and knees" caption="Simple rings round every limb, with the extra loops at elbows and knees." />
+<Figure src={wire} alt="Front view of the coloured keeper with wireframe overlay showing rings round every limb and the extra joint loops" caption="Rings round every limb, three loops at each joint. The whole keeper is about 1,100 triangles." />
 
 <div class="shot-row three not-content">
 	<Figure src={front} alt="The keeper from the front holding the lantern" caption="Front" />
@@ -136,11 +144,11 @@ Open **Viewport Overlays** and tick **Wireframe**. Look for long, thin faces, mi
 
 1. **Joints:** three loops at elbows, wrists and knees, plus the neck if it bends.
 
-2. **Face and hands:** big readable shapes, not tiny detail. Use extra material slots for hair, beards, eyebrows or markings.
+2. **Clothing on the mesh:** cuffs, collars, belts and boot tops with loops plus *Extrude Faces Along Normals*; colours with material regions.
 
-3. **Palette:** six to ten flat colours, chosen to match your mood board.
+3. **Face:** big readable shapes, such as a nose, brow, hair or beard.
 
-4. **Budget:** check Statistics and stay under 10,000 triangles. The keeper is well under.
+4. **Budget:** under 10,000 triangles, with no doubled vertices.
 
 5. **Present it** front, side and three-quarter for the check-in.
 

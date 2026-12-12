@@ -1,6 +1,6 @@
 ---
 title: 'Week 8: Character I'
-description: Block out the low-poly keeper from reference images, piece by piece, with the Mirror modifier and flat shading.
+description: Box-model the keeper as one mesh, extruding the arms, legs and head out of a mirrored torso with clean, safe extrudes and loop cuts.
 sidebar:
   label: 'Week 8 · Character I'
   order: 8
@@ -12,17 +12,22 @@ import Figure from '../../../components/Figure.astro';
 import hero from '../../../assets/screens/keeper_hero.jpg';
 import reference from '../../../assets/screens/w8_reference.jpg';
 import mirror from '../../../assets/screens/w8_mirror.jpg';
+import loopLive from '../../../assets/screens/w8_loopcut_live.jpg';
 import torso from '../../../assets/screens/w8_torso_side.jpg';
-import pieces from '../../../assets/screens/w8_pieces.jpg';
-import arm from '../../../assets/screens/w8_arm.jpg';
-import blockout from '../../../assets/screens/w8_blockout.jpg';
+import armFaces from '../../../assets/screens/w8_arm_faces.jpg';
+import extrudeLive from '../../../assets/screens/w8_extrude_live.jpg';
+import armExtrude from '../../../assets/screens/w8_arm_extrude.jpg';
+import legExtrude from '../../../assets/screens/w8_leg_extrude.jpg';
+import head from '../../../assets/screens/w8_head.jpg';
+import mergeMenu from '../../../assets/screens/w8_merge_menu.jpg';
 import shadeFlat from '../../../assets/screens/w8_shade_flat.jpg';
+import blockout from '../../../assets/screens/w8_blockout.jpg';
 
 <WeekHeader
 	week={8}
 	phase="Phase 2 · Modelling"
-	aim="Block out a whole character from your turnaround in one session: body, clothes, arms, legs and head, all in proportion."
-	outputs={['Character blockout', 'Reference set-up', 'Production log entry 8']}
+	aim="Box-model a whole character as one mesh, using clean, safe extrudes and loop cuts, matched to your turnaround."
+	outputs={['One-mesh character blockout', 'Reference set-up', 'Production log entry 8']}
 />
 
 ## Today
@@ -30,108 +35,148 @@ import shadeFlat from '../../../assets/screens/w8_shade_flat.jpg';
 | Time | What we’re doing |
 | --- | --- |
 | 0:00 | Warm-up: draw your hero in 60 seconds, then in 10 |
-| 0:15 | Low-poly characters, symmetry, and why A-pose |
-| 0:30 | **Tutorial:** the keeper blockout |
+| 0:15 | One mesh, symmetry, and the rules for safe extrudes and loop cuts |
+| 0:35 | **Tutorial:** the keeper blockout |
 | 2:00 | Break |
 | 2:10 | **Challenge:** your character blockout |
-| 3:35 | Line-up: every character next to a 1.75 m height stick |
+| 3:35 | Line-up: every character next to a 1.78 m height stick |
 | 3:50 | Production log, entry 8 |
 
-## The low-poly look
+## Where we’re heading
 
-<Figure src={hero} alt="The finished Last Light keeper: a stocky, bald, bearded lighthouse keeper in a cream shirt with rolled sleeves, brown waistcoat, belt with a brass buckle, olive trousers and tall boots, arms in an A-pose" caption="Where we’re heading: the finished keeper (Week 9). Faceted shapes, flat colours, no smoothing." width={900} />
+<Figure src={hero} alt="The finished Last Light keeper: a stocky, bald, bearded lighthouse keeper in a cream shirt with rolled sleeves, brown waistcoat, belt with a brass buckle and pouch, olive trousers and tall boots, arms in an A-pose" caption="The finished keeper (Week 9): one mesh for the whole body, faceted, flat colours." width={900} />
 
-Lots of indie games use a **faceted low-poly** style: chunky shapes, visible flat faces and solid colours instead of painted detail. It looks great, runs fast, and every face you make is one the player sees, which makes it a brilliant way to learn modelling.
+The keeper is **one mesh**. The arms, legs, neck and head are all *extruded out of the torso*, so there are no gaps, no floating parts, and one clean surface to rig in Week 14. Only small accessories (the buckle, pouch and buttons) are separate pieces.
 
-Three habits make it work:
+He’s built in an **A-pose** (arms down at about 40°), because it bends more naturally than a T-pose when you rig in Week 14. The style is **faceted low-poly**: chunky shapes, flat shading and solid colours.
 
-- **Build in pieces.** Shirt, waistcoat, belt, trousers, boots, arms and head are separate objects, like a costume. Each one is simple, and each gets its own colour.
-- **Model half, mirror the rest.** A **Mirror** modifier draws the other side for you.
-- **Shade Flat, not Smooth.** The facets *are* the style, so no Subdivision Surface.
+## Safe extrudes and loop cuts
 
-Model the arms in an **A-pose** (pointing down at about 40°), because it bends more naturally than a T-pose when you rig in Week 14.
+These two tools build almost every character. Used carelessly, they also cause most broken meshes. Learn the rules now.
 
-## Tutorial: the keeper
+### Extrude (<kbd>E</kbd>)
 
-<span class="label label-tut">Tutorial · about 90 minutes</span>
+1. **Finish every extrude with a left-click or <kbd>Enter</kbd>.** If you press <kbd>E</kbd> and then right-click or <kbd>Esc</kbd>, the move is cancelled **but the new geometry stays**, sitting invisibly on top of the old. Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> straight away.
+2. **Lock the direction.** <kbd>E</kbd> then <kbd>X</kbd>, <kbd>Y</kbd> or <kbd>Z</kbd>, or type an amount, so extrusions don’t drift.
+3. **Extrude from faces, not from the mirror line.** With a Mirror modifier, never extrude faces that touch the centre line sideways: the walls they create land *inside* the model. Turn **Clipping** on so centre vertices can’t cross the middle.
+4. **Check before you move on.** Turn on **Overlays › Statistics**. If the vertex count jumps but nothing visible changed, you’ve got doubled geometry. Select all and use **Mesh › Merge › By Distance** (<kbd>M</kbd> › By Distance).
+
+<Figure src={mergeMenu} alt="The Merge menu in Edit Mode with By Distance highlighted and its tooltip, Merge vertices based on their proximity" caption="M › By Distance: your safety net for doubled vertices." width={1200} />
+
+### Loop cut (<kbd>Ctrl</kbd>+<kbd>R</kbd>)
+
+1. **Hover over an edge that crosses the cut you want.** For a horizontal loop, hover over a vertical edge. A yellow preview line shows where it will go.
+2. **Scroll for more cuts** while the preview shows, then **click once to place it and right-click to keep it exactly centred**. Or move the mouse to slide it, then click.
+3. **Loop cuts need an unbroken ring of quads.** They stop at triangles and n-gons, which is another reason to keep your mesh in four-sided faces.
+4. **Only add loops you need.** Every loop runs all the way round, and each one is more to manage. Reposition a loop later with <kbd>G</kbd> <kbd>G</kbd> (edge slide).
+
+<Figure src={loopLive} alt="Loop cut preview on the half box: three yellow horizontal lines across it" caption="Ctrl+R over a vertical edge, scrolled to 3 cuts (the header shows the count). Nothing is cut until you click." />
+
+## Tutorial: the keeper blockout
+
+<span class="label label-tut">Tutorial · about 85 minutes</span>
 
 Download the reference sheets: [front](../../ref/keeper_front.png) and [side](../../ref/keeper_side.png). They’re drawn at 400 px per metre, with the ground line 40 px from the bottom.
 
-### Part A: Set up the reference (15 min)
+### Part A: Reference and half a box (15 min)
 
 <Steps>
 
-1. Press <kbd>Numpad 1</kbd> for front view. Choose **Add › Image › Reference** and pick `keeper_front.png`.
+1. Press <kbd>Numpad 1</kbd>. Choose **Add › Image › Reference** and pick `keeper_front.png`. In its **Object Data** tab, set Size to `2m`, then move it to Y `0.6m` and Z `0.9m`, so it sits behind the character with the **ground** line on the red X axis. Add `keeper_side.png` the same way in side view (<kbd>Numpad 3</kbd>) at X `-0.6m`. Tick **Opacity** (about `0.55`) on both and make them unselectable in the Outliner.
 
-2. In the empty’s **Object Data** tab (the image icon), set Size to `2m`. Move the image to Y `0.6m` and Z `0.9m`, so it’s behind the character and the **ground** line sits on the red X axis.
+2. Add a cube and scale it to cover the torso from crotch to shoulder.
 
-3. Press <kbd>Numpad 3</kbd> and add `keeper_side.png` the same way, at X `-0.6m`.
+3. <kbd>Tab</kbd> into Edit Mode. Add one vertical loop cut down the middle, right-click to centre it, then select the left half of the faces and delete them (<kbd>X</kbd> › Faces).
 
-4. In each empty’s data tab, tick **Opacity** and set it to about `0.6`. In the Outliner, click the arrow icon to make the empties unselectable.
+4. Add a **Mirror** modifier and tick **Clipping**.
 
 </Steps>
 
-<Figure src={reference} alt="Front orthographic view with the keeper front reference behind a simple half box mirrored into a full box" caption="The reference sits behind the model, with its ground line on Z = 0." />
+<div class="shot-row two not-content">
+	<Figure src={reference} alt="Front orthographic view with the keeper reference behind a half box mirrored into a full box" caption="Reference behind; half a box in front." />
+	<Figure src={mirror} alt="The half box in Edit Mode with the Mirror modifier panel showing Axis X and Clipping ticked" caption="Mirror on X, Clipping ticked." />
+</div>
 
-### Part B: The shirt, half a box with Mirror (20 min)
+### Part B: Shape the torso with loop cuts (15 min)
 
 <Steps>
 
-1. Add a cube and scale it to cover the shirt from belt to collar.
+1. Hover over a vertical edge, <kbd>Ctrl</kbd>+<kbd>R</kbd>, scroll to **4 cuts**, click and right-click.
 
-2. <kbd>Tab</kbd> into Edit Mode. Add a vertical loop cut down the middle (<kbd>Ctrl</kbd>+<kbd>R</kbd>, then right-click) and delete the left half of the faces.
+2. In front view, slide each loop (<kbd>G</kbd> <kbd>G</kbd>) to a guide line on the reference: **belt** (two loops), **waist**, **armpit** and **shoulder**.
 
-3. Add **Mirror** and tick **Clipping**, so the centre vertices stay stuck to the middle.
+3. Add one vertical loop round the side, so each ring has a front, a side and a back.
 
-	<Figure src={mirror} alt="The half box in Edit Mode, mirrored, with the Mirror modifier panel showing Axis X and Clipping ticked" caption="Model the right-hand side; Blender draws the left." />
-
-4. Add horizontal loop cuts at **waist**, **chest** and **shoulder** (use the guide lines on the reference), and one vertical cut round the side. <kbd>Alt</kbd>-click each loop and scale it (<kbd>S</kbd>, or <kbd>S</kbd> <kbd>X</kbd> / <kbd>S</kbd> <kbd>Y</kbd>) until it matches the front **and** side drawings. Pull the top loop in for the neck.
-
-	<Figure src={torso} alt="Side view of the shirt with loops at waist, chest and shoulder matching the reference, chest loop selected" caption="Side view: the chest loop matches the drawing. Big, simple shapes; the barrel chest is what makes him stocky." />
+4. <kbd>Alt</kbd>-click each ring and scale it (<kbd>S</kbd> <kbd>X</kbd>, then <kbd>S</kbd> <kbd>Y</kbd>) until it matches the front *and* side drawings. The chest ring is widest: that’s what makes him barrel-chested.
 
 </Steps>
 
-### Part C: The costume pieces (25 min)
+<Figure src={torso} alt="Side view of the torso with rings scaled to the reference, the armpit loop selected" caption="Side view: the armpit loop matches the drawing." />
 
-Every piece starts from a primitive, then gets a few loops and some scaling. Keep each one to the fewest faces that still match the silhouette.
-
-| Piece | Start from | Notes |
-| --- | --- | --- |
-| Waistcoat | Duplicate the shirt (<kbd>Shift</kbd>+<kbd>D</kbd>) | Scale out a little, delete the front faces for the open V, add **Solidify** (`12mm`) |
-| Belt | 8-sided cylinder, no caps | A thin band at the waist; a small box for the buckle |
-| Trousers | 6-sided cylinder per leg, with Mirror | Hips to boot top; taper a little to the knee |
-| Boots | 6-sided cylinder | Wider at the top; pull the front of the bottom two loops forward for the foot |
-| Collar | 8-sided cylinder, no caps | A short ring at the neck |
-
-<Figure src={pieces} alt="Front view of the shirt, waistcoat, belt, trousers and boots blocked out over the reference" caption="The costume, piece by piece, over the reference." />
-
-### Part D: Arms in A-pose (15 min)
+### Part C: Extrude the arm (20 min)
 
 <Steps>
 
-1. Add a **6-sided cylinder**. Rotate it to match the drawn arm (about 36° down from horizontal), scale it, and place it at the shoulder.
+1. In front view, select the **two faces** on the side of the chest between the armpit and shoulder loops.
 
-2. Add a Mirror so you get both arms.
+	<Figure src={armFaces} alt="Front view with the two side faces between the armpit and shoulder loops selected" />
 
-3. Make three pieces: the **sleeve** (shoulder to elbow), a short fat cylinder for the **rolled cuff**, and the **forearm** with a box **fist** on the end.
+2. Press <kbd>E</kbd> and pull the arm out a short way. **Left-click to confirm.**
+
+	<Figure src={extrudeLive} alt="An extrude in progress: the shoulder faces pulled out as a box, with the header showing the distance along the normal" caption="Mid-extrude. The header shows the distance. Click to confirm, never right-click." />
+
+3. Rotate the new end (<kbd>R</kbd> <kbd>Y</kbd>, about `36`) to match the A-pose, and scale it down to an arm’s thickness.
+
+4. Keep pressing <kbd>E</kbd> and clicking to add segments down to the wrist, scaling each one a little smaller. Finish with a slightly bigger box for the fist.
 
 </Steps>
 
-<Figure src={arm} alt="Front view with the sleeve selected in Edit Mode, lined up with the drawn A-pose arm" caption="Arms: a sleeve, a rolled cuff, and a forearm with a fist." />
+<Figure src={armExtrude} alt="Front view of the arm extruded down to the wrist in an A-pose, the end face selected" caption="The arm, extruded from the body: no seams, no separate object." />
 
-### Part E: The head (10 min)
+### Part D: Extrude the legs (15 min)
 
-Add a cube, right-click › **Subdivide** with **Number of Cuts** `2`, then scale it to the drawing. Taper the top loop a little for the crown. Add a small box on one side for the ear; Mirror gives you the other. The face comes next week.
+<Steps>
 
-### Part F: Shade Flat (5 min)
+1. Look underneath (<kbd>Ctrl</kbd>+<kbd>Numpad 7</kbd>). Add a loop cut across the bottom close to the centre line. The bottom faces *outside* that cut are where the leg comes from; the thin strip inside it is the crotch.
 
-Select every piece, right-click › **Shade Flat**. Each face gets one clean tone: that’s the look.
+2. Select the two outer bottom faces, press <kbd>E</kbd> <kbd>Z</kbd> and pull the leg down to the ankle. Click.
 
-<Figure src={shadeFlat} alt="The Object context menu open with Shade Flat highlighted and its tooltip" caption="Right-click › Shade Flat. No Subdivision Surface in this style." />
+3. Extrude once more (<kbd>E</kbd> <kbd>Z</kbd>) to the ground. Because of the Mirror, you get both legs.
 
-<Figure src={blockout} alt="The keeper blockout in grey clay: shirt, waistcoat, belt, trousers, boots, arms and a block head" caption="The keeper blockout, done in one session." />
+</Steps>
 
-<Aside type="tip" title="Prefer a smooth style?">If your game is smooth rather than faceted, the same blockout works: add **Subdivision Surface** below the Mirror and use **Shade Smooth**. Every other step is the same.</Aside>
+<Figure src={legExtrude} alt="Front view of the legs extruded down from the hips to the ground, the bottom faces selected" caption="Both legs from one extrude, thanks to the Mirror." />
+
+### Part E: Neck and head (15 min)
+
+<Steps>
+
+1. Select the top faces of the shoulders that sit next to the centre line. Scale them in (<kbd>S</kbd>) to neck size, then <kbd>E</kbd> <kbd>Z</kbd> up a few centimetres for the neck.
+
+2. Extrude again for the jaw, scale out to head width, then extrude three more times up to the crown, scaling to match the drawing. Scale the top ring in to round the skull.
+
+3. Extrude a small square on the side of the head outwards for the ear.
+
+</Steps>
+
+<Figure src={head} alt="The neck and head extruded up from the shoulders as rings, the top face selected" caption="Neck, jaw and skull: five extrudes up from the shoulders." />
+
+### Part F: Shade Flat and check (5 min)
+
+<Steps>
+
+1. <kbd>Tab</kbd> out, then right-click › **Shade Flat**.
+
+2. Check **Statistics**: the keeper blockout is only a few hundred faces. If the count jumps unexpectedly, select all in Edit Mode and **Merge › By Distance**.
+
+</Steps>
+
+<div class="shot-row two not-content">
+	<Figure src={shadeFlat} alt="The Object context menu with Shade Flat highlighted" caption="Right-click › Shade Flat." />
+	<Figure src={blockout} alt="The finished one-mesh keeper blockout in grey" caption="The blockout: one mesh, mirrored." />
+</div>
+
+<Aside type="tip" title="Prefer a smooth style?">If your game is smooth rather than faceted, the same blockout works: add **Subdivision Surface** below the Mirror and use **Shade Smooth**. The extrude and loop-cut rules don’t change.</Aside>
 
 ## Challenge: your character blockout
 
@@ -141,15 +186,15 @@ Select every piece, right-click › **Shade Flat**. Each face gets one clean ton
 
 1. **Set up your turnaround** from Week 3 as reference images, ground line on Z = 0.
 
-2. **Block out the body and costume in pieces**, with Mirror and Clipping, matching front *and* side.
+2. **Start from half a box** with Mirror and Clipping, and shape the torso with loop cuts.
 
-3. **Arms in A-pose**, legs, head and any big costume shapes (hat, cape, backpack).
+3. **Extrude** the arms (A-pose), legs, neck and head out of the torso. One mesh, no separate limbs.
 
-4. **Check the height** against a stick at your character’s real height.
+4. **Check:** Statistics, Merge by Distance, and your character’s real height.
 
 </Steps>
 
 ## Before you go
 
-- [ ] Production log entry 8: blockout next to the reference
-- [ ] This week (about 1.5 hours): tidy proportions; collect face references for your character
+- [ ] Production log entry 8: blockout next to the reference, plus your face count
+- [ ] This week (about 1.5 hours): tidy proportions; collect face and costume references

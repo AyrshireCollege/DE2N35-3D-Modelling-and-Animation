@@ -100,11 +100,11 @@ Unwrap every prop on its own and each one fills the whole square, so a small lan
 
 ### Part E: The keeper (25 min)
 
-Characters need hand-placed seams in natural places. Think like a tailor: a shirt is sewn from a front panel and a back panel, so that’s where the seams go.
+Characters need hand-placed seams in natural places. Think like a tailor: cut where clothes are sewn, and where the camera rarely looks.
 
 <Steps>
 
-1. On `keeper_torso`, mark a seam down the **side** (where a real shirt’s side seam is) and round the **shoulder line**.
+1. On `keeper_body`, mark seams down the **back centre line**, round the **neck**, round each **arm root** and **leg root**, and along the **underside of the arm** and the **inside of the leg**.
 
 2. Hide the mirrored half while you work: Mirror modifier › untick the **Edit Mode** display. Unwrap the half you modelled, because the mirror reuses the same UVs.
 
@@ -113,8 +113,8 @@ Characters need hand-placed seams in natural places. Think like a tailor: a shir
 </Steps>
 
 <div class="shot-row two not-content">
-	<Figure src={kseams} alt="The keeper's shirt piece with red seams down the side and round the shoulder line" caption="Seams down the side and round the shoulder line, like a real shirt." />
-	<Figure src={kuvs} alt="The keeper shirt unwrapped into front and back panel islands over the grid" caption="The unwrap: a front panel and a back panel." />
+	<Figure src={kseams} alt="The keeper body with red seams down the back, round the neck, arm and leg roots, and along the limbs" caption="Seams where a tailor would sew: back, neck, armholes, under the arm, inside the leg." />
+	<Figure src={kuvs} alt="The keeper body unwrapped into body, arm and leg islands over the checker grid" caption="The unwrap: body, arm and leg islands from one mesh." />
 </div>
 
 <Aside type="tip" title="Hide your seams">Put seams where the camera won’t see them, or where the real object has a seam: a coat’s side seam, the edge of a lid, the back of a wall.</Aside>
