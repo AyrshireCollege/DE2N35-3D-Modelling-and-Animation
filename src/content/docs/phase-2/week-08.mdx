@@ -1,6 +1,6 @@
 ---
 title: 'Week 8: Character I'
-description: Box-model the keeper from reference images, using the Mirror and Subdivision Surface modifiers.
+description: Block out the low-poly keeper from reference images, piece by piece, with the Mirror modifier and flat shading.
 sidebar:
   label: 'Week 8 · Character I'
   order: 8
@@ -9,18 +9,19 @@ sidebar:
 import { Aside, Steps } from '@astrojs/starlight/components';
 import WeekHeader from '../../../components/WeekHeader.astro';
 import Figure from '../../../components/Figure.astro';
+import hero from '../../../assets/screens/keeper_hero.jpg';
 import reference from '../../../assets/screens/w8_reference.jpg';
 import mirror from '../../../assets/screens/w8_mirror.jpg';
 import torso from '../../../assets/screens/w8_torso_side.jpg';
-import shoulder from '../../../assets/screens/w8_shoulder_faces.jpg';
-import arm from '../../../assets/screens/w8_arm_extrude.jpg';
-import subd from '../../../assets/screens/w8_subdivision.jpg';
+import pieces from '../../../assets/screens/w8_pieces.jpg';
+import arm from '../../../assets/screens/w8_arm.jpg';
 import blockout from '../../../assets/screens/w8_blockout.jpg';
+import shadeFlat from '../../../assets/screens/w8_shade_flat.jpg';
 
 <WeekHeader
 	week={8}
 	phase="Phase 2 · Modelling"
-	aim="Block out a whole character from your turnaround in one session: body, arms, legs and head, all in proportion."
+	aim="Block out a whole character from your turnaround in one session: body, clothes, arms, legs and head, all in proportion."
 	outputs={['Character blockout', 'Reference set-up', 'Production log entry 8']}
 />
 
@@ -29,22 +30,32 @@ import blockout from '../../../assets/screens/w8_blockout.jpg';
 | Time | What we’re doing |
 | --- | --- |
 | 0:00 | Warm-up: draw your hero in 60 seconds, then in 10 |
-| 0:15 | Box modelling, symmetry, and why A-pose |
+| 0:15 | Low-poly characters, symmetry, and why A-pose |
 | 0:30 | **Tutorial:** the keeper blockout |
 | 2:00 | Break |
 | 2:10 | **Challenge:** your character blockout |
-| 3:35 | Line-up: every character next to the 1.6 m height stick |
+| 3:35 | Line-up: every character next to a 1.75 m height stick |
 | 3:50 | Production log, entry 8 |
 
-## Box modelling
+## The low-poly look
 
-**Box modelling** means starting from a simple box and shaping it with loop cuts, extrudes and scaling. With a **Mirror** modifier you only model half; with **Subdivision Surface** the blocky cage turns into smooth forms. Model the arms in an **A-pose** (pointing down at about 40°), because it bends more naturally when you rig in Week 14 than a T-pose.
+<Figure src={hero} alt="The finished Last Light keeper: a stocky, bald, bearded lighthouse keeper in a cream shirt with rolled sleeves, brown waistcoat, belt with a brass buckle, olive trousers and tall boots, arms in an A-pose" caption="Where we’re heading: the finished keeper (Week 9). Faceted shapes, flat colours, no smoothing." width={900} />
+
+Lots of indie games use a **faceted low-poly** style: chunky shapes, visible flat faces and solid colours instead of painted detail. It looks great, runs fast, and every face you make is one the player sees, which makes it a brilliant way to learn modelling.
+
+Three habits make it work:
+
+- **Build in pieces.** Shirt, waistcoat, belt, trousers, boots, arms and head are separate objects, like a costume. Each one is simple, and each gets its own colour.
+- **Model half, mirror the rest.** A **Mirror** modifier draws the other side for you.
+- **Shade Flat, not Smooth.** The facets *are* the style, so no Subdivision Surface.
+
+Model the arms in an **A-pose** (pointing down at about 40°), because it bends more naturally than a T-pose when you rig in Week 14.
 
 ## Tutorial: the keeper
 
 <span class="label label-tut">Tutorial · about 90 minutes</span>
 
-The reference sheets are available here: [front](../../ref/keeper_front.png) and [side](../../ref/keeper_side.png). They’re drawn at 1.6 m to the hat brim and 400 px per metre.
+Download the reference sheets: [front](../../ref/keeper_front.png) and [side](../../ref/keeper_side.png). They’re drawn at 400 px per metre, with the ground line 40 px from the bottom.
 
 ### Part A: Set up the reference (15 min)
 
@@ -52,71 +63,75 @@ The reference sheets are available here: [front](../../ref/keeper_front.png) and
 
 1. Press <kbd>Numpad 1</kbd> for front view. Choose **Add › Image › Reference** and pick `keeper_front.png`.
 
-2. In the empty’s **Object Data** tab (the image icon), set Size to `2m`, then move the image so the **ground** line sits on the red X axis and the image is behind the character (Y `0.6m`).
+2. In the empty’s **Object Data** tab (the image icon), set Size to `2m`. Move the image to Y `0.6m` and Z `0.9m`, so it’s behind the character and the **ground** line sits on the red X axis.
 
 3. Press <kbd>Numpad 3</kbd> and add `keeper_side.png` the same way, at X `-0.6m`.
 
-4. In each empty’s data tab, tick **Opacity** and set it to about `0.5`. In the Outliner, click the arrow icon to make the empties unselectable.
+4. In each empty’s data tab, tick **Opacity** and set it to about `0.6`. In the Outliner, click the arrow icon to make the empties unselectable.
 
 </Steps>
 
-<Figure src={reference} alt="Front orthographic view with the keeper front reference behind a simple box, ground line on the X axis" caption="The reference image sits behind the model, with its ground line on Z = 0." />
+<Figure src={reference} alt="Front orthographic view with the keeper front reference behind a simple half box mirrored into a full box" caption="The reference sits behind the model, with its ground line on Z = 0." />
 
-### Part B: Half a box with Mirror (15 min)
+### Part B: The shirt, half a box with Mirror (20 min)
 
 <Steps>
 
-1. Add a cube, then scale and move it to cover the coat from hem to chin.
+1. Add a cube and scale it to cover the shirt from belt to collar.
 
-2. <kbd>Tab</kbd> into Edit Mode, add a vertical loop cut down the middle (<kbd>Ctrl</kbd>+<kbd>R</kbd>, then right-click), and delete the left half of the faces.
+2. <kbd>Tab</kbd> into Edit Mode. Add a vertical loop cut down the middle (<kbd>Ctrl</kbd>+<kbd>R</kbd>, then right-click) and delete the left half of the faces.
 
-3. Add **Mirror**. Tick **Clipping**: the centre vertices now stay stuck to the middle.
+3. Add **Mirror** and tick **Clipping**, so the centre vertices stay stuck to the middle.
+
+	<Figure src={mirror} alt="The half box in Edit Mode, mirrored, with the Mirror modifier panel showing Axis X and Clipping ticked" caption="Model the right-hand side; Blender draws the left." />
+
+4. Add horizontal loop cuts at **waist**, **chest** and **shoulder** (use the guide lines on the reference), and one vertical cut round the side. <kbd>Alt</kbd>-click each loop and scale it (<kbd>S</kbd>, or <kbd>S</kbd> <kbd>X</kbd> / <kbd>S</kbd> <kbd>Y</kbd>) until it matches the front **and** side drawings. Pull the top loop in for the neck.
+
+	<Figure src={torso} alt="Side view of the shirt with loops at waist, chest and shoulder matching the reference, chest loop selected" caption="Side view: the chest loop matches the drawing. Big, simple shapes; the barrel chest is what makes him stocky." />
 
 </Steps>
 
-<Figure src={mirror} alt="The half box in Edit Mode, mirrored, with the Mirror modifier panel showing Axis X and Clipping ticked" caption="Model the right-hand side; Blender draws the left." />
+### Part C: The costume pieces (25 min)
 
-### Part C: Shape the coat (20 min)
+Every piece starts from a primitive, then gets a few loops and some scaling. Keep each one to the fewest faces that still match the silhouette.
+
+| Piece | Start from | Notes |
+| --- | --- | --- |
+| Waistcoat | Duplicate the shirt (<kbd>Shift</kbd>+<kbd>D</kbd>) | Scale out a little, delete the front faces for the open V, add **Solidify** (`12mm`) |
+| Belt | 8-sided cylinder, no caps | A thin band at the waist; a small box for the buckle |
+| Trousers | 6-sided cylinder per leg, with Mirror | Hips to boot top; taper a little to the knee |
+| Boots | 6-sided cylinder | Wider at the top; pull the front of the bottom two loops forward for the foot |
+| Collar | 8-sided cylinder, no caps | A short ring at the neck |
+
+<Figure src={pieces} alt="Front view of the shirt, waistcoat, belt, trousers and boots blocked out over the reference" caption="The costume, piece by piece, over the reference." />
+
+### Part D: Arms in A-pose (15 min)
 
 <Steps>
 
-1. Add horizontal loop cuts at **knee**, **waist**, **chest** and **shoulder** (use the guide lines on the reference).
+1. Add a **6-sided cylinder**. Rotate it to match the drawn arm (about 36° down from horizontal), scale it, and place it at the shoulder.
 
-2. Go through each loop: <kbd>Alt</kbd>-click it, then scale (<kbd>S</kbd>, or <kbd>S</kbd> <kbd>X</kbd> / <kbd>S</kbd> <kbd>Y</kbd>) until it matches the front **and** side drawings. Check both views as you go.
+2. Add a Mirror so you get both arms.
 
-3. Pull the top loop in to make a neck.
-
-</Steps>
-
-<Figure src={torso} alt="Side view of the coat with loops at knee, waist, chest and shoulder matching the reference, waist loop selected" caption="Side view: the waist loop matches the drawing." />
-
-### Part D: Extrude the arm (20 min)
-
-<Steps>
-
-1. Front view. Select the two side faces between the chest and shoulder loops.
-
-	<Figure src={shoulder} alt="Front view with the two shoulder side faces selected" />
-
-2. Press <kbd>E</kbd> and pull the arm out a little, then keep pressing <kbd>E</kbd> to add segments down to the wrist, following the drawn arm. Scale each new ring (<kbd>S</kbd>) to taper towards the wrist.
-
-	<Figure src={arm} alt="The arm extruded in an A-pose along the reference arm" caption="An A-pose arm in a few extrudes." />
+3. Make three pieces: the **sleeve** (shoulder to elbow), a short fat cylinder for the **rolled cuff**, and the **forearm** with a box **fist** on the end.
 
 </Steps>
 
-### Part E: Legs, head and hat (15 min)
+<Figure src={arm} alt="Front view with the sleeve selected in Edit Mode, lined up with the drawn A-pose arm" caption="Arms: a sleeve, a rolled cuff, and a forearm with a fist." />
 
-- **Legs:** a separate object. A cylinder (6 vertices) from the hem to the floor, with a Mirror for the second leg and an extruded front face for the boot.
-- **Head:** a cube with **Subdivide** (right-click › Subdivide, twice). It rounds off nicely under Subdivision Surface.
-- **Hat:** two cylinders, a brim and a crown, which don’t need subdividing.
+### Part E: The head (10 min)
 
-### Part F: Subdivision Surface (5 min)
+Add a cube, right-click › **Subdivide** with **Number of Cuts** `2`, then scale it to the drawing. Taper the top loop a little for the crown. Add a small box on one side for the ear; Mirror gives you the other. The face comes next week.
 
-Add **Subdivision Surface** below the Mirror on the body, legs and head (Levels Viewport `2`). Press <kbd>Ctrl</kbd>+<kbd>2</kbd> as a shortcut.
+### Part F: Shade Flat (5 min)
 
-<Figure src={subd} alt="The keeper smoothed by Subdivision Surface level 2, in front of the reference images" caption="Same cage, now smooth. Modifier order: Mirror first, then Subdivision." />
+Select every piece, right-click › **Shade Flat**. Each face gets one clean tone: that’s the look.
 
-<Figure src={blockout} alt="The keeper blockout in perspective: coat, A-pose arms, legs, head and hat" caption="The keeper blockout, done in one session." />
+<Figure src={shadeFlat} alt="The Object context menu open with Shade Flat highlighted and its tooltip" caption="Right-click › Shade Flat. No Subdivision Surface in this style." />
+
+<Figure src={blockout} alt="The keeper blockout in grey clay: shirt, waistcoat, belt, trousers, boots, arms and a block head" caption="The keeper blockout, done in one session." />
+
+<Aside type="tip" title="Prefer a smooth style?">If your game is smooth rather than faceted, the same blockout works: add **Subdivision Surface** below the Mirror and use **Shade Smooth**. Every other step is the same.</Aside>
 
 ## Challenge: your character blockout
 
@@ -126,15 +141,15 @@ Add **Subdivision Surface** below the Mirror on the body, legs and head (Levels 
 
 1. **Set up your turnaround** from Week 3 as reference images, ground line on Z = 0.
 
-2. **Box-model the body** with Mirror and Clipping, matching front *and* side.
+2. **Block out the body and costume in pieces**, with Mirror and Clipping, matching front *and* side.
 
 3. **Arms in A-pose**, legs, head and any big costume shapes (hat, cape, backpack).
 
-4. **Check the height** against a 1.6 m stick, or your character’s real height.
+4. **Check the height** against a stick at your character’s real height.
 
 </Steps>
 
 ## Before you go
 
 - [ ] Production log entry 8: blockout next to the reference
-- [ ] This week (about 1.5 hours): tidy proportions; watch a deformation topology video from the class list
+- [ ] This week (about 1.5 hours): tidy proportions; collect face references for your character
