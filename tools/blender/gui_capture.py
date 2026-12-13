@@ -127,6 +127,82 @@ def w01_lantern_view():
         bpy.ops.outliner.show_one_level(open=True)
         bpy.ops.outliner.show_one_level(open=True)
 
+
+# Week 2 ----------------------------------------------------------------------
+def w02_open():
+    bpy.ops.wm.open_mainfile(filepath=str(REPO / "examples/last-light/week02_partC.blend"))
+
+
+def w02_outliner_open():
+    o_area = area("OUTLINER")
+    with bpy.context.temp_override(window=win(), area=o_area, region=region(o_area)):
+        bpy.ops.outliner.show_one_level(open=True)
+
+
+def w02_solid_front():
+    a, r, s = v3d()
+    bpy.data.objects["REF_height_1.6m"].hide_set(False)
+    view("FRONT")
+
+
+def w02_silhouette_mode():
+    a, r, s = v3d()
+    sh = s.shading
+    sh.type = "SOLID"
+    sh.light = "FLAT"
+    sh.color_type = "SINGLE"
+    sh.single_color = (0, 0, 0)
+    sh.background_type = "VIEWPORT"
+    sh.background_color = (1, 1, 1)
+    s.overlay.show_overlays = False
+    bpy.data.objects["REF_height_1.6m"].hide_set(True)
+    view("FRONT")
+
+
+def w02_local_side():
+    a, r, s = v3d()
+    for o in bpy.data.objects:
+        o.select_set(False)
+    objs = list(bpy.data.collections["CHAR_B_square"].objects)
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    with bpy.context.temp_override(window=win(), area=a, region=r):
+        bpy.ops.view3d.localview(frame_selected=True)
+    view("RIGHT")
+
+
+
+def w02_viewport_render():
+    """What View › Render Viewport Preview gives with the silhouette settings."""
+    a, r, s = v3d()
+    with bpy.context.temp_override(window=win(), area=a, region=r):
+        bpy.ops.render.opengl()
+    bpy.data.images["Render Result"].save_render(str(OUT / "w02_viewport_render_result.png"))
+
+
+
+def w02_side_render(colname):
+    """Local View on one keeper, Right view, Viewport Render, save, leave Local View."""
+    def step():
+        a, r, s = v3d()
+        for o in bpy.data.objects:
+            o.select_set(False)
+        objs = [o for o in bpy.data.collections[colname].objects]
+        for o in objs:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = objs[0]
+        with bpy.context.temp_override(window=win(), area=a, region=r):
+            bpy.ops.view3d.localview(frame_selected=True)
+            bpy.ops.view3d.view_axis(type="RIGHT")
+            bpy.ops.view3d.view_all(center=False)
+            bpy.ops.render.opengl()
+            bpy.ops.view3d.localview(frame_selected=False)
+        bpy.data.images["Render Result"].save_render(str(OUT / f"w02_side_{colname}.png"))
+    step.__name__ = f"w02_side_render_{colname}"
+    return step
+
+
 SHOTS = {
     "week01": [
         (1.5, w01_first_run),
@@ -138,6 +214,18 @@ SHOTS = {
         (0.5, w01_open_lantern),
         (1.0, w01_lantern_view),
         (1.5, lambda: shoot("w01_lantern_done")),
+    ],
+    "week02": [
+        (1.5, w02_open),
+        (0.5, w02_outliner_open),
+        (1.0, w02_solid_front),
+        (1.0, lambda: shoot("w02_keepers_view")),
+        (0.5, w02_silhouette_mode),
+        (1.0, lambda: shoot("w02_silhouette_view")),
+        (0.5, w02_viewport_render),
+        (0.5, w02_side_render("CHAR_A_round")),
+        (0.5, w02_side_render("CHAR_B_square")),
+        (0.5, w02_side_render("CHAR_C_triangle")),
     ],
 }
 

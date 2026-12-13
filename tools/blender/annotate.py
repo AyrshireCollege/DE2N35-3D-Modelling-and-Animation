@@ -35,6 +35,29 @@ WEEKS = {
         ]),
         "w01_first_run": ("w01_first_run", None, []),
     },
+    "week02": {
+        "w02_keepers_view": ("w02_keepers_view", None, [
+            ((364, 310, 400, 520), "1.6 m stick", (300, 540)),
+            ((440, 320, 590, 520), "A round", (466, 540)),
+            ((610, 310, 775, 520), "B square", (640, 540)),
+            ((800, 310, 945, 520), "C triangle", (820, 540)),
+        ]),
+        "w02_silhouette_view": ("w02_silhouette_view", None, [
+            ((1136, 26, 1180, 50), "Overlays: off", (980, 96)),
+            ((1207, 26, 1307, 50), "Viewport Shading drop-down", (1150, 140)),
+        ]),
+        # Made by prep_week02 from the real View › Render Viewport Preview output.
+        "w02_silhouettes_front": ("w02_front_strip", None, [
+            (None, "A round", (150, 16)),
+            (None, "B square", (520, 16)),
+            (None, "C triangle", (880, 16)),
+        ]),
+        "w02_silhouettes_side": ("w02_side_strip", None, [
+            (None, "A, side", (16, 16)),
+            (None, "B, side", (436, 16)),
+            (None, "C, side", (856, 16)),
+        ]),
+    },
 }
 
 
@@ -45,15 +68,44 @@ def label(draw, xy, text):
     draw.text((x, y), text, font=FONT, fill=(255, 255, 255))
 
 
+def dark_box(im, pad=50):
+    """Bounding box of the black silhouette pixels, padded."""
+    g = im.convert("L").point(lambda v: 255 if v < 60 else 0)
+    l, t, r, b = g.getbbox()
+    return l - pad, t - pad, r + pad, b + pad
+
+
+def prep_week02(src_dir):
+    """Crop the Viewport Render results into a front strip and a side strip."""
+    front = Image.open(src_dir / "w02_viewport_render_result.png").convert("RGB")
+    fc = front.crop(dark_box(front, 60))
+    fc = fc.resize((1260, round(fc.height * 1260 / fc.width)))
+    fc.save(src_dir / "w02_front_strip.png")
+    tiles = []
+    for k in ("CHAR_A_round", "CHAR_B_square", "CHAR_C_triangle"):
+        im = Image.open(src_dir / f"w02_side_{k}.png").convert("RGB")
+        l, t, r, b = dark_box(im, 60)
+        cx, h = (l + r) // 2, b - t
+        tile = im.crop((cx - h * 3 // 8, t, cx + h * 3 // 8, b)).resize((420, 560))
+        tiles.append(tile)
+    strip = Image.new("RGB", (1260, 560))
+    for i, t in enumerate(tiles):
+        strip.paste(t, (i * 420, 0))
+    strip.save(src_dir / "w02_side_strip.png")
+
+
 def main(week, src_dir):
     src_dir = Path(src_dir)
+    if week == "week02":
+        prep_week02(src_dir)
     for out_name, (src, crop, marks) in WEEKS[week].items():
         im = Image.open(src_dir / f"{src}.png").convert("RGB")
         if crop:
             im = im.crop(crop)
         d = ImageDraw.Draw(im)
         for box, text, pos in marks:
-            d.rectangle(box, outline=ORANGE, width=4)
+            if box:
+                d.rectangle(box, outline=ORANGE, width=4)
             label(d, pos, text)
         im.save(SCREENS / f"{out_name}.png", optimize=True)
         print("wrote", out_name)

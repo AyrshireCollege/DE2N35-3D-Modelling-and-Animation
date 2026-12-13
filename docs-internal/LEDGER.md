@@ -18,16 +18,16 @@ Budgets/stats:  lantern 604 tris (base 60, glass 60, bars 4×28, roof 60, knob 1
 Rubric:         3,3,3,3,3,2,3,3,3,2 = 28/30, pass 1
 Open issues:    Add menu and Adjust Last Operation popups have no screenshots (window capture can't see popups); R6 untested with a real class
 
-## Week 02: The pitch  [status: built (pre-audit)]
-SQA:            O1 treatment (taught and practised); log entry 2
-New skills:     viewport shading (Flat, Custom colour and background); overlays toggle; H hide; Viewport Render to an image; silhouette and shape-language tests
-Reused skills:  primitives, typed transforms, N sidebar, collections (W1)
-Last Light:     lantern → three keeper silhouette blockouts (A round / B square / C triangle)
-Student project: idea → sketches, 3 silhouettes, treatment draft
-Deliverables:   treatment draft, silhouette test, log entry 2
-Budgets/stats:  —
-Rubric:         1,2,3,2,3,2,1,3,2,0 = 19/30 (audit)
-Open issues:    treatment template missing; no worked budget or Scope Calculator; menu path "Render Viewport Preview" needs fixing
+## Week 02: The pitch  [status: reviewed, PR open on content/week02]
+SQA:            O1 treatment (taught with a worked example and template; drafted, all 7 headings); O1 "paperwork reflects the budget" (Scope Calculator hours → budget); groundwork for O1 reference drawings (shape language); authentication (log entry 2)
+New skills:     File › Append (collection); Viewport Shading for silhouettes (Lighting Flat, Color Custom, Background Custom), Overlays off, H / Alt+H; Local View (Numpad / or /); View › Render Viewport Preview + Image › Save As; planning: treatment template, Scope Calculator (hours → verdict → budget); shape language; L/R naming from the character's view
+Reused skills:  primitives; typed Location/Rotation/Dimensions in the N sidebar; Shift+D; numpad views; Home; Outliner collections and M; F2; Save As `_v001`; parenting (lantern copies move by their base); Statistics overlay (W1)
+Last Light:     week01_partC → char_keeper_shapes_v001.blend: keepers A round / B square / C triangle in CHAR_A_round, CHAR_B_square, CHAR_C_triangle, each 1.6 m with a lantern copy; PROPS hidden (week02_partA/B/C.blend). Vote: B's head and hat + C's flared coat (matches the existing keeper reference sheets). LastLight_Treatment_v002.docx; Scope Calculator worked example
+Student project: idea + mood board → treatment draft, Scope Calculator verdict (FITS), budget, three hero silhouettes, team vote; Studio: side silhouettes; Stretch: action silhouettes, Core vs Dream scope
+Deliverables:   treatment draft, Scope Calculator, silhouettes, log entry 2
+Budgets/stats:  keepers 1.6 m tall (measured); tris without lantern: A 6,720 (7 default UV spheres), B 84, C 310; lantern 604. Last Light scope 37.5 h of 38.0 h (13 weeks × 3.25 h × 90%); budget £810.00 + £0.00 + £81.00 = £891.00 (formulas evaluated with the Python `formulas` engine; LibreOffice/Excel not available on this machine)
+Rubric:         3,3,3,3,3,2,3,3,2,2 = 27/30, pass 1
+Open issues:    Day rate £150 is a teaching figure: lecturer to confirm. Week 3 page still has a 10-camera greybox; the treatment now says 8 shots, so rework W3 to match. Viewport Render saves a grey (World) background, taught as-is. No screenshot of the Append file browser or the Shading popover (popups can't be window-captured); the viewport header is annotated instead. Workbook not yet opened in Excel itself
 
 ## Week 03: Shots and turnarounds  [status: built (pre-audit)]
 SQA:            O1 storyboard (≥ 8 frames), O1 reference drawings; log entry 3
@@ -187,15 +187,18 @@ New skills:     (planned) showreel breakdown (turntables, wireframes, shot reel)
 | Emulate Numpad / 3 Button Mouse | 1 | — |
 | Collections (M) | 1 | 2, 4, 5 |
 | Versioned save (Save As `_v001`) | 1 | all |
-| Viewport shading options / overlays | 2 | 9, 10, 12 |
-| Hide (H) | 2 | — |
+| Viewport shading for silhouettes (Flat, Custom colour and background) / overlays | 2 | 9, 10, 12 |
+| Hide (H / Alt+H) | 2 | — |
+| Local View (Numpad /) | 2 | 8, 9 |
+| Scope Calculator (hours → verdict → budget) | 2 | 4 |
+| Treatment (7 headings) | 2 | 3, 4 |
 | Viewport Render to image | 2 | 12 |
 | Shape language / silhouette | 2 | 8 |
 | Camera, focal length, Lock Camera to View | 3 | 4, 5, 11, 12 |
 | Output resolution / fps / frame range | 3 | 4, 12 |
 | Timeline markers + Bind Camera to Markers | 3 | 4 |
 | F12 render + Save As | 3 | 11, 12 |
-| File › Append | 3 | (15) |
+| File › Append | 2 | 3, (15) |
 | Project folders, relative paths | 4 | 11, 12 |
 | Save Incremental | 4 | all after |
 | Edit Mode, select modes, loop select, X-ray | 5 | 6–10 |
