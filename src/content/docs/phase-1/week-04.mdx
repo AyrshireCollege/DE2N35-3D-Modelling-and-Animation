@@ -1,6 +1,6 @@
 ---
 title: 'Week 4: Greenlight'
-description: Plan it, set up your production file, and pitch your teaser to the client. Outcome 1 is handed in.
+description: Plan your production week by week, set up the master scene file, and pitch your teaser to the client. Outcome 1 is handed in.
 sidebar:
   label: 'Week 4 · Greenlight'
   order: 4
@@ -9,120 +9,262 @@ sidebar:
 import { Aside, Steps, Card, CardGrid, FileTree } from '@astrojs/starlight/components';
 import WeekHeader from '../../../components/WeekHeader.astro';
 import Figure from '../../../components/Figure.astro';
-import output from '../../../assets/screens/h4_output.jpg';
-import engine from '../../../assets/screens/h4_render_engine.jpg';
-import cols from '../../../assets/screens/h4_collections.jpg';
-import filemenu from '../../../assets/screens/h4_file_menu.jpg';
+import Key from '../../../components/Key.astro';
+import Tier from '../../../components/Tier.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Download from '../../../components/Download.astro';
+import renderTab from '../../../assets/screens/w04_render.png';
+import outputTab from '../../../assets/screens/w04_output.png';
 
 <WeekHeader
 	week={4}
 	phase="Phase 1 · Pre-production"
-	aim="Leave with a signed-off, achievable plan and a Blender project set up and ready for modelling."
-	outputs={['Production plan', 'Master scene file', 'Signed greenlight form']}
+	aim="Leave with a plan the client has signed, an Outcome 1 pack that’s handed in, and a master scene file ready for modelling."
+	outputs={['Production plan', 'Signed greenlight form', 'Master scene file', 'Outcome 1 hand-in', 'Production log entry 4']}
 	gate="Gate: Outcome 1 handed in today"
 />
 
+<Aside title="Where the look is heading">
+Weeks 1–5 are **blockout**: rough shapes to plan with. From Week 6, everything you finish aims for a **PS1-era low-poly** look: few triangles, small pixel-sharp textures, simple surfaces. Plan your hours with that in mind: see the [Studio Bible](../../toolkit/studio-bible/#our-look-ps1-era-low-poly).
+</Aside>
+
+## You’ll leave with
+
+- A **production plan**: one A4 page, Week 5 to Week 18, that the client has agreed. This is Outcome 1 evidence.
+- A **signed greenlight form** recording exactly what you and the client agreed.
+- Your **Outcome 1 pack handed in**: treatment, storyboard, three reference sheets and the plan. See [Outcome 1: what to hand in](../../assessment/outcome-1/).
+- A **master scene file** set up the way a studio would, ready for Week 5.
+
 ## Today
 
-| Time | What we’re doing |
-| --- | --- |
-| 0:00 | Warm-up: speed-model a treasure chest (about 80 cm wide) |
-| 0:15 | Writing a production plan; cutting scope |
-| 0:35 | **Tutorial:** setting up the production file |
-| 1:20 | **Challenge:** your plan, your file, final polish |
-| 2:00 | Break |
-| 2:10 | **Greenlight pitches:** 3 minutes each, plus 2 for questions |
-| 3:45 | Outcome 1 hand-in check |
-| 3:55 | Production log, entry 4 |
+| Time | Min | What we’re doing |
+| --- | --- | --- |
+| 0:00 | 10 | Warm-up: speed-model a treasure chest about 80 cm wide, from primitives |
+| 0:10 | 20 | Key ideas: the production plan, Must / Should / Could, what the client signs |
+| 0:30 | 40 | **Tutorial:** file the pack, set up the master scene, read the Last Light plan (Parts A–C) |
+| 1:10 | 45 | **Challenge:** your plan, your master scene, final polish |
+| 1:55 | 10 | Break |
+| 2:05 | 100 | **Greenlight pitches:** 3 minutes each, plus 2 for client questions and sign-off |
+| 3:45 | 10 | Outcome 1 hand-in on MyLearning |
+| 3:55 | 5 | Production log, entry 4 |
 
-## Planning and scope
+This is a gate week, so the pitches take the time the tutorial and challenge would normally share.
 
-Your production plan has one row per week from Week 5 to Week 17: the task, the asset, and what “done” looks like. The gate weeks (9, 12, 15 and 17) are already marked in the template. Leave some buffer time.
+## Key ideas
+
+### A plan is a promise you can check
+
+Your **production plan** has one row per week from Week 5 to Week 18. Each row says:
+
+- **the task:** one thing you can finish that week, such as “the lantern”, not “props”;
+- **done when:** how you (and the client) will know it’s finished, as something you can check;
+- **hours:** taken from your Scope Calculator, so the plan and the budget agree.
+
+The SQA asks for a written plan of the work **week by week**, and for the plan to be used as a tool to keep you on target, not filed and forgotten. So there’s a **Done ✓** column: tick and date each row as you finish it. That ticked plan is evidence too.
+
+### Totals hide crunches
+
+The Week 2 Scope Calculator checked your **total** hours. The week-by-week plan checks something it can’t: **when** the hours fall. Last Light fits in total (37.5 of 38.0 hours), but skills arrive in order: you can’t animate before Week 13. So the animation weeks need more than the 3.25 hours a week we have:
+
+| Weeks | Hours planned | Hours available | |
+| --- | --- | --- | --- |
+| 5–12 (modelling) | 18.0 | 26.0 | 8 spare |
+| 13–17 (animation) | 19.5 | 16.25 | 3.25 short |
+
+That’s normal in real productions, and the plan is how you see it in Week 4 instead of Week 16. Last Light’s fix: book the extra home-study hours for Weeks 15–17 now, and use the spare hours in Weeks 9–12 to finish every asset properly, so nothing spills into the animation weeks.
+
+### Must, Should, Could
 
 <CardGrid>
-	<Card title="Must">The teaser fails without it: one hero, three props, one location, 30 seconds, a moving camera.</Card>
-	<Card title="Should">Makes it better, and there’s a plan for it: a walk cycle, a lighting change, a title card.</Card>
-	<Card title="Could">Only if there’s time: particles, cloth, a cameo, sound.</Card>
+	<Card title="Must">The teaser fails without it: one hero, three props, one location with a landmark, 30 seconds, a moving camera. These are in your plan’s rows.</Card>
+	<Card title="Should">Makes it better, and there’s time for it if nothing goes wrong: a light that flickers, an animated title. List them under the plan.</Card>
+	<Card title="Could">Only if you’re ahead: dust in a light beam, sound effects, a cameo. Never start a Could before every Must is done.</Card>
 </CardGrid>
 
-## Tutorial: production file setup
+### What the client signs
 
-<span class="label label-tut">Tutorial · about 45 minutes</span>
+At the end of your pitch the client signs a **greenlight form**: the Outcome 1 pack was seen, this is the agreed scope (assets, shots, hours, budget), and these are the changes. From then on, your work is judged against what was signed. That’s exactly why the SQA asks for paperwork that’s **clear**: a client needs to see what they’re paying for. Clarity matters more than artistry.
 
-### Part A: Project folders
+<Aside title="Where else you’ll use this">
+Planning work week by week, spotting a crunch early and agreeing scope in writing are how every project runs: games, film, software, events, even your final-year project. Pitching in three minutes to someone who’s trying to make it smaller is a skill most people never practise.
+</Aside>
+
+## Tutorial: production-ready
+
+<span class="label label-tut">Tutorial · about 40 minutes</span>
+
+### Part A: File the Outcome 1 pack (10 min)
+
+You made your project folder in Week 1. Today everything goes in its place, named properly, so the client and the assessor can find it.
 
 <FileTree>
-- LastLight/
-	- 01_Planning/ treatment, storyboard, production plan
-	- 02_Reference/ mood board, reference sheets
-	- 03_Blender/ all .blend files
-	- 04_Textures/ image textures (from Week 11)
-	- 05_Renders/ turntables, frames
+- Surname_Teaser/
+	- 01_Planning/
+		- treatment_v003.docx
+		- storyboard_v002.png
+		- production_plan_v001.docx
+		- scope_calculator_v002.xlsx
+		- greenlight_signoff.jpg (a photo, after your pitch)
+	- 02_Reference/
+		- ref_hero_v001.png
+		- ref_heroprop_v001.png
+		- ref_location_v001.png
+		- moodboard_v001.png
+	- 03_Blender/ every .blend file
+	- 04_Textures/ image textures (from Week 10)
+	- 05_Renders/
+		- frames/ the final render goes here in Week 17
 	- 06_Final/ the finished teaser
 </FileTree>
 
-### Part B: The master scene file
-
 <Steps>
 
-1. Open your storyboard `.blend` and choose **File › Save As**: `03_Blender/scene_lastlight_v001.blend`. Starting from the storyboard keeps your cameras and markers.
+1. **Check the folders.** Your `Surname_Teaser` folder has the six numbered folders. Missing one? Download the empty folder set below and copy your work in.
 
-2. **Units:** in the Scene tab, check Metric and Unit Scale `1.000`.
+2. **Move and rename.** Put each piece of the pack where the tree shows, with a version number. Your highest version is the one you hand in.
 
-3. **Format:** in the Output tab, check `1920 × 1080` at `100%`, `24` fps, frames `1` to `720`.
-
-4. **Render engine:** switch back to **EEVEE** in the Render tab.
-
-5. **Output path:** set it to `//../05_Renders/frames/LL_` with File Format **PNG**. The `//` means “next to this .blend file”, so the path still works if the folder moves.
-
-6. **Collections:** in the Outliner, add `CHAR`, `PROPS`, `ENV`, `CAMERAS` and `LIGHTS`, and give each a colour tag.
-
-7. **Sort everything** into its collection, and rename greybox pieces with a `GREY_` prefix.
-
-8. **Save Incremental** (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd>) to make `v002`.
+3. **Open each file once** and check it’s the latest version. A storyboard that still says 10 shots when your treatment says 8 confuses the client.
 
 </Steps>
 
-<div class="shot-row not-content">
-	<Figure src={output} alt="Output properties: 1920 by 1080, 24 fps, frames 1 to 720, output path and PNG highlighted" caption="Steps 3 and 5: the Output tab." />
-	<Figure src={engine} alt="Render properties with Render Engine set to EEVEE" caption="Step 4: the Render tab." />
-	<Figure src={cols} alt="Outliner with colour-tagged collections and GREY_ objects" caption="Steps 6 and 7: colour-tagged collections." />
-</div>
+<Download file="templates/DE2N35_Project_Folders.zip" label="Empty project folders (Surname_Teaser)" kind="Zip file" />
 
-<Figure src={filemenu} alt="The File menu with Save Incremental highlighted" caption="Step 8: File › Save Incremental. It’s greyed out until the file has been saved once." width={420} />
+### Part B: The master scene file (20 min)
 
-<Aside>From Week 5, each finished asset lives in its own file, such as `char_keeper_v001.blend`. In Week 15 you’ll bring them into the master scene with File › Link or Append. One broken file never takes down the whole teaser.</Aside>
+The **master scene** is the one file where everything comes together in Weeks 15–17: the set, the cast, the cameras and the lights. Starting it from your storyboard file keeps the cameras and markers you placed in Week 3.
 
-## Challenge: get pitch-ready
+<Steps>
+
+1. **Save as the master.** Open `env_room_greybox_v001.blend` (your storyboard file) and choose **File › Save As** (<Key k="Shift+Ctrl+S" />): `03_Blender/scene_lastlight_v001.blend`.
+
+2. **Units.** In **Scene** properties › **Units**, check Unit System **Metric** and Unit Scale `1.000`.
+
+3. **Format.** In **Output** properties, check Resolution `1920` × `1080` at `100%`, Frame Rate `24 fps`, and Frame Range `1` to `720`. You set these in Week 3; a master file is where you check them again.
+
+4. **Render engine.** In **Render** properties set **Render Engine** to **EEVEE**. Workbench was right for fast storyboard frames; EEVEE is what the finished teaser renders with.
+
+5. **Output path.** In **Output** properties › **Output**, type `//../05_Renders/frames/LL_` and check File Format is **PNG**. The `//` means “start from the folder this .blend file is in”, and `../` means “go up one folder”. So the frames land in `05_Renders/frames/` wherever the project folder is copied. On Windows Blender shows the slashes as `\`: that’s fine.
+
+6. **A lights collection.** Right-click **Scene Collection** › **New Collection** and rename it `LIGHTS`. It stays empty until Week 16, but the master scene has a place for everything from the start.
+
+7. **Colour tags.** Right-click each collection and click a colour in the row of colour squares near the bottom of the menu. Use the same colours every time, so you can read the Outliner at a glance:
+
+   | Collection | Colour |
+   | --- | --- |
+   | `CHAR_keeper` | Red |
+   | `PROPS` | Orange |
+   | `LIGHTS` | Yellow |
+   | `ENV` | Green |
+   | `CAMERAS` | Blue |
+
+8. **Mark the stand-ins.** Right-click `ENV` › **Select Objects**. Choose **Edit › Batch Rename…** (<Key k="Ctrl+F2" />). Check Type is **Objects** and the source is **Selected**, set Operation to **Find/Replace**, Find `ENV_` and Replace `GREY_`, then **OK**. All seven greybox pieces are now `GREY_…`. The prefix says “stand-in, to be replaced”: in Week 7 your kit replaces every `GREY_` piece, and anything still grey is unfinished.
+
+9. **Save a new version.** Save (<Key k="Ctrl+S" />), then **File › Save Incremental** (<Key k="Ctrl+Alt+S" />). Blender saves `scene_lastlight_v002.blend` and keeps v001 untouched.
+
+</Steps>
+
+<Figure src={renderTab} alt="Blender 5.3 looking through CAM_01 at the greybox room. Labelled boxes mark the Outliner, with five collections each showing a different colour (ENV green, CHAR_keeper red, PROPS orange, CAMERAS blue, LIGHTS yellow), and the Render Engine set to EEVEE" caption="The master scene: colour-tagged collections and EEVEE." />
+
+<Figure src={outputTab} alt="Output properties with labelled boxes on Resolution 1920 by 1080, Frame Range End 720, the output path //..\05_Renders\frames\LL_ and File Format PNG" caption="Output properties: the relative output path and PNG, ready for Week 17." />
+
+<Checkpoint week={4} part="B" state="The Last Light master scene: EEVEE, frames 1–720, output //../05_Renders/frames/LL_ as PNG, colour-tagged collections including LIGHTS, greybox pieces renamed GREY_." />
+
+<Aside>From Week 5 each finished asset lives in its own file, such as `char_keeper_v001.blend`. In Week 15 you bring them into the master scene with **File › Link** or **Append**. One broken file never takes down the whole teaser.</Aside>
+
+### Part C: Read the Last Light plan (10 min)
+
+Here’s the Last Light production plan. The hours come straight from its Scope Calculator (Week 2): assets 20 h, shots 14.5 h, edit and render 3 h.
+
+| Week | Class topic | Last Light task | Done when… | Hours |
+| --- | --- | --- | --- | --- |
+| 5 | Greybox | Stair landmark from the room sheet; greybox walls with real thickness | Stair 3.0 m tall, matches the sheet; every camera still frames its shot | 2.5 |
+| 6 | Hero prop | Lantern rebuilt in the PS1 style | Under 1,000 triangles; origin on the base; matches the lantern sheet | 3.0 |
+| 7 | Environment kit | Floor, wall, doorway and corner pieces; room rebuilt from the kit | 4 pieces on a 1 m grid, each under 150 triangles | 3.0 |
+| 8 | Character I | Keeper: head, hat, coat and arms from overlapping pieces | Lines up with every guide line on the turnaround | 3.0 |
+| 9 | Character II · **Check-in** | Keeper: legs and hands; clean-up checklist | Under 3,000 triangles (aim 800–2,000); clean-up passes | 2.0 |
+| 10 | UVs | Keeper unwrapped; crate and rope coil modelled and unwrapped | No stretching on the checker; each prop under 300 triangles | 2.5 |
+| 11 | Surfacing | Palette on props and kit; keeper texture (256 × 256) | Every asset surfaced; Closest interpolation on every texture | 1.5 |
+| 12 | Asset review · **Outcome 2** | Fixes from the review; turntables | 4+ surfaced models handed in | 0.5 |
+| 13 | Bring it to life | Shot 6: the keeper lifts the lantern | Plays smoothly with ease in and out and a hold | 3.5 |
+| 14 | Rigging | Keeper rig; shot 1 camera push-in | The keeper poses without pieces pulling apart | 3.0 |
+| 15 | Layout and blocking · **Animatic** | Shots 2 and 3 blocked | The 30 s animatic plays; client feedback written down | 4.0 |
+| 16 | Polish and light | Shots 4, 5 and 7; lighting | Arcs and holds checked; three-point and world light | 5.0 |
+| 17 | Delivery · **Outcome 3** | Shot 8 and title; edit and final render | 720 PNG frames and an MP4, exactly 30 s | 4.0 |
+| 18 | Premiere | Showreel entry | Turntables, wireframes and the teaser in one reel | – |
+| | | | **Total** | **37.5** |
+
+**Should:** the lantern flickers as it lights (Week 16); animated title text (Week 17). **Could:** dust in the light beam; door creak and footsteps.
+
+Notice three things: every task is **one finishable thing**; every “done when” is **something you can check**; and the gate weeks are marked, so nothing due at a gate is planned for after it.
+
+<Download file="templates/DE2N35_Production_Plan_Template.docx" label="Production plan template (A4)" kind="Word document" />
+<Download file="templates/LastLight_Production_Plan_v001.docx" label="Last Light production plan (example)" kind="Word document" />
+
+## Challenge: get greenlit
 
 <span class="label label-chal">Challenge · assessed project</span>
 
-<Steps>
+**Counts towards:** Outcome 1 (the week-by-week production plan, and the complete Outcome 1 pack) and authentication (the signed form and log entry 4). Use Part C’s plan as your model and Part B for the file.
 
-1. **Production plan:** Weeks 5–17, task, asset and what done looks like.
+### Core
 
-2. **Production file:** same folders and settings as Last Light, built from your storyboard, in `Surname_Teaser/`.
+<Tier level="core" />
 
-3. **Final polish:** treatment, storyboard and reference sheets checked against the [Greenlight checklist](../../assessment/gates/#week-4-greenlight).
+- [ ] **Production plan** on the template: one row for each of Weeks 5–18, each with a task, a “done when” and hours.
+- [ ] The plan’s total hours **match your Scope Calculator**, and the treatment’s budget still matches both.
+- [ ] Your **Outcome 1 pack** is filed and named as in Part A and checked against [Outcome 1: what to hand in](../../assessment/outcome-1/).
+- [ ] You pitch, and the client fills in and signs your **greenlight form**.
 
-</Steps>
+### Studio
+
+<Tier level="studio" />
+
+- [ ] **Master scene file** set up as in Part B from your own storyboard file: EEVEE, relative output path, colour-tagged collections, `GREY_` stand-ins, saved as `scene_<name>_v002.blend`.
+- [ ] Your plan **shows its crunch weeks**: compare each week’s hours with the 3.25 you have, and write one line on how you’ll cover any shortfall.
+- [ ] Should and Could items listed under the plan.
+
+### Stretch
+
+<Tier level="stretch" />
+
+- [ ] **A plan B:** mark the one Must you would cut first if you fell two weeks behind, and what the teaser would lose. Show it to the client in your pitch.
+- [ ] Present your pitch from a single slide deck (5 slides, no more), with your storyboard frames and one reference sheet.
 
 ## Your greenlight pitch
 
 <span class="label label-gate">Gate · Outcome 1</span>
 
-Three minutes, then two for client questions.
+Three minutes, then two for client questions and the sign-off.
 
 | Time | Show |
 | --- | --- |
 | 30 s | The hook: your game in one sentence, plus your mood board |
 | 90 s | The teaser: walk through your storyboard, beat by beat |
 | 30 s | The assets: one reference sheet (your hero or hero prop) |
-| 30 s | The plan: your must-haves and when each is done |
+| 30 s | The plan: your Musts, your crunch weeks, and how you’ll cover them |
 
-<Aside type="caution" title="Fair warning">The client’s job today is to make it smaller. A second character becomes a prop or a shadow in the doorway; a 20-shot storyboard becomes 12 stronger shots; a city becomes one street corner. A cut isn’t a criticism. It’s how teasers get finished.</Aside>
+<Aside type="caution" title="Fair warning">
+The client’s job today is to make it **smaller**. A second character becomes a prop or a shadow in a doorway; a 20-shot storyboard becomes 12 stronger shots; a city becomes one street corner. A cut isn’t a criticism. It’s how teasers get finished. Write every change on the form before you sign it.
+</Aside>
+
+If the client says **Not yet**, you get a resubmission date on the form and a short list of what to fix. See [Outcome 1: what to hand in](../../assessment/outcome-1/#not-yet-what-happens-next).
+
+## Common problems
+
+| What you see | Why | Fix |
+| --- | --- | --- |
+| The plan’s total doesn’t match the Scope Calculator | Hours were guessed again instead of copied | Copy each asset’s and shot’s hours from the calculator, then add them up |
+| A row says “props” or “animation” | The task is too big to finish in one week | Split it: one prop, one shot, one stage per row |
+| “Done when” says “looks good” | You can’t check “looks good” | Write a number or a match: “under 1,000 triangles”, “matches the sheet” |
+| Save Incremental is greyed out | The file has never been saved | Save it once with **File › Save As**, then try again |
+| Frames would render to `/tmp` | The output path wasn’t changed | Output properties › Output: `//../05_Renders/frames/LL_` |
+| The path breaks when the folder moves | It’s an absolute path, like `C:\Users\…` | Retype it starting with `//` |
+| Batch Rename changed nothing | No objects were selected, or Find didn’t match the case | Select the `ENV` objects first; type `ENV_` in capitals |
+| The pitch overruns | Too much time on the story | Rehearse once with a timer: 30 / 90 / 30 / 30 seconds |
 
 ## Before you go
 
-- [ ] Outcome 1 pack saved in `01_Planning` and `02_Reference`
-- [ ] Production log entry 4: your signed-off plan and what the client changed
+- [ ] Outcome 1 pack uploaded to MyLearning (see [Outcome 1: what to hand in](../../assessment/outcome-1/))
+- [ ] A photo of your signed greenlight form in `01_Planning`
+- [ ] Production log entry 4 (dated): your signed-off plan, what the client changed, and your crunch weeks
+- [ ] This week (about 1 hour): make the client’s changes to your plan and storyboard, and save them as new versions

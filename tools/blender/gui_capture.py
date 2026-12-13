@@ -276,6 +276,34 @@ def w03_ortho():
     area("PROPERTIES").spaces.active.context = "DATA"
 
 
+# Week 4 ----------------------------------------------------------------------
+def w04_open():
+    bpy.ops.wm.open_mainfile(filepath=str(REPO / "examples/last-light/week04_partB.blend"))
+
+
+def w04_render_tab():
+    scene = bpy.context.scene
+    scene.frame_set(1)
+    a, r, s = v3d()
+    s.region_3d.view_perspective = "CAMERA"
+    s.region_3d.view_camera_zoom = 0
+    s.region_3d.view_camera_offset = (0, 0)
+    for o in bpy.data.objects:
+        o.select_set(False)
+    o = area("OUTLINER")
+    with bpy.context.temp_override(window=win(), area=o, region=region(o)):
+        bpy.ops.outliner.expanded_toggle()
+        bpy.ops.outliner.expanded_toggle()
+    area("PROPERTIES").spaces.active.context = "RENDER"
+
+
+def w04_output_tab():
+    area("PROPERTIES").spaces.active.context = "OUTPUT"
+    p = area("PROPERTIES")
+    with bpy.context.temp_override(window=win(), area=p, region=region(p)):
+        bpy.ops.view2d.scroll_down(deltax=0, deltay=600)
+
+
 SHOTS = {
     "week01": [
         (1.5, w01_first_run),
@@ -311,6 +339,13 @@ SHOTS = {
         (0.5, w03_open_turn),
         (1.0, w03_ortho),
         (1.5, lambda: shoot("w03_ortho_camera")),
+    ],
+    "week04": [
+        (1.5, w04_open),
+        (1.0, w04_render_tab),
+        (1.5, lambda: shoot("w04_render")),
+        (0.5, w04_output_tab),
+        (1.5, lambda: shoot("w04_output")),
     ],
 }
 

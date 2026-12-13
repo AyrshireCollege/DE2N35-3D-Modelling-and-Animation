@@ -58,7 +58,7 @@ export default defineConfig({
 				},
 				{
 					label: 'Assessment',
-					items: [{ slug: 'assessment/gates' }],
+					items: [{ slug: 'assessment/gates' }, { slug: 'assessment/outcome-1' }],
 				},
 				{
 					label: 'Toolkit',
