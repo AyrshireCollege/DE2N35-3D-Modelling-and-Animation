@@ -235,5 +235,32 @@
         -37
       ]
     }
+  },
+  "week04": {
+    "_blender": "5.3.1",
+    "_built": "2026-12-13",
+    "checkpoint_B": {
+      "bytes": 105905,
+      "file": "week04_partB.blend"
+    },
+    "collections": [
+      "CAMERAS",
+      "CHAR_keeper",
+      "ENV",
+      "LIGHTS",
+      "PROPS"
+    ],
+    "grey_objects": [
+      "GREY_floor",
+      "GREY_stair",
+      "GREY_table",
+      "GREY_wall_back_L",
+      "GREY_wall_back_R",
+      "GREY_wall_back_top",
+      "GREY_wall_left"
+    ],
+    "objects": 31,
+    "output_path": "//../05_Renders/frames/LL_",
+    "render_engine": "BLENDER_EEVEE"
   }
 }

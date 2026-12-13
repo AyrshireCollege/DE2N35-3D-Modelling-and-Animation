@@ -40,16 +40,16 @@ Budgets/stats:  keeper blockout 1.6 m × 0.815 m, 196 tris, 7 parts; room greybo
 Rubric:         3,3,3,3,3,2,3,3,3,2 = 28/30, pass 2 (pass 1: R4 = 2, 27/30)
 Open issues:    storyboard template .docx not opened in Word (no Word or LibreOffice on the build machine); tutorial timing untested with a class; W8 page still points at the old public/ref keeper sheets (W8 rework will use the W3 front/side PNGs)
 
-## Week 04: Greenlight  [status: built (pre-audit)]  GATE O1
-SQA:            O1 production plan; **O1 hand-in**; client sign-off; log entry 4
-New skills:     project folder structure; relative output paths (//); render engine switch; collection colour tags; Save Incremental; MoSCoW scoping
-Reused skills:  output settings, markers and cameras (W3); collections (W1)
-Last Light:     storyboard file → master scene `scene_lastlight_v001/v002.blend`
-Student project: paperwork → signed-off O1 pack and production file
-Deliverables:   production plan, master scene file, greenlight sign-off
-Budgets/stats:  —
-Rubric:         2,2,3,2,3,2,1,2,2,0 = 19/30 (audit)
-Open issues:    production-plan template missing; O1 gate page with SQA mapping missing
+## Week 04: Greenlight  [status: reviewed]  GATE O1
+SQA:            O1 A4 week-by-week plan; **O1 hand-in** (treatment, storyboard, ≥3 A4 sheets, plan) via the new assessment/outcome-1 page; client sign-off form; authentication log entry 4
+New skills:     relative output path (//) + PNG; Render Engine EEVEE; Outliner colour tags + Batch Rename (Ctrl+F2, Find/Replace); Save Incremental (Ctrl+Alt+S). Planning: production plan (task / done when / hours / done ✓), crunch check, MoSCoW, greenlight sign-off
+Reused skills:  Save As and versioning, Scene Units, collections (W1); Select Objects (W2); output format, frame range, cameras and markers (W3); Scope Calculator, treatment (W2); storyboard and sheets (W3)
+Last Light:     week03_partE → scene_lastlight_v001/v002 (EEVEE, 1–720, output //../05_Renders/frames/LL_ PNG, LIGHTS collection, colour tags, GREY_ stand-ins, 31 objects). Checkpoint week04_partB.blend (103 KB). LastLight_Production_Plan_v001.docx (37.5 h of 38.0)
+Student project: O1 paperwork → O1 pack handed in, signed greenlight form, production plan, master scene file
+Deliverables:   production plan, signed form, O1 hand-in, master scene, log entry 4. Downloads: production plan template + example, sign-off form, project folder zip
+Budgets/stats:  Last Light plan: Weeks 5–12 18.0 h of 26.0; Weeks 13–17 19.5 h of 16.25 (3.25 h crunch, covered by booked home study)
+Rubric:         3,3,3,3,3,2,3,3,3,2 = 28/30, pass 1
+Open issues:    "Not yet" resubmission date = end of Week 5 (confirmed 2026-12-13); pitch slot fits about 20 students; Word files not opened in Word
 
 ## Week 05: Greybox  [status: built (pre-audit)]
 SQA:            O2 (make and modify models to scale); log entry 5
@@ -203,8 +203,11 @@ New skills:     (planned) showreel breakdown (turntables, wireframes, shot reel)
 | Outliner Delete Hierarchy | 3 | — |
 | Storyboard layout, reference sheet at a stated scale | 3 | 4, 8 |
 | File › Append | 2 | 3, (15) |
-| Project folders, relative paths | 4 | 11, 12 |
+| Project folders, relative paths | 1 (folders), 4 (relative output path) | 11, 12, 17 |
 | Save Incremental | 4 | all after |
+| Render Engine EEVEE | 4 | 12, 16, 17 |
+| Outliner colour tags, Batch Rename | 4 | 7 |
+| Production plan, crunch check, greenlight sign-off | 4 | 9, 12, 15 |
 | Edit Mode, select modes, loop select, X-ray | 5 | 6–10 |
 | Loop cut and slide | 5 | 7, 8, 9 |
 | Delete faces, Bridge Edge Loops | 5 | — |
