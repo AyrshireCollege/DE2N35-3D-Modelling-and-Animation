@@ -1,0 +1,44 @@
+{
+  "week01": {
+    "_blender": "5.3.1",
+    "_built": "2026-12-13",
+    "base_dimensions_m": [
+      0.16,
+      0.16,
+      0.03
+    ],
+    "base_origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "checkpoint_A": {
+      "bytes": 85633,
+      "file": "week01_partA.blend"
+    },
+    "checkpoint_B": {
+      "bytes": 95273,
+      "file": "week01_partB.blend"
+    },
+    "checkpoint_C": {
+      "bytes": 95513,
+      "file": "week01_partC.blend"
+    },
+    "lantern_floor_z_m": 0.0,
+    "lantern_height_m": 0.35,
+    "lantern_objects": 9,
+    "lantern_tris": 604,
+    "lantern_width_m": 0.17,
+    "per_object_tris": {
+      "SM_lantern_bar_01": 28,
+      "SM_lantern_bar_02": 28,
+      "SM_lantern_bar_03": 28,
+      "SM_lantern_bar_04": 28,
+      "SM_lantern_base": 60,
+      "SM_lantern_glass": 60,
+      "SM_lantern_handle": 192,
+      "SM_lantern_knob": 120,
+      "SM_lantern_roof": 60
+    }
+  }
+}

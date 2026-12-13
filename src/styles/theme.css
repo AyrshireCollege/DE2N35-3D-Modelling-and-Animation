@@ -228,3 +228,12 @@ kbd {
 		grid-template-columns: 1fr;
 	}
 }
+
+/* On small screens, wide tables scroll inside the page instead of widening it. */
+@media (max-width: 50rem) {
+	.sl-markdown-content table {
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
+	}
+}

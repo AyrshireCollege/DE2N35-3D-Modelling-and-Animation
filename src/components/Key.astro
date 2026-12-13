@@ -31,17 +31,18 @@ const same = macParts.join('+') === parts.join('+');
 ---
 
 <span class="key"
-	>{parts.map((p, i) => (<>{i > 0 && '+'}<kbd>{p}</kbd></>))}{
+	><span class="key-group">{parts.map((p, i) => (<>{i > 0 && '+'}<kbd>{p}</kbd></>))}</span>{
 		!same && (
-			<span class="key-mac">
-				{' '}(macOS: {macParts.map((p, i) => (<>{i > 0 && '+'}<kbd>{p}</kbd></>))})
-			</span>
+			<>
+				{' '}
+				<span class="key-group key-mac">(macOS: {macParts.map((p, i) => (<>{i > 0 && '+'}<kbd>{p}</kbd></>))})</span>
+			</>
 		)
 	}</span
 >
 
 <style>
-	.key {
+	.key-group {
 		white-space: nowrap;
 	}
 	.key-mac {

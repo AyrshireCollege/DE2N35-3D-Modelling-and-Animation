@@ -50,7 +50,8 @@ def target(item) -> str:
     return op
 
 
-win = blender_default.generate_keymaps(blender_default.Params())
+# Match Blender 5.3 factory preferences: left-click select, Space plays animation.
+win = blender_default.generate_keymaps(blender_default.Params(select_mouse="LEFT", spacebar_action="PLAY"))
 mac = keyconfig_data_oskey_from_ctrl_for_macos(win)
 
 for name in NAMES:
