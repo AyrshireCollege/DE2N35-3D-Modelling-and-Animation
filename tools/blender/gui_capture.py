@@ -544,6 +544,113 @@ def w06_wire_render():
     bpy.data.images["Render Result"].save_render(str(OUT / "w06_wire_render.png"))
 
 
+# Week 7 ----------------------------------------------------------------------
+def w07_open(part):
+    def step():
+        bpy.ops.wm.open_mainfile(filepath=str(REPO / f"examples/last-light/week07_part{part}.blend"))
+    step.__name__ = f"w07_open_{part}"
+    return step
+
+
+def w07_view(target, dist, rot, persp=True):
+    def step():
+        a, r, s = v3d()
+        s.show_object_viewport_camera = False
+        s.region_3d.view_perspective = "PERSP" if persp else "ORTHO"
+        s.region_3d.view_rotation = Euler((radians(rot[0]), radians(rot[1]), radians(rot[2]))).to_quaternion()
+        s.region_3d.view_location = target
+        s.region_3d.view_distance = dist
+    step.__name__ = "w07_view"
+    return step
+
+
+def w07_outliner_env():
+    o_area = area("OUTLINER")
+    with bpy.context.temp_override(window=win(), area=o_area, region=region(o_area)):
+        bpy.ops.outliner.show_one_level(open=False)
+        bpy.ops.outliner.show_one_level(open=True)
+
+
+def w07_pivot():
+    """Part A: the wall piece selected; its origin dot on the grid corner; Location in the sidebar."""
+    select_only(bpy.data.objects["SM_kit_wall_1m"])
+    sidebar_item()
+    a, r, s = v3d()
+    s.overlay.show_stats = False
+    area("PROPERTIES").spaces.active.context = "OBJECT"
+
+
+def w07_snapping():
+    """Part C: snapping on, Snap Target Vertex, Snap Base Active; the popover open."""
+    ts = bpy.context.scene.tool_settings
+    ts.use_snap = True
+    ts.snap_elements = {"VERTEX"}
+    ts.snap_target = "ACTIVE"
+    select_only(bpy.data.objects["SM_kit_wall_1m.001"])
+    a, r, s = v3d()
+    s.show_region_ui = False
+    hdr = region(a, "HEADER")
+    w = win()
+    # The magnet's drop-down sits in the header's middle; open it the way a student does.
+    with bpy.context.temp_override(window=w, area=a, region=hdr):
+        bpy.ops.wm.call_panel(name="VIEW3D_PT_snapping", keep_open=True)
+
+
+def w07_linked():
+    """Part C: a wall selected; Object Data tab shows its mesh has 5 users."""
+    select_only(bpy.data.objects["SM_kit_wall_1m.003"])
+    a, r, s = v3d()
+    s.show_region_ui = False
+    area("PROPERTIES").spaces.active.context = "DATA"
+
+
+def w07_array():
+    select_only(bpy.data.objects["SM_stair"])
+    a, r, s = v3d()
+    s.show_region_ui = False
+    s.overlay.show_stats = True
+    area("PROPERTIES").spaces.active.context = "MODIFIER"
+
+
+def w07_stats():
+    """Part E: the cast and the old lantern hidden (eye icons), so Statistics shows the room."""
+    for name in ("CHAR_keeper", "PROPS"):
+        lc = bpy.context.view_layer.layer_collection.children.get(name)
+        if lc:
+            lc.hide_viewport = True
+    for o in bpy.data.objects:
+        o.select_set(False)
+    a, r, s = v3d()
+    s.overlay.show_stats = True
+    s.show_region_ui = False
+
+
+def w07_wire_render():
+    a, r, s = v3d()
+    for o in bpy.data.objects:
+        o.select_set(False)
+    s.overlay.show_stats = False
+    s.overlay.show_wireframes = True
+    s.overlay.wireframe_threshold = 1.0
+    s.overlay.show_floor = False
+    s.overlay.show_axis_x = s.overlay.show_axis_y = False
+    s.overlay.show_cursor = False
+    s.overlay.show_object_origins = False
+    s.overlay.show_wireframes = False
+    with bpy.context.temp_override(window=win(), area=a, region=r):
+        bpy.ops.render.opengl()
+    bpy.data.images["Render Result"].save_render(str(OUT / "w07_shaded_render.png"))
+    s.overlay.show_wireframes = True
+    with bpy.context.temp_override(window=win(), area=a, region=r):
+        bpy.ops.render.opengl()
+    bpy.data.images["Render Result"].save_render(str(OUT / "w07_wire_render.png"))
+
+
+def w07_report():
+    o = bpy.context.active_object
+    print("CAPTURE REPORT active", o.name if o else None, "mesh users", o.data.users if o else None)
+
+
 
 SHOTS = {
     "week01": [
@@ -631,6 +738,32 @@ SHOTS = {
         (0.5, w06_select_all),
         (1.5, lambda: shoot("w06_stats")),
         (0.5, w06_wire_render),
+    ],
+    "week07": [
+        (1.5, w07_open("A")),
+        (0.5, w07_outliner_env),
+        (0.5, w07_pivot),
+        (1.0, w07_view((-1.5, 0.6, 0.9), 6.5, (62, 0, -38))),
+        (1.5, lambda: shoot("w07_pivot")),
+        (0.5, w07_open("C")),
+        (0.5, w07_outliner_env),
+        (0.5, w07_linked),
+        (0.2, w07_report),
+        (1.0, w07_view((-0.4, 0.4, 1.0), 9.5, (58, 0, -30))),
+        (1.5, lambda: shoot("w07_linked")),
+        (0.5, w07_view((0.2, 1.6, 0.8), 6.0, (60, 0, -20))),
+        (0.8, w07_snapping),
+        (1.5, lambda: shoot("w07_snapping")),
+        (0.5, w07_open("D")),
+        (0.5, w07_array),
+        (1.0, w07_view((1.3, 1.2, 1.5), 6.0, (72, 0, 30))),
+        (1.5, lambda: shoot("w07_array")),
+        (0.5, w07_open("E")),
+        (0.5, w07_outliner_env),
+        (0.5, w07_stats),
+        (1.0, w07_view((-0.1, 0.2, 1.0), 10.0, (60, 0, 40))),
+        (1.5, lambda: shoot("w07_stats")),
+        (0.5, w07_wire_render),
     ],
     "week04": [
         (1.5, w04_open),
