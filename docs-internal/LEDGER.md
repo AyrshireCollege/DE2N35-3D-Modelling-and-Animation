@@ -73,16 +73,16 @@ Budgets/stats:  lantern 604 → A 668 → B 668 → C 800 → D 656 → E **708 
 Rubric:         3,3,3,3,3,2,2,3,3,3 = 28/30, pass 1 (then a readability tidy in Part A)
 Open issues:    Unity editor not installed on the build machine: the FBX is checked by parsing and Blender re-import only; Unity check in W12. FBX "Apply Transform" is flagged experimental with animation: re-test when the lantern is animated (W13). Checkpoints B–E are ~270 KB because the node-based Array is stored in the file. The W3 lantern sheet's budget note was patched in place (and in make_week03_sheets.py), not regenerated.
 
-## Week 07: Environment kit  [status: built (pre-audit)]
-SQA:            O2; log entry 7
-New skills:     origin to 3D cursor; Cursor to Selected; increment snapping (Absolute Increment Snap); Array with relative offset; Array + empty for a spiral; individual insets; Alt+D linked duplicate; modular grid rules
-Reused skills:  loop cuts, inset, extrude (W5); Array, Bevel (W6)
-Last Light:     greybox → kit (planks, walls, stair), barrel, crate, assembled room
-Student project: greybox → 4+ kit pieces, 2 props (≤ 500 tris), rebuilt scene
-Deliverables:   kit, 2 props, assembled environment, log entry 7
-Budgets/stats:  none measured
-Rubric:         1,2,3,2,2,1,1,3,2,0 = 17/30 (audit)
-Open issues:    collection instances not taught; 6 parts in 90 min; add the spiral stair landmark to match the Last Light plan. W6 found that Blender 5.3's Generate › Array is node-based: build the spiral with Array › Shape › Transform (Translation + Rotation per copy), not an Empty and Array (Legacy); verify in the W7 build
+## Week 07: Environment kit  [status: shipped]
+SQA:            O2 location (kit + landmark) and 2 set-dressing props, built to scale from the W3 room sheet (grid change logged); authentication log entry 7 (dated Statistics screenshot, kit sheet, shaded + wireframe pair)
+New skills:     kit rules (1 m grid, pivots on the inside bottom grid corner, SM_kit_ names with sizes); corner pivot via Cursor to Selected › Origin to 3D Cursor; linked duplicates (Alt+D) and the Object Data users count; vertex snapping (Snap Base Active, Snap Target Vertex, Shift+Tab); Array Shape › Transform (Translation + Rotation per copy); counting a room with shared meshes (piece × copies)
+Reused skills:  Save Incremental (W4); Shift+D, typed G/R, N sidebar, F2, Ctrl+P, Origin to 3D Cursor (W1); Outliner Ctrl+click, H, camera playback via markers (W3); Global Median loop cuts, delete faces, Bridge Edge Loops, Inset (now Individual + Depth), Ctrl+A Scale, Ctrl+Numpad 7, View-tab 3D Cursor, Non Manifold (W5); Array (W6, Circle → Transform), Shade Auto Smooth Angle, per-piece Statistics, clean-up checklist (W6)
+Last Light:     week05_partE (scene v003, ENV 374 tris greybox) → week07_partA–E (scene v004): floor/wall/doorway/window/corner kit; room from 16 linked tiles + 5 linked walls; spiral stair landmark; 2 crates (linked) + barrel; GREY_table → SM_table; all GREY_ deleted
+Student project: W5 greybox → kit ≥4 pieces + location rebuilt + landmark started + 2 props; Core ≤150 per piece / ≤1,000 landmark / ≤300 props; Studio ≤50 (or justified) / ≤800 / ≤150 + kit sheet + clean-up; Stretch second room from the kit, one-object (two Line Arrays) vs linked floor trade-off
+Deliverables:   master scene v004+, kit sheet, Statistics screenshot, shaded + wireframe pair, log entry 7
+Budgets/stats:  floor 2, wall 10 (12 closed), doorway 40, window 58, corner 10; room 24 objects / 190 tris; stair 220 (steps 192 + column 28), 3.0 m, 1.216 m across; crate 60 (×2, linked); barrel 136; table 140; ENV 30 objects, **806 tris drawn** (Statistics shows 676: 5.3 counts a shared mesh once); scene 1,606; Merge removed 0; open edges only at floor level
+Rubric:         3,3,3,3,3,2,2,3,3,3 = 28/30, pass 1
+Open issues:    room is 4.2 m outside on the 1 m grid, not the W3 sheet's 4.4 m (window y 0.2–0.8): taught as "the grid wins", W3 sheet not regenerated. Collection instances deferred (linked duplicates do the job in one scene). Statistics undercount of shared meshes must be remembered in W12's asset review. Snapping popover screenshot shows the Week 5 GREY_stair (correct for Part C). W4 plan rows 7 and 10 updated (props built W7, unwrapped W10)
 
 ## Week 08: Character I  [status: built (pre-audit)]
 SQA:            O2 (to scale from reference drawings); log entry 8
@@ -139,7 +139,7 @@ Student project: surfaced assets → O2 review pack
 Deliverables:   turntable, wireframe, comparison and .blend per asset
 Budgets/stats:  keeper 7,960 tris *(claimed)*
 Rubric:         1,2,3,1,2,2,1,2,2,0 = 16/30 (audit)
-Open issues:    keyframes taught ahead of W13; O2 gate page missing; the Unity import check (Filter Mode Point, scale 1, rotation 0) of the W6 FBX settings has not been done yet: needs a Unity 6 editor
+Open issues:    keyframes taught ahead of W13; O2 gate page missing; room counts must add piece × copies (Statistics counts linked meshes once, found W7); the Unity import check (Filter Mode Point, scale 1, rotation 0) of the W6 FBX settings has not been done yet: needs a Unity 6 editor
 
 ## Week 13: Bring it to life  [status: planned]
 SQA:            O3 (move models)
@@ -184,7 +184,7 @@ New skills:     (planned) showreel breakdown (turntables, wireframes, shot reel)
 | Duplicate (Shift+D) | 1 | 3, 5 |
 | Rename (F2), naming | 1 | all |
 | Parent (Ctrl+P) | 1 | 3, 12 |
-| Set Origin › Origin to 3D Cursor | 1 | 3, 7 |
+| Set Origin › Origin to 3D Cursor | 1 | 3, 5, 6, 7 |
 | Statistics overlay (reading the count) | 1 | 6, 7, 9, 12 |
 | Emulate Numpad / 3 Button Mouse | 1 | — |
 | Collections (M) | 1 | 2, 3, 4, 5 |
@@ -213,20 +213,22 @@ New skills:     (planned) showreel breakdown (turntables, wireframes, shot reel)
 | Apply Scale (Ctrl+A) | 5 | 6, 7, 8, 12 |
 | Select All by Trait › Non Manifold | 5 | 9, 12 |
 | Loop cut and slide | 5 | 7, 8, 9 |
-| Delete faces, Bridge Edge Loops | 5 | — |
+| Delete faces, Bridge Edge Loops | 5 | 7 |
 | Inset, extrude | 5 | 7, 8, 9 |
 | Bevel tool (Segments) | 5 | 6 (as a modifier) |
 | Modifier stack (add, Move to First, delete) | 6 | 7, 8, 9 |
-| Bevel (Angle limit) / Array (5.3 node-based, Circle) / Solidify / Mirror (Mirror Object) | 6 | 7, 8 |
+| Bevel (Angle limit) / Array (5.3 node-based, Circle) / Solidify / Mirror (Mirror Object) | 6 | 7 (Array Transform, Line), 8 |
 | Shade Auto Smooth (Smooth by Angle) | 6 | 7, 8, 9 |
 | Statistics per part, budget pass | 6 | 7, 9, 12 |
 | Clean-up checklist (Merge by Distance, Recalculate Outside, Non Manifold) in multi-object Edit Mode | 6 | 7, 9, 12 |
 | Apply Rotation & Scale on parented parts | 6 | 7, 12 |
 | Origin on a moving part's pivot | 6 | 13, 14 |
 | FBX export (class Unity settings) | 6 | 12 |
-| Origin to cursor, cursor to selected | 7 | — |
-| Increment snapping | 7 | — |
-| Linked duplicate (Alt+D) | 7 | — |
+| Corner pivot: Cursor to Selected › Origin to 3D Cursor | 7 | 8, 14 |
+| Vertex snapping (Snap Base Active, Shift+Tab) | 7 | 15 |
+| Linked duplicate (Alt+D), shared mesh users, counting piece × copies | 7 | 12, 15 |
+| Array Shape › Transform (move + turn per copy) | 7 | — |
+| Modular kit rules (grid, corner pivots, names with sizes) | 7 | 12 |
 | Reference image empties | 8 | 12 |
 | Mirror with Clipping, box modelling | 8 | 9 |
 | Subdivision Surface | 8 | 9 |

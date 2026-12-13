@@ -1,6 +1,6 @@
 ---
 title: 'Week 7: Environment kit'
-description: Build a modular environment kit with corner pivots, grid snapping and arrays, then assemble the Last Light room and two props.
+description: Build a modular environment kit on a 1 m grid with pivots on the corners, snap it together with linked duplicates, add a spiral-stair landmark with the 5.3 Array, and dress the room with two props.
 sidebar:
   label: 'Week 7 · Environment kit'
   order: 7
@@ -9,140 +9,327 @@ sidebar:
 import { Aside, Steps } from '@astrojs/starlight/components';
 import WeekHeader from '../../../components/WeekHeader.astro';
 import Figure from '../../../components/Figure.astro';
-import lineup from '../../../assets/screens/w7_kit_lineup.jpg';
-import cursor from '../../../assets/screens/w7_cursor_corner.jpg';
-import originMenu from '../../../assets/screens/w7_origin_menu.jpg';
-import snapping from '../../../assets/screens/w7_snapping.jpg';
-import planks from '../../../assets/screens/w7_planks_array.jpg';
-import stair from '../../../assets/screens/w7_stair_array.jpg';
-import barrelLoop from '../../../assets/screens/w7_barrel_loop.jpg';
-import propsImg from '../../../assets/screens/w7_props_edit.jpg';
-import room from '../../../assets/screens/w7_room_assembled.jpg';
+import Key from '../../../components/Key.astro';
+import Tier from '../../../components/Tier.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import compare from '../../../assets/screens/w07_compare.png';
+import kitSheet from '../../../assets/screens/w07_kit_sheet.png';
+import pivot from '../../../assets/screens/w07_pivot.png';
+import progress from '../../../assets/screens/w07_progress.png';
+import linked from '../../../assets/screens/w07_linked.png';
+import snapping from '../../../assets/screens/w07_snapping.png';
+import array from '../../../assets/screens/w07_array.png';
+import stair from '../../../assets/screens/w07_stair.png';
+import dressing from '../../../assets/screens/w07_props.png';
+import stats from '../../../assets/screens/w07_stats.png';
+import check from '../../../assets/screens/w07_camera_check.png';
+import portfolio from '../../../assets/screens/w07_portfolio.png';
 
 <WeekHeader
 	week={7}
 	phase="Phase 2 · Modelling"
-	aim="Think like an environment artist: build a small set of reusable pieces that snap together on a grid, and dress the space with props."
-	outputs={['Kit: 4+ pieces', '2 props', 'Assembled environment', 'Production log entry 7']}
+	aim="Think like an environment artist: build a small set of reusable pieces that snap together on a grid, then give the location a landmark and dress it with props."
+	outputs={['Kit: 4+ pieces on one grid', 'A landmark and 2 set-dressing props', 'Your location rebuilt from the kit', 'Production log entry 7']}
 />
 
-<Aside type="caution" title="Being rebuilt for the PS1 look">
-This page predates the course’s PS1 visual direction. Where its numbers differ, the [Studio Bible](../../toolkit/studio-bible/#our-look-ps1-era-low-poly) budgets and texture sizes are the ones that count: hero character 800–2,000 triangles (never over 3,000), hero prop 300–800 (never over 1,000), small prop up to 150, kit piece up to 50.
-</Aside>
+## You’ll leave with
+
+- The three rules that make a **modular kit** work: one grid, pivots on the grid corner, names that say what a piece is.
+- **Linked duplicates** (<Key k="Alt+D" />): many copies, one mesh. Fix one wall and every wall updates.
+- **Vertex snapping**, so a piece clicks exactly onto its neighbour’s corner.
+- A **spiral stair** from one step and the 5.3 **Array** set to **Transform**: 16 steps, one full turn, exactly 3 m tall.
+- The *Last Light* room rebuilt from five kit pieces, with its landmark and two props: 806 triangles, every `GREY_` stand-in gone. That’s your location for Outcome 2.
+
+<Figure src={compare} alt="The Last Light room twice from the same high corner camera. Left, labelled Week 5 greybox 374: plain walls with a window and doorway, a table, and a fat grey cylinder standing in for the stair. Right, labelled Week 7 kit 806: the same walls, window and doorway, now with a spiral stair of floating steps round a thin column, two stacked crates and a barrel by the left wall, and the table" caption="Same room, same camera, same sizes. The greybox planned it; the kit builds it. 432 more triangles, spent on the stair and the props." />
 
 ## Today
 
-| Time | What we’re doing |
-| --- | --- |
-| 0:00 | Warm-up: spot the kit. Find repeated pieces in a game screenshot |
-| 0:15 | Modular kits, pivots and the grid |
-| 0:30 | **Tutorial:** the Last Light kit and two props |
-| 2:00 | Break |
-| 2:10 | **Challenge:** your kit and props |
-| 3:35 | Show-and-tell: same kit, three different rooms |
-| 3:50 | Production log, entry 7 |
+| Time | Min | What we’re doing |
+| --- | --- | --- |
+| 0:00 | 10 | Warm-up: spot the kit. Find the repeated pieces in a game screenshot |
+| 0:10 | 20 | Key ideas: kits, grids and pivots; linked duplicates; budgets for a room |
+| 0:30 | 90 | **Tutorial:** the Last Light kit, stair and props (Parts A–E) |
+| 2:00 | 10 | Break |
+| 2:10 | 90 | **Challenge:** your kit, landmark and props |
+| 3:40 | 15 | Show-and-tell: same kit, a different room |
+| 3:55 | 5 | Production log, entry 7 |
 
-## Why modular?
+## Key ideas
 
-Game worlds are huge, so artists don’t model every wall. They build a **kit** of pieces that share a size (a 2 m wall, a 2 m floor tile, a doorway, a window) and snap them together like building bricks. Three rules make a kit work:
+### Why modular?
 
-1. **One grid size.** Every piece is a multiple of it. Ours is 2 m.
-2. **Pivots at a corner.** Pieces snap edge to edge with no gaps.
-3. **Names that say what it is:** `KIT_wall_window_2m`, not `Cube.017`.
+Game worlds are huge, so artists don’t model every wall. They build a **kit**: a small set of pieces that share sizes (a 1 m wall, a 1 m floor tile, a 2 m doorway, a corner) and snap together like building bricks. Ten pieces can build a hundred rooms, and when the art director asks for a different window, you change one piece instead of forty walls.
 
-<Figure src={lineup} alt="The Last Light kit lined up: floor planks, plain wall, window wall, door wall, stair step, crate and barrel, each labelled with its name" caption="The Last Light kit and props, with names shown (Object properties › Viewport Display › Name)." />
+Three rules make a kit work:
 
-## Tutorial: build the kit
+1. **One grid.** Every piece is a whole number of grid squares. Ours is **1 m**: walls are 1 m wide, the doorway is 2 m.
+2. **Pivots on the grid corner.** A piece’s **origin** (its pivot, the orange dot) sits on the bottom corner where it meets the grid. Turn or place it, and it lands on a grid line every time.
+3. **Names that say what it is:** `SM_kit_wall_window_1m`, not `Cube.017`. `SM_` is the Studio Bible prefix for a static mesh; the size is in the name so nobody has to measure.
+
+<Figure src={kitSheet} alt="A kit sheet: every Last Light piece lined up on a white background, each labelled with its name and triangle count. floor_1m 2, wall_1m 10, wall_window_1m 58, wall_door_2m 40, corner 10, stair 220, crate 60, barrel 136, table 140" caption="The Last Light kit sheet: five kit pieces, the landmark and the set dressing, with their triangle counts. A sheet like this is a standard environment-art portfolio image." />
+
+### The grid wins
+
+The Week 3 room sheet says the room is 4.4 m across. On a 1 m grid it comes out at **4.2 m**: 4 m of floor tiles, plus a 20 cm wall that sits just outside the grid line. That’s normal. When your reference and your grid disagree by a few centimetres, the **grid wins**, because the grid is what makes every piece snap. Note the new size on your reference sheet and in your log, so your model and your drawing still agree for Outcome 2.
+
+### Linked duplicates: one mesh, many objects
+
+<Key k="Shift+D" /> (Week 1) makes a **copy**: a new object with its own mesh. <Key k="Alt+D" /> makes a **linked duplicate**: a new object that **shares** the original’s mesh. Edit the mesh of any one of them in Edit Mode, and all of them change. That’s exactly what a kit needs: the 16 floor tiles in *Last Light* are one mesh used 16 times.
+
+Game engines work the same way. Unity calls the shared piece a **prefab** and Unreal draws repeated meshes as **instances**: the mesh is stored once, however many times it appears.
+
+### Budgets for a room
+
+A kit piece is cheap: **up to 50 triangles, never over 150**. A plain wall needs 10. The detail on walls and floors (planks, bricks, cracks) goes in the **texture** in Week 11, not in the mesh. That’s the PS1 way, and it’s why we don’t model floor planks any more: ten modelled planks cost 120 triangles a tile, while a painted plank texture costs none.
+
+Spend the triangles you save on the **landmark** (the one thing you’d recognise the place by) and on props the camera sees up close. The landmark is the location’s hero, so it gets the **hero-prop ceiling**: up to 800, never over 1,000. Spend them on its silhouette. Set-dressing props are **small props**: up to 150, never over 300.
+
+<Aside title="Where else you’ll use this">
+Modular kits run through all real-time 3D: Unity and Unreal level design, architectural visualisation, VR training sets and theme-park previsualisation. Architects work the same way with standard components on a grid, and so do the people who make tabletop terrain. Snapping and pivots behave the same way in every 3D package, so this transfers straight to Maya, 3ds Max and the engines themselves.
+</Aside>
+
+## Tutorial: the Last Light kit
 
 <span class="label label-tut">Tutorial · about 90 minutes</span>
 
-### Part A: Move the pivot to the corner (15 min)
+Open your master scene, `03_Blender/scene_lastlight_v003.blend` (or the Week 5 catch-up file), and choose **File › Save Incremental** (<Key k="Ctrl+Alt+S" />) to make `scene_lastlight_v004.blend`. Turn on **Viewport Overlays › Statistics**.
 
-Your Week 5 wall has its origin (the orange dot) in the middle. For snapping, it needs to sit at the bottom-left corner.
+The kit and the set dressing **are** the location, so you build them where they live: in the master scene. (The hero prop and the character keep their own files and join the master in Week 15, as your Week 4 plan says. Until then the Week 1 lantern holds the lantern’s place on the table.)
 
-<Steps>
-
-1. In Edit Mode, select the bottom-left-front vertex and press <kbd>Shift</kbd>+<kbd>S</kbd> › **Cursor to Selected**. <kbd>Tab</kbd> back to Object Mode.
-
-	<Figure src={cursor} alt="The wall selected with the 3D cursor sitting on its bottom-left corner" />
-
-2. Choose **Object › Set Origin › Origin to 3D Cursor**.
-
-	<Figure src={originMenu} alt="The Set Origin menu with Origin to 3D Cursor highlighted and its tooltip" />
-
-3. Press <kbd>Shift</kbd>+<kbd>C</kbd> to put the cursor back, then do the same for every kit piece.
-
-</Steps>
-
-### Part B: Snap to the grid (10 min)
-
-Click the **magnet** in the viewport header to turn snapping on. In the drop-down next to it, choose **Increment** and tick **Absolute Increment Snap**. Now <kbd>G</kbd> moves pieces in whole grid steps. Hold <kbd>Ctrl</kbd> while moving to flip snapping on or off for one move.
-
-<Figure src={snapping} alt="The Snapping popover with Increment selected and Absolute Increment Snap ticked" caption="Increment plus Absolute Increment Snap: pieces land exactly on the grid." width={1200} />
-
-### Part C: Floor planks with Array (15 min)
+### Part A: The grid, a floor tile and a wall (15 min)
 
 <Steps>
 
-1. Add a cube and size it to one plank: `2m` × `0.19m` × `0.03m`. Move its origin to the corner.
+1. **Hide the greybox.** In the Outliner click `GREY_floor`, <Key k="Ctrl+click" mac="Cmd+click" /> `GREY_wall_back` and `GREY_wall_left`, move the mouse over the viewport and press <Key k="H" />. Hide, don’t delete: you’ll compare the kit with the greybox through every camera before the stand-ins go.
 
-2. Add an **Array** modifier: Count `10`, Relative Offset Factor X `0`, Y `1.05`. That gives ten planks with a small gap between each one, a 2 m × 2 m tile.
+2. **Work in ENV.** Click the `ENV` collection in the Outliner. New objects go into the collection you clicked last.
 
-3. Add a **Bevel** of `4mm` so each plank catches the light.
+3. **A floor tile.** Choose **Add › Mesh › Plane**. In the **Adjust Last Operation** panel (bottom left, or <Key k="F9" />) set **Size** `1` m and **Location** `-1.5`, `-1.5`, `0`. Press <Key k="F2" /> and name it `SM_kit_floor_1m`. **You should see:** a 1 m square in the front-left corner of the room; Statistics shows 2 triangles for it.
+
+4. **Pivot on the corner.** Press <Key k="Tab" />, then <Key k="1" /> for vertex select. Click the tile’s front-left corner. Press <Key k="Shift+S" /> › **Cursor to Selected**: the 3D cursor jumps to that corner. Press <Key k="Tab" />, then choose **Object › Set Origin › Origin to 3D Cursor**. Press <Key k="Shift+C" /> to send the cursor home. **You should see:** in the <Key k="N" /> sidebar, Location `-2 m`, `-2 m`, `0 m`. The tile hasn’t moved; its pivot has.
+
+5. **A wall piece.** **Add › Mesh › Cube**. In the sidebar’s **Item** tab type Location `-1.5`, `2.1`, `1.5` and Dimensions `1`, `0.2`, `3`. Press <Key k="Ctrl+A" /> › **Scale** (Week 5: always before you edit). Name it `SM_kit_wall_1m`.
+
+6. **Delete the bottom.** Press <Key k="Tab" />, then <Key k="3" /> for face select. Press <Key k="Ctrl+Numpad 7" /> to look from underneath, click the bottom face and press <Key k="X" /> › **Faces**. A wall stands on the floor, so nobody ever sees its underside: deleting it takes the wall from 12 triangles to **10**.
+
+7. **Pivot on the corner again.** Still in Edit Mode, press <Key k="1" /> and click the bottom corner on the **inside** face at the **left** end of the wall (the corner nearest the room’s back-left corner). <Key k="Shift+S" /> › **Cursor to Selected**, <Key k="Tab" />, **Object › Set Origin › Origin to 3D Cursor**, <Key k="Shift+C" />. **You should see:** Location `-2 m`, `2 m`, `0 m`.
 
 </Steps>
 
-<Figure src={planks} alt="One plank turned into a 2 m floor tile by an Array modifier with a Y offset of 1.05" />
+<Figure src={pivot} alt="Blender 5.3 with the new wall piece selected and the floor tile in the front corner. Labelled boxes mark the orange origin dot at the wall's bottom inside corner, the sidebar Location reading minus 2, 2 and 0 metres, the Dimensions 1 m by 0.2 m by 3 m, and the two new objects in the Outliner named SM_kit_floor_1m and SM_kit_wall_1m" caption="Two kit pieces, each with its pivot on the grid corner where it will snap." />
 
-### Part D: Spiral stair with Array and an empty (15 min)
+**Why the corner, and why the inside?** A wall turns around its pivot. With the pivot in the middle, turning a 1 m wall 90° leaves its ends half a metre off the grid; with the pivot on the corner, the corner stays put and the wall swings onto the next grid line. The **inside** corner is the one that lines up with the floor tiles, so the wall’s 20 cm thickness always sits outside the room and never eats into the floor.
 
-The trick from the lantern bars, plus a lift.
+<Checkpoint week={7} part="A" state="scene_lastlight_v004: greybox floor and walls hidden; SM_kit_floor_1m (2 triangles) and SM_kit_wall_1m (10 triangles, no bottom face), each with its origin on the grid corner." />
+
+### Part B: Doorway, window and corner pieces (20 min)
+
+Every opening uses the loop-cut-and-bridge recipe from Week 5. Type the cuts as **Median** values in the sidebar with **Global** clicked, as you did then.
 
 <Steps>
 
-1. Model one step: `0.5m` × `0.28m` × `0.05m`, offset out from the centre in Edit Mode so the object origin is at the middle of the stair column.
+1. **The doorway piece.** **Add › Mesh › Cube**, Location `0`, `2.1`, `1.5`, Dimensions `2`, `0.2`, `3`, then <Key k="Ctrl+A" /> › **Scale**. Name it `SM_kit_wall_door_2m`. It fills the 2 m gap in the middle of the back wall.
 
-2. Add an **Empty** at the same place and name it `stair_array_pivot`. Move it **up** `0.19m` (one step) and rotate it `-24°` on Z.
+2. **Cut the doorway (Week 5, Part B).** In Edit Mode make two loop cuts across the wall at Median X `-0.5` and `0.5`, and one along it at Median Z `2.1`. Delete the lower-middle face on the front and on the back, then select both holes and **Edge › Bridge Edge Loops**. The door is 1.0 m wide and 2.1 m tall, the same as the room sheet.
 
-3. On the step, add **Array**: untick Relative Offset, tick **Object Offset**, choose the empty and set Count to `14`.
+3. **Delete the bottom.** Look from underneath (<Key k="Ctrl+Numpad 7" />), click the three faces along the bottom (<Key k="Shift+click" /> to add) and <Key k="X" /> › **Faces**. That clears the doorway’s threshold too.
+
+4. **Pivot on the corner.** Vertex select, click the bottom inside corner at the **left** end, then **Cursor to Selected**, **Origin to 3D Cursor** and <Key k="Shift+C" /> as before. **You should see:** Location `-1 m`, `2 m`, `0 m` and **40** triangles.
+
+5. **The window piece starts as a wall.** Click `SM_kit_wall_1m`, press <Key k="Shift+D" />, then <Key k="X" />, type `3` and press <Key k="Enter" />. The copy lands just right of the doorway (Location `1`, `2`, `0`). Name it `SM_kit_wall_window_1m`. Use <Key k="Shift+D" /> here, not <Key k="Alt+D" />: the window is a **different** piece, so it needs its own mesh.
+
+6. **Cut the window (Week 5, Part C).** Two cuts across at Median X `1.2` and `1.8`, two along at Median Z `1.2` and `2.1`. Delete the middle face front and back, then **Bridge Edge Loops**. **You should see:** a 0.6 m window, centred in the piece, its sill at 1.2 m and its top level with the door.
+
+7. **Turn it into the side wall.** <Key k="Tab" /> out, press <Key k="R" /> <Key k="Z" />, type `90` and press <Key k="Enter" />. In the sidebar type Location X `-2`, Y `0`. **You should see:** the window in the left wall, above the table. The pivot was on the corner, so the turned piece lands exactly on the grid.
+
+8. **The corner post.** **Add › Mesh › Cube**, Location `-2.1`, `2.1`, `1.5`, Dimensions `0.2`, `0.2`, `3`, <Key k="Ctrl+A" /> › **Scale**. Delete its bottom face, then put its pivot on the corner that touches the floor tiles (Location `-2`, `2`, `0`). Name it `SM_kit_corner`. It fills the 20 cm square where the back and left walls meet, so the wall pieces never need a special end.
 
 </Steps>
 
-<Figure src={stair} alt="A spiral stair of 14 steps winding round a stone column, made from one step and an Array with an empty" caption="Each copy is moved and turned by the empty’s transform. Change the empty and the whole stair updates." />
+**Why a separate corner piece?** Without it, one wall would have to be 20 cm longer than the others to close the gap, and that wall would only work in that one corner. A corner post keeps every wall the same, so any wall fits anywhere.
 
-### Part E: Two quick props (25 min)
+The window piece is **58** triangles: over the 50 aim, inside the 150 ceiling. The hole needs those edges, and it’s the only window in the room. A budget is a **target you can argue with**; the ceiling is the rule.
 
-**Barrel:** add a 20-sided cylinder, `0.26m` radius and `0.9m` tall. Add five horizontal loop cuts, then scale the middle loop out (<kbd>Alt</kbd>-click it, then <kbd>S</kbd> `1.13`) and the next ones a little less, to get the bulge.
+<Checkpoint week={7} part="B" state="Five kit pieces with corner pivots: floor 2, wall 10, doorway 40, window 58 (turned into the left wall), corner post 10." />
 
-<Figure src={barrelLoop} alt="A cylinder with horizontal loops, the middle loop selected ready to scale" width={1100} />
+### Part C: Snap the room together (20 min)
 
-**Crate:** add a `0.6m` cube. Select all faces, press <kbd>I</kbd> **twice** (the second press switches to *individual* insets) and type `0.06`. With the inset faces still selected, extrude them inwards by `-0.02`. Add a Bevel modifier.
+<Steps>
 
-<Figure src={propsImg} alt="The finished barrel with a bulge and the crate with inset panels" caption="Two props in 25 minutes. Neither needed a single new technique." />
+1. **A row of floor.** Click `SM_kit_floor_1m`. Press <Key k="Alt+D" />, then <Key k="X" />, type `1` and press <Key k="Enter" />. Do it twice more (or press <Key k="Shift+R" />, **Repeat Last**). **You should see:** four tiles across the front of the room.
 
-### Part F: Assemble the room (10 min)
+2. **The whole floor.** Click the first tile and <Key k="Shift+click" /> the other three. <Key k="Alt+D" />, <Key k="Y" />, `1`, <Key k="Enter" />. Do it twice more. **You should see:** 16 tiles filling the room, from −2 m to 2 m both ways.
 
-Snap your kit together: four floor tiles, two walls along the back and two down the side, then the stair, table, barrel and two crates (rotate one a little so it doesn’t look copy-pasted).
+3. **Prove they share one mesh.** Click any tile and open the **Object Data** tab in Properties (the green triangle). The number beside the mesh name is **16**: sixteen objects, one mesh. Press <Key k="Tab" /> on any tile, move a vertex and watch all 16 change; then <Key k="Ctrl+Z" /> back.
 
-<Figure src={room} alt="The assembled Last Light room: plank floor, plaster walls with a window and door, spiral stair, table, barrel and stacked crates" caption="A handful of kit pieces and props make a whole room." />
+4. **Turn on vertex snapping.** In the viewport header, click the **magnet** (or press <Key k="Shift+Tab" />), then open the drop-down beside it. Set **Snap Base** to **Active** and **Snap Target** to **Vertex**. **Active** means “snap my pivot”, and your pivots are on the corners: that’s why you put them there.
 
-## Challenge: your kit and props
+5. **Snap a wall into place.** Click `SM_kit_wall_1m` (the back-left wall) and press <Key k="Alt+D" />. Move the mouse to the right, over the doorway piece’s bottom-right inside corner. When the mouse is near the corner a small circle appears and the copy jumps onto it. Click. **You should see:** Location `1`, `2`, `0`: the back wall is complete. Press <Key k="Shift+Tab" /> to turn snapping off again.
+
+6. **The left wall.** Click `SM_kit_wall_1m`, <Key k="Alt+D" />, then right-click to drop the copy where it started. Press <Key k="R" /> <Key k="Z" /> `90` <Key k="Enter" /> and type Location X `-2`, Y `-2`. Then <Key k="Alt+D" />, <Key k="Y" />, `1`, <Key k="Enter" /> for the next piece, and <Key k="Alt+D" />, <Key k="Y" />, `2`, <Key k="Enter" /> to jump past the window. **You should see:** a closed corner of wall, with the window in its place, and no gaps anywhere.
+
+</Steps>
+
+<Figure src={snapping} alt="Blender 5.3 with snapping switched on. Labelled boxes mark the magnet and its drop-down in the viewport header, and in the open Snapping panel, Snap Base set to Active and Snap Target set to Vertex. A copied wall stands in the room with its corner on the doorway's corner, and the Object Data tab shows the wall mesh named Cube used by 5 objects" caption="Snap Base Active snaps the selected object’s pivot onto the vertex under the mouse." />
+
+<Figure src={linked} alt="The room's walls from outside with one left-wall piece selected. Labelled boxes mark the Object Data tab, where the number beside the mesh name reads 5, and the Outliner list of linked copies SM_kit_wall_1m.001 to .004" caption="Five walls, one mesh: the 5 is how many objects use it." />
+
+<Aside type="caution" title="Two pieces in the same place">
+If you press <Key k="Alt+D" /> and then right-click, the copy stays exactly on top of the original. That’s handy in step 6 because you move it straight away, but a forgotten copy sits there invisibly, doubling the triangles and making the faces flicker on camera. If a wall flickers, click it, press <Key k="G" /> and look for a second one underneath.
+</Aside>
+
+<Checkpoint week={7} part="C" state="The room from the kit: 16 linked floor tiles, 5 linked walls, doorway, window and corner; 24 objects, 190 triangles." />
+
+<Figure src={progress} alt="Three views of the room from the same high corner. After Part B, five pieces: one floor tile, a wall, the doorway, the turned window piece and the stair stand-in. After Part C, the room: a full floor and two complete walls round the table and the stand-in cylinder. After Part E, dressed: a spiral stair in place of the cylinder, crates and a barrel by the left wall" caption="Five pieces became a room in Part C. Parts D and E give it a landmark and something to look at." />
+
+### Part D: The spiral stair (15 min)
+
+In Week 6 the Array’s **Circle** shape spun copies round in a ring. The **Transform** shape is more general: each copy is moved and turned a set amount from the one before. Move up one step and turn a little, 16 times, and you have a spiral stair.
+
+<Steps>
+
+1. **Hide the stand-in.** Click `GREY_stair` and press <Key k="H" />.
+
+2. **Put the 3D cursor on the stair’s axis.** In the sidebar’s **View** tab, type **3D Cursor** Location `1.3`, `1.2`, `0`: the middle of the stair, on the floor.
+
+3. **One step.** **Add › Mesh › Cube** (it appears at the cursor). Type Dimensions `0.5`, `0.28`, `0.08`, press <Key k="Ctrl+A" /> › **Scale**, and name it `SM_stair`.
+
+4. **Move the mesh, not the object.** Press <Key k="Tab" />, <Key k="A" /> to select everything, then <Key k="G" /> <Key k="X" /> `0.35` <Key k="Enter" /> and <Key k="G" /> <Key k="Z" /> `0.1475` <Key k="Enter" />. **You should see:** the step reaching from 10 cm to 60 cm out from the axis, its top at 0.1875 m. The object’s origin stayed on the axis at floor level, because you moved the mesh in Edit Mode.
+
+5. **Make it a wedge.** Press <Key k="3" />, click the step’s end face nearest the axis, and press <Key k="S" /> <Key k="Y" /> `0.2` <Key k="Enter" />. Real spiral-stair treads narrow towards the middle. <Key k="Tab" /> out.
+
+6. **Add the Array.** **Add Modifier › Generate › Array** (not Array (Legacy)). Set **Shape** to **Transform** and **Count** to `16`. Under **Translation** type X `0` (it starts at `1 m`) and Z `0.1875`. Under **Rotation** type Z `22.5`. **You should see:** 16 steps winding round one full turn (16 × 22.5° = 360°), the top one at exactly 3.0 m. The field shows `0.188 m` because it rounds to three places; the value you typed is kept.
+
+7. **The column.** **Add › Mesh › Cylinder**, and in **Adjust Last Operation** set **Vertices** `8`, **Radius** `0.1`, **Depth** `3` and Location `1.3`, `1.2`, `1.5`. Name it `SM_stair_column`, then **Object › Set Origin › Origin to 3D Cursor**, so its pivot is on the floor too. Click the column, <Key k="Shift+click" /> `SM_stair` and press <Key k="Ctrl+P" /> › **Object**. Press <Key k="Shift+C" />.
+
+</Steps>
+
+<Figure src={array} alt="The spiral stair selected in the room with the Modifiers tab open. Labelled boxes mark the Statistics overlay reading 192 triangles for the stair object, and the Array modifier's Shape set to Transform, Count 16, Translation Z 0.188 m and Rotation Z 22.5 degrees" caption="One step, 16 copies, one full turn: 192 triangles in one object. Change the step and all 16 follow." />
+
+<Figure src={stair} alt="The spiral stair on its own: sixteen wedge-shaped treads stepping up round a slim eight-sided column, one full turn from the floor to 3 metres" caption="220 triangles for the room’s landmark, under the 800 aim with room to spare for a handrail later. The height and width match the Week 3 room sheet: 3.0 m tall, 1.2 m across." />
+
+**Why 16 steps?** The room is 3 m tall. A comfortable step rises about 18–19 cm, so 3 ÷ 16 = 0.1875 m. One full turn in 16 steps gives 360 ÷ 16 = 22.5° each. Pick the height first, then the number of steps, and the angle follows. Change **Count** and you’d have to change the other two to keep the top at 3 m.
+
+<Aside title="Watching an older tutorial?">
+Before Blender 5, a spiral stair meant **Array (Legacy)** with Object Offset and an Empty that you moved up and rotated. It still works. The 5.3 **Array › Shape › Transform** puts the same move-and-turn straight into the modifier, so there’s no Empty to lose.
+</Aside>
+
+<Checkpoint week={7} part="D" state="SM_stair: one wedge step with Array (Transform, Count 16, Translation Z 0.1875, Rotation Z 22.5) and SM_stair_column parented to it; 220 triangles, 3.0 m tall." />
+
+### Part E: Set dressing, then check and tidy (20 min)
+
+**Set dressing** is the props that make a place feel lived in. Two quick props, made only with tools you already know.
+
+<Steps>
+
+1. **A crate.** **Add › Mesh › Cube**, and in **Adjust Last Operation** set **Size** `0.6` and Location `-1.6`, `-0.55`, `0.3`. Name it `SM_crate`.
+
+2. **Sunken panels.** <Key k="Tab" />, <Key k="3" />, <Key k="A" />. Press <Key k="I" />, type `0.06` and press <Key k="Enter" />. In **Adjust Last Operation** tick **Individual** and set **Depth** to `-0.02`. <Key k="Tab" /> out. **You should see:** every side with a panel pressed 2 cm in behind a sloped frame, and **60** triangles.
+
+3. **Pivot on the floor.** In the sidebar’s **View** tab set the 3D Cursor to `-1.6`, `-0.55`, `0`, then **Object › Set Origin › Origin to 3D Cursor** (the Week 5 table trick). Props pivot from where they stand.
+
+4. **Stack a second crate.** <Key k="Alt+D" />, <Key k="Z" />, `0.6`, <Key k="Enter" />, then <Key k="R" /> <Key k="Z" /> `-15` <Key k="Enter" />. A slight turn stops the stack looking copy-pasted.
+
+5. **A barrel.** **Add › Mesh › Cylinder** with **Vertices** `10`, **Radius** `0.26`, **Depth** `0.9`, Location `-1.6`, `-1.45`, `0.45`. Name it `SM_barrel`.
+
+6. **Rings for the bulge.** <Key k="Tab" />, hover over an upright side edge, press <Key k="Ctrl+R" />, scroll up to **5** cuts, click, then right-click. **You should see:** five rings, 15 cm apart.
+
+7. **Shape the bulge.** Press <Key k="2" />. <Key k="Alt+click" /> the middle ring and press <Key k="S" /> `1.12` <Key k="Enter" />. <Key k="Alt+click" /> the ring above it, <Key k="Shift+Alt+click" /> the ring below, and press <Key k="S" /> <Key k="Shift+Z" /> `1.1` <Key k="Enter" />. Do the same with the next pair out, at `1.07`. <Key k="Shift+Z" /> means “every axis **except** Z”, so the rings grow outwards without moving up or down.
+
+8. **Pivot and shading.** Set the 3D Cursor to `-1.6`, `-1.45`, `0` and use **Origin to 3D Cursor**. Right-click › **Shade Auto Smooth**, then in its **Smooth by Angle** modifier set **Angle** to `40°`. Ten sides meet at 36°, which is more than the default 30°, so without this the barrel looks like flat planks. **You should see:** a smooth, bulging barrel with crisp rims: **136** triangles.
+
+9. **Finish the table.** The Week 5 table is finished geometry: rename `GREY_table` to `SM_table` (140 triangles).
+
+10. **Check every shot.** Press <Key k="Numpad 0" /> and <Key k="Space" /> to play all 30 seconds through the Week 3 cameras. Does the stair still read in shot 8? Do the props block anything? (Ours did, the first time: see below.)
+
+11. **Delete the stand-ins.** In the Outliner click `GREY_floor`, <Key k="Ctrl+click" mac="Cmd+click" /> `GREY_wall_back`, `GREY_wall_left` and `GREY_stair`, then right-click › **Delete**. Nothing in `ENV` is grey any more.
+
+12. **Clean-up checklist.** Right-click `ENV` › **Select Objects**, press <Key k="Tab" />, <Key k="A" />, then <Key k="M" /> › **By Distance** and <Key k="Shift+N" />. Then <Key k="Alt+A" /> and **Select › Select All by Trait › Non Manifold**. **You should see:** only edges on the floor light up: the open bottoms of the wall pieces and the edges of the floor tiles. Those are holes you made on purpose. Anything that lights up above the floor is a real problem. <Key k="Tab" /> out.
+
+13. **Read the room’s count.** Click the eye beside `CHAR_keeper` and `PROPS` to hide them, so Statistics shows the room alone, then click the eyes again. **Save** (<Key k="Ctrl+S" />).
+
+</Steps>
+
+<Figure src={dressing} alt="Close-up of the set dressing: a ten-sided barrel with a gentle bulge, smooth sides and crisp rims, beside two stacked crates, the top one turned slightly, each side showing a sunken panel inside a sloped frame" caption="Barrel 136, crate 60 (the second crate is a linked duplicate). Both are inside the small-prop aim of 150." />
+
+<Figure src={stats} alt="Blender 5.3 with the cast and lantern hidden so only the room shows. Labelled boxes mark the Statistics overlay reading Triangles 676, and the ENV collection in the Outliner listing SM_barrel, SM_crate, SM_crate.001 and SM_kit_corner" caption="Statistics reads 676 for the room. The engine will draw 806: read the box below." />
+
+<Aside type="caution" title="Statistics counts a shared mesh once">
+In Blender 5.3 the Statistics overlay counts each **mesh** once, however many linked duplicates use it. Our 16 floor tiles show as **2** triangles, not 32; the five walls as 10, not 50; the two crates as 60, not 120. So the room reads **676**, but a game engine draws every copy: **806** triangles. For a room’s total, add up each piece × its number of copies. For a single piece’s budget, click it and read its own number, as in Week 6.
+</Aside>
+
+<Figure src={check} alt="Eight storyboard frames in a grid, labelled Shot 1 to Shot 8, through the Week 3 cameras after the kit: the doorway, window and table where they were; the spiral stair in shots 1, 3, 7 and 8; the crates and barrel by the left wall in shots 1, 4 and 7" caption="Every shot after the kit. Our first try put the crates in the back-left corner, where they blocked the table in shot 4, so they moved to the left wall. Checking every camera is how you find that." />
+
+<Checkpoint week={7} part="E" state="The finished Last Light room: kit, stair, crates, barrel and SM_table; no GREY_ pieces; clean-up run; 30 objects in ENV, 806 triangles drawn (Statistics shows 676)." />
+
+<Figure src={portfolio} alt="The finished room twice from a high corner. Left, labelled Shaded: grey walls, floor tiles, table, crates, barrel and spiral stair. Right, labelled Wireframe 806 triangles: the same view with every edge drawn: the floor and walls are big plain rectangles, and the extra edges are round the window, the doorway, the stair treads, the crate panels and the barrel's rings" caption="The portfolio pair. The wireframe shows the kit’s budget at work: big, cheap walls and floor, with the triangles spent on the stair and the props." />
+
+**Where it’s heading:** in Week 10 you’ll unwrap the kit and props; in Week 11 the floor gets its planks and the walls their stone from the class palette texture; and in Week 15 the keeper and the Week 6 lantern join the room for the animation.
+
+## Challenge: your kit, landmark and props
 
 <span class="label label-chal">Challenge · assessed project</span>
 
-<Steps>
+**Counts towards:** Outcome 2 (your location and two props, built to scale from your reference drawings), and authentication (log entry 7 with a dated Statistics screenshot and a kit sheet). Start from your Week 5 greybox in your master scene. Parts A–E show every technique; go back to them rather than repeating them here.
 
-1. **Kit:** at least four pieces on one grid size, with pivots at the corner and proper names.
+### Core
 
-2. **Props:** two more props for your scene, inside the small-prop budget (up to 150 triangles, never over 300).
+<Tier level="core" />
 
-3. **Assemble:** rebuild your greybox from the kit and check it through every camera.
+- [ ] A kit of at least **four pieces on one grid**: a floor, a wall, a **doorway or arch**, and one more (a window, corner, column or step). Every piece is a whole number of grid squares.
+- [ ] Every kit piece has its **origin on the grid corner** and an `SM_kit_` name that includes its size.
+- [ ] Every kit piece is **never over 150 triangles** (click it and read its own count).
+- [ ] Your location **rebuilt from the kit** with linked duplicates (<Key k="Alt+D" />), at the sizes on your reference sheet. Where the grid changed a size, it’s noted on the sheet and in your log.
+- [ ] Your **landmark** started (never over 1,000 triangles) and **two set-dressing props** (never over 300 each), each with its origin on the floor.
+- [ ] Every camera checked, and **no `GREY_` pieces left** in `ENV`.
 
-</Steps>
+### Studio
 
-<Aside type="tip">Use <kbd>Alt</kbd>+<kbd>D</kbd> (linked duplicate) for repeated pieces. Fix one wall and every copy updates.</Aside>
+<Tier level="studio" />
+
+- [ ] Kit pieces **inside the 50 aim**, or a line in your log for any piece over it saying why (like the window here).
+- [ ] Props **inside the 150 aim**; landmark **under 800**, with a log line saying where its triangles went.
+- [ ] At least one piece placed with **vertex snapping** (Snap Base Active) and one turned 90° onto the grid, with no gaps or overlaps anywhere.
+- [ ] The **clean-up checklist** run on the whole kit, with the floor-level open edges explained in your log.
+- [ ] A **kit sheet** in your log: one of each piece lined up on the grid, with names and triangle counts (like the one in Key ideas).
+- [ ] A **shaded + wireframe** pair of your location.
+
+### Stretch
+
+<Tier level="stretch" />
+
+- [ ] **Prove the kit.** In a new collection, build a *different* room from the same pieces (an L-shape or a corridor) in 10 minutes, with no new pieces. If you needed a new piece, add it to the kit and the sheet.
+- [ ] **One object or sixteen?** In a test file, make a floor from **one** 1 m tile with two Arrays. The first keeps **Shape › Line** (the default), with **Count** `4`. The second is the same, but with **Offset** X `0`, Y `1`, so it repeats the row forwards: a 4 × 4 m floor in one object. Click it and read its triangle count, then do the same for one of your 16 linked tiles. Write three lines in your log: which is easier to edit, which is easier to texture tile by tile, and which you’d hand to a level designer, and why.
+
+## Show-and-tell: same kit, a different room
+
+Pairs. You have **three minutes** with your partner’s file: build a small room from **their** kit (hide their location first, and put your room in a new collection). Then swap back and say what happened, using this prompt:
+
+> “Your kit snapped together **___** (easily / with gaps). The piece I wanted and didn’t have was **___**. The piece I’d make cheaper is **___**, because **___**.”
+
+Delete the test room before you save.
+
+## Common problems
+
+| What you see | Why | Fix |
+| --- | --- | --- |
+| A turned wall leaves a gap or sticks into the floor | Its origin is in the middle, not on the grid corner | Edit Mode, click the corner vertex, **Cursor to Selected**, **Origin to 3D Cursor** |
+| The wall’s thickness eats into the room | Its pivot is on the **outside** corner | Put the pivot on the inside bottom corner, where it meets the floor tiles |
+| Editing one wall changed every wall | <Key k="Alt+D" /> copies share one mesh | That’s the point. For a *different* piece, start from a <Key k="Shift+D" /> copy |
+| Snapping lands the wrong end of the piece on the corner | **Snap Base** is **Closest** | Set **Snap Base** to **Active**, so the pivot is what snaps |
+| Pieces jump about whenever you move anything | Snapping is still on | <Key k="Shift+Tab" /> turns it off (hold <Key k="Ctrl" /> during a move to flip it for one move) |
+| A wall or tile flickers on camera | Two copies on top of each other | Click it, <Key k="G" />, and delete the spare underneath |
+| Statistics is lower than your sum of the pieces | 5.3 counts each shared mesh once | Add each piece × copies for the room total |
+| The spiral climbs off sideways | **Translation X** is still `1 m` | Type Translation X `0` |
+| The steps spin round the wrong point | You moved the step in Object Mode, so the origin moved too | <Key k="Ctrl+Z" />; move the mesh in Edit Mode (<Key k="Tab" />, <Key k="A" />, <Key k="G" />) |
+| The stair stops short of 3 m | Count, height or angle changed | 16 × 0.1875 m = 3 m; 16 × 22.5° = 360° |
+| The crate’s panels all push one way | You used <Key k="E" />, which moves every face along the **average** normal | <Key k="Ctrl+Z" />; **Inset** with **Individual** and a **Depth** instead |
+| The barrel’s rings drift up and down | You scaled a pair with plain <Key k="S" /> | <Key k="Ctrl+Z" />; use <Key k="S" /> <Key k="Shift+Z" /> |
+| The barrel looks like flat planks | Its sides meet at 36°, over the 30° smoothing angle | **Smooth by Angle › Angle** `40°` |
+| Non Manifold lights up the bottom edges | The open bottoms you made on purpose | Expected. Anything above the floor is a real hole |
 
 ## Before you go
 
-- [ ] Production log entry 7: kit lineup screenshot plus assembled scene
-- [ ] This week (about 1.5 hours): finish both props; collect character reference for next week
+- [ ] **Production log entry 7** (dated): your kit sheet, a Statistics screenshot of your location, your shaded + wireframe pair, any size the grid changed, and two lines: what you finished today, and what’s next
+- [ ] Your master scene saved as a new version, with no `GREY_` pieces left in `ENV`
+- [ ] This week (about 1.5 hours): finish your landmark and props; collect reference images of your character’s front and side for Week 8

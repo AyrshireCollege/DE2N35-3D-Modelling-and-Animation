@@ -123,6 +123,34 @@ WEEKS = {
             ((1320, 94, 1596, 114), "Every part parented to SM_lantern_base", (900, 128)),
         ]),
     },
+    "week07": {
+        "w07_pivot": ("w07_pivot", None, [
+            ((488, 452, 522, 484), "Origin on the grid corner", (300, 500)),
+            ((1048, 134, 1276, 190), "Location −2, 2, 0: on the grid", (760, 200)),
+            ((1048, 402, 1276, 460), "1 m × 0.2 m × 3 m", (820, 470)),
+            ((1322, 78, 1596, 118), "SM_kit_ names", (1150, 44)),
+        ]),
+        "w07_linked": ("w07_linked", None, [
+            ((1526, 255, 1570, 275), "5: five walls share one mesh", (1090, 300)),
+            ((1322, 58, 1596, 138), "Alt+D copies", (1170, 150)),
+        ]),
+        "w07_snapping": ("w07_snapping", None, [
+            ((650, 27, 694, 49), "Snap on, then this drop-down", (700, 62)),
+            ((170, 371, 220, 393), "Snap Base: Active", (240, 372)),
+            ((19, 475, 221, 495), "Snap Target: Vertex", (240, 476)),
+        ]),
+        "w07_array": ("w07_array", None, [
+            ((60, 198, 192, 216), "192 triangles: 16 steps, one object", (200, 226)),
+            ((1446, 323, 1542, 343), "Shape: Transform", (1260, 300)),
+            ((1446, 348, 1542, 368), "Count 16", (1300, 372)),
+            ((1446, 437, 1542, 457), "Translation Z 0.1875", (1160, 462)),
+            ((1446, 502, 1542, 522), "Rotation Z 22.5°", (1200, 528)),
+        ]),
+        "w07_stats": ("w07_stats", None, [
+            ((60, 198, 152, 216), "676: Blender 5.3 counts each shared mesh once", (170, 230)),
+            ((1338, 74, 1596, 174), "Everything in ENV is SM_", (1090, 186)),
+        ]),
+    },
     "week04": {
         "w04_render": ("w04_render", None, [
             ((1356, 248, 1594, 278), "Render Engine: EEVEE", (1020, 300)),

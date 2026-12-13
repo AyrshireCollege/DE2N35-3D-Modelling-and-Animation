@@ -43,10 +43,13 @@ Game engines draw triangles, and every one costs performance. A budget forces yo
 | Hero prop | 300–800 | 1,000 |
 | Small prop | up to 150 | 300 |
 | Kit piece (wall, floor tile) | up to 50 | 150 |
+| A location’s landmark (one per location) | up to 800 | 1,000 |
 
 These are PS1-style budgets: tight on purpose. A low count with a strong silhouette is harder, and more impressive, than a high count.
 
 Count triangles with **Viewport Overlays › Statistics**, with modifiers switched on, because that’s what the engine receives. Each week, a screenshot of the Statistics overlay is your evidence.
+
+In Blender 5.3, Statistics counts a mesh shared by **linked duplicates** (<Key k="Alt+D" />) only **once**, but the engine draws every copy. For a single piece, click it and read its own count; for a whole room, add up each piece × its number of copies (Week 7).
 
 <Aside>The character is modelled **low-poly from the start**. We don’t deliver a character with a live Subdivision Surface modifier. Its look would depend on a setting, and its triangle count would jump when exported.</Aside>
 
