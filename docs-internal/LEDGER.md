@@ -51,16 +51,16 @@ Budgets/stats:  Last Light plan: Weeks 5–12 18.0 h of 26.0; Weeks 13–17 19.5
 Rubric:         3,3,3,3,3,2,3,3,3,2 = 28/30, pass 1
 Open issues:    "Not yet" resubmission date = end of Week 5 (confirmed 2026-12-13); pitch slot fits about 20 students; Word files not opened in Word
 
-## Week 05: Greybox  [status: built (pre-audit)]
-SQA:            O2 (make and modify models to scale); log entry 5
-New skills:     Edit Mode; vertex/edge/face select; loop select; X-ray; loop cut and slide; delete faces; Bridge Edge Loops; inset; extrude; bevel (Ctrl+B, segments)
-Reused skills:  typed dimensions, N sidebar (W1); cameras (W3); collections (W4)
-Last Light:     greybox room → kit wall with window and door, table, assembled greybox
-Student project: storyboard greybox → Edit Mode greybox to scale, checked through every camera; props blocked
-Deliverables:   wall piece, table, greybox scene, log entry 5
-Budgets/stats:  none measured
-Rubric:         1,2,3,2,2,2,1,3,2,0 = 18/30 (audit)
-Open issues:    checkpoint; macOS keys; tiers
+## Week 05: Greybox  [status: reviewed]
+SQA:            O2 models built to scale from the reference sheet (first models); storyboard check through every camera (O3 groundwork); authentication log entry 5
+New skills:     Edit Mode + 1/2/3 select modes, Alt+click loops, X-ray (Alt+Z); loop cut and slide (Ctrl+R, wheel for cuts) + typed Median (Global); delete faces + Bridge Edge Loops (Ctrl+E); bevel (Ctrl+B, Segments), inset (I), extrude along the normal (E). Small: Apply Scale (Ctrl+A), Select All by Trait › Non Manifold
+Reused skills:  Outliner select, X › Delete, Shift+A, N sidebar, F2, Shift+C, Origin to 3D Cursor (W1); Hide H/Alt+H (W2); Numpad 0, markers bound to cameras, Space (W3); GREY_ names, Save Incremental (W4)
+Last Light:     week04_partB → week05_partA–E (scene_lastlight_v003): one-piece back wall with 1.0 × 2.1 m doorway, left wall with 0.6 × 0.9 m window (sill 1.2, top 2.1), table from one cube with origin on the floor; all 8 cameras re-checked (w05_camera_check.png)
+Student project: storyboard blockout → greybox location to scale with real openings, checked through every camera
+Deliverables:   greybox, camera-check notes, log entry 5 (Outcome 1 resubmissions due end of this week)
+Budgets/stats:  back wall 44 tris, left wall 64, table 140 (1.0 × 0.6 × 0.75 m), ENV 374 (Week 3: 186); no non-manifold edges on walls or table
+Rubric:         3,3,3,3,3,2,3,3,3,2 = 28/30, pass 1
+Open issues:    two old-page errors fixed (extrude −0.7 → 0.7; one threshold face, not two); the stair landmark moves to Week 7 (Array with object offset, taught W6) and the Week 4 plan rows were updated to match
 
 ## Week 06: Hero prop  [status: built (pre-audit)]
 SQA:            O2; log entry 6
@@ -82,7 +82,7 @@ Student project: greybox → 4+ kit pieces, 2 props (≤ 500 tris), rebuilt scen
 Deliverables:   kit, 2 props, assembled environment, log entry 7
 Budgets/stats:  none measured
 Rubric:         1,2,3,2,2,1,1,3,2,0 = 17/30 (audit)
-Open issues:    collection instances not taught; 6 parts in 90 min
+Open issues:    collection instances not taught; 6 parts in 90 min; add the spiral stair landmark (Array with an empty, from W6) to match the Last Light plan
 
 ## Week 08: Character I  [status: built (pre-audit)]
 SQA:            O2 (to scale from reference drawings); log entry 8
@@ -209,10 +209,13 @@ New skills:     (planned) showreel breakdown (turntables, wireframes, shot reel)
 | Outliner colour tags, Batch Rename | 4 | 7 |
 | Production plan, crunch check, greenlight sign-off | 4 | 9, 12, 15 |
 | Edit Mode, select modes, loop select, X-ray | 5 | 6–10 |
+| Typed Median (Global) in Edit Mode | 5 | 7, 8 |
+| Apply Scale (Ctrl+A) | 5 | 6, 7, 8, 12 |
+| Select All by Trait › Non Manifold | 5 | 9, 12 |
 | Loop cut and slide | 5 | 7, 8, 9 |
 | Delete faces, Bridge Edge Loops | 5 | — |
 | Inset, extrude | 5 | 7, 8, 9 |
-| Bevel tool | 5 | — |
+| Bevel tool (Segments) | 5 | 6 |
 | Modifier stack | 6 | 7, 8, 9 |
 | Bevel / Array / Solidify / Mirror modifiers | 6 | 7, 8 |
 | Shade Auto Smooth | 6 | — |
