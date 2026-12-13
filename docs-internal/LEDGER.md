@@ -84,18 +84,17 @@ Budgets/stats:  floor 2, wall 10 (12 closed), doorway 40, window 58, corner 10; 
 Rubric:         3,3,3,3,3,2,2,3,3,3 = 28/30, pass 1
 Open issues:    room is 4.2 m outside on the 1 m grid, not the W3 sheet's 4.4 m (window y 0.2–0.8): taught as "the grid wins", W3 sheet not regenerated. Collection instances deferred (linked duplicates do the job in one scene). Statistics undercount of shared meshes must be remembered in W12's asset review. Snapping popover screenshot shows the Week 5 GREY_stair (correct for Part C). W4 plan rows 7 and 10 updated (props built W7, unwrapped W10)
 
-## Week 08: Character I  [status: built (pre-audit)]
-SQA:            O2 (to scale from reference drawings); log entry 8
-New skills:     reference image empties (opacity, unselectable); box modelling; Mirror with Clipping; Subdivision Surface (Ctrl+2); Subdivide; A-pose
-Reused skills:  loop cuts, extrude, scale (W5); Mirror modifier (W6)
-Last Light:     keeper silhouette → keeper blockout (body, legs, head, hat)
-Student project: turnaround → character blockout
-Deliverables:   character blockout, log entry 8
-Budgets/stats:  —
-Rubric:         1,2,3,1,2,2,1,2,2,0 = 16/30 (audit)
-Open issues:    live Subdivision conflicts with the low-poly budget (decision Q2)
-Direction (lecturer, 2026-12-13): base Weeks 8–9 on Grant Abbitt, "Blender Low Poly Character: PS1 Style Modeling for Beginners" (youtube.com/watch?v=uIHuqFLa_X0): reference image setup → head + Mirror → torso → arms and hands → legs and feet → assembly, built from overlapping pieces, then a simple UV map and texture. Link and credit the video; do not copy its reference image. Teach skills that carry forward beyond animation. Use the W3 keeper front/side sheets (LastLight_Ref_Keeper_front/side.png, 540 px per m) as the reference images.
-Decided 2026-12-13: PS1 is the visual direction for all finished work from Week 6; overlapping pieces for the character; link the video for further study, never copy it. Budgets and texture sizes approved 2026-12-13 (PS1_DIRECTION.md): character 800–2,000 / 3,000 tris, hero prop 300–800 / 1,000, small prop 150 / 300, kit 50 / 150; palette 128², character 256², Closest interpolation, Unity Point filter. Studio Bible updated; Weeks 6–9 carry a "being rebuilt for PS1" notice and the new numbers until their rework.
+## Week 08: Character I  [status: shipped]
+SQA:            O2 hero character body built to scale from the W3 reference drawings (model-over-reference figure, pixel for pixel); authentication log entry 8 (dated Statistics screenshot, per-piece counts, model-over-reference)
+New skills:     reference images (Add › Image › Reference, Size = px ÷ px per m, Opacity, Selectable off); Mirror with Clipping on a half mesh; extrude (E) along the normal with the safe-extrude rules; overlapping-pieces assembly (closed pieces, Triangle Fan caps, A-pose from a shoulder pivot, hand parented to arm)
+Reused skills:  Save As with a version, F2, F9, N sidebar, Ctrl+P, Origin to 3D Cursor (W1); Outliner rename/eye, height stick (W2–W3); Ctrl+R + typed Global Median, Alt+Z, X › Vertices, Ctrl+A Scale (W5); Mirror Object, Statistics per part, multi-object Merge by Distance (W6); Cursor to Selected › Origin to 3D Cursor, S Shift+Z (W7)
+Last Light:     week03_partB (char_keeper_blockout_v001, 196 tris) → week08_partA–E (char_keeper_v001): blockout hidden in BLOCKOUT_keeper; REF_front/REF_side; SK_keeper_head, _coat, _arm (+ child _hand), _boot, parented to the coat (origin on the floor)
+Student project: W3 turnaround + blockout → character body from ≥4 overlapping pieces at real height; Core ≤3,000 tris; Studio A-pose, no n-gons, body ≤1,200 + per-piece list, model-over-reference, shaded + wire; Stretch swap head/hat ≤200, 320 × 240 read test
+Deliverables:   char_<name>_v001.blend, model-over-reference screenshot, Statistics screenshot, piece list, log entry 8
+Budgets/stats:  head 120 (box 20 → loops, outer column S Y 0.7, nose E 0.05 adds 3 faces), coat 64 (8-sided, Triangle Fan), arms 72 (6-sided, 36 each), hands 56 (28 each), boots 56 (28 each) = **368 tris**, 5 objects; height 1.37 m to the head (hat W9 → 1.6), 1.366 m hand to hand; A-pose Rotation Y −35 from (0.27, 0, 1.18); Merge removed 0; 0 n-gons, 0 non-manifold, 0 loose
+Rubric:         3,3,3,3,3,2,2,3,3,3 = 28/30, pass 1
+Open issues:    Character budget check (PS1_DIRECTION asks to confirm 800–2,000 against the real keeper): the body is 368; confirm with the W9 finished count; the aim may be generous for this style. Head shows only 12 cm of face between collar (1.25) and brim (1.37), by design of the W3 sheet: the hat in W9 completes the silhouette. Bevel on box corners makes n-gons (found in the build), so the page rounds by scaling a column. Arm rotation is left on the object for now: apply transforms in W9 before export. Old public/ref/keeper_*.png (400 px per m) and w8_*.jpg removed.
+Direction (lecturer, 2026-12-13): Weeks 8–9 follow the PS1 overlapping-pieces method, ordered after Grant Abbitt's PS1 character video (linked for further study only, nothing copied). W8 = reference, head + Mirror, torso, arms and hands, legs and feet, assembly. W9 = hat, face and costume details, clean-up checklist, apply transforms, FBX export, formative check-in.
 
 ## Week 09: Character II  [status: built (pre-audit)]  FORMATIVE check-in
 SQA:            O2; formative check-in; log entry 9
@@ -229,9 +228,10 @@ New skills:     (planned) showreel breakdown (turntables, wireframes, shot reel)
 | Linked duplicate (Alt+D), shared mesh users, counting piece × copies | 7 | 12, 15 |
 | Array Shape › Transform (move + turn per copy) | 7 | — |
 | Modular kit rules (grid, corner pivots, names with sizes) | 7 | 12 |
-| Reference image empties | 8 | 12 |
-| Mirror with Clipping, box modelling | 8 | 9 |
-| Subdivision Surface | 8 | 9 |
+| Reference images at true scale (Size = px ÷ px per m, Opacity, Selectable off) | 8 | 9, 12 |
+| Mirror with Clipping on a half mesh; extrude along the normal (safe-extrude rules) | 8 | 9 |
+| Overlapping-pieces character (closed pieces, Triangle Fan caps, A-pose from a shoulder pivot) | 8 | 9, 14 |
+| Subdivision Surface | not taught (PS1: no live subdivision; W8 explains why) | — |
 | Edge flow / joint loops | 9 | (14) |
 | Wireframe overlay | 9 | 12 |
 | Seams, Unwrap, Smart UV Project | 10 | — |

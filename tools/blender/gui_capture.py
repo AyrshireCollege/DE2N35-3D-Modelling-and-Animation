@@ -652,6 +652,167 @@ def w07_report():
 
 
 
+# Week 8 ----------------------------------------------------------------------
+def w08_open(part):
+    def step():
+        bpy.ops.wm.open_mainfile(filepath=str(REPO / f"examples/last-light/week08_part{part}.blend"))
+    step.__name__ = f"w08_open_{part}"
+    return step
+
+
+def w08_view(target, dist, rot=None, axis=None, persp=False):
+    def step():
+        a, r, s = v3d()
+        s.show_object_viewport_camera = False
+        if axis:
+            with bpy.context.temp_override(window=win(), area=a, region=r):
+                bpy.ops.view3d.view_axis(type=axis)
+        if rot:
+            s.region_3d.view_rotation = Euler((radians(rot[0]), radians(rot[1]), radians(rot[2]))).to_quaternion()
+        s.region_3d.view_perspective = "PERSP" if persp else "ORTHO"
+        s.region_3d.view_location = target
+        s.region_3d.view_distance = dist
+    step.__name__ = "w08_view"
+    return step
+
+
+def w08_outliner():
+    o_area = area("OUTLINER")
+    with bpy.context.temp_override(window=win(), area=o_area, region=region(o_area)):
+        bpy.ops.outliner.show_one_level(open=False)
+        bpy.ops.outliner.show_one_level(open=True)
+
+
+def w08_reference():
+    """Part A: REF_front active, Object Data tab: Size 1.8 m, Opacity 0.5."""
+    o = bpy.data.objects["REF_front"]
+    for x in bpy.data.objects:
+        x.select_set(False)
+    bpy.context.view_layer.objects.active = o
+    a, r, s = v3d()
+    s.show_region_ui = False
+    area("PROPERTIES").spaces.active.context = "DATA"
+
+
+def w08_edit(obj, mode="FACE", pick=None):
+    """Edit Mode on obj; pick(bm, o) returns the elements to select."""
+    def step():
+        o = bpy.data.objects[obj]
+        select_only(o)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_mode(type=mode)
+        bpy.ops.mesh.select_all(action="DESELECT")
+        if pick:
+            bm = bmesh.from_edit_mesh(o.data)
+            bm.normal_update()
+            for e in pick(bm, o):
+                e.select_set(True)
+            bm.select_flush_mode()
+            bmesh.update_edit_mesh(o.data)
+    step.__name__ = f"w08_edit_{obj}"
+    return step
+
+
+def w08_object_mode():
+    if bpy.context.object and bpy.context.object.mode != "OBJECT":
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def w08_tab(ctx):
+    def step():
+        area("PROPERTIES").spaces.active.context = ctx
+        v3d()[2].show_region_ui = False
+    step.__name__ = f"w08_tab_{ctx}"
+    return step
+
+
+def w08_upper_ring(bm, o):
+    zs = sorted({round((o.matrix_world @ v.co).z, 4) for v in bm.verts})
+    z = zs[-2]   # the ring under the shoulders
+    return [e for e in bm.edges if all(abs((o.matrix_world @ v.co).z - z) < 1e-4 for v in e.verts)
+            and not any(len(v.link_edges) > 5 for v in e.verts)]
+
+
+def w08_toe(bm, o):
+    ys = min((o.matrix_world @ f.calc_center_median()).y for f in bm.faces)
+    return [f for f in bm.faces if abs((o.matrix_world @ f.calc_center_median()).y - ys) < 1e-4
+            and (o.matrix_world @ f.calc_center_median()).x > 0]
+
+
+def w08_pivot():
+    """Part D: the arm selected, origin on the shoulder, sidebar Item: Rotation Y -35."""
+    w08_object_mode()
+    select_only(bpy.data.objects["SK_keeper_arm"])
+    sidebar_item()
+    area("PROPERTIES").spaces.active.context = "OBJECT"
+
+
+def w08_merge_menu():
+    a, r, s = v3d()
+    mouse(a.x + a.width * 0.55, win().height - (a.y + a.height * 0.55))
+    with bpy.context.temp_override(window=win(), area=a, region=r):
+        bpy.ops.wm.call_menu(name="VIEW3D_MT_edit_mesh_merge")
+
+
+def w08_stats():
+    w08_object_mode()
+    for o in bpy.data.objects:
+        o.select_set(o.name.startswith("SK_"))
+    bpy.context.view_layer.objects.active = bpy.data.objects["SK_keeper_coat"]
+    a, r, s = v3d()
+    s.overlay.show_stats = True
+    s.show_region_ui = False
+    area("PROPERTIES").spaces.active.context = "OBJECT"
+
+
+def w08_wire_render():
+    a, r, s = v3d()
+    for o in bpy.data.objects:
+        o.select_set(False)
+        if o.type == "EMPTY":
+            o.hide_set(True)
+    s.overlay.show_stats = False
+    s.overlay.show_floor = False
+    s.overlay.show_axis_x = s.overlay.show_axis_y = False
+    s.overlay.show_cursor = False
+    s.overlay.show_object_origins = False
+    s.overlay.wireframe_threshold = 1.0
+    s.region_3d.view_location = (0.05, 0, 0.72)
+    s.region_3d.view_distance = 2.3
+    with bpy.context.temp_override(window=win(), area=a, region=r):
+        bpy.ops.render.opengl()   # the first viewport render can come back before a redraw: discard it
+    for wire, name in ((False, "w08_shaded_render"), (True, "w08_wire_render")):
+        s.overlay.show_wireframes = wire
+        with bpy.context.temp_override(window=win(), area=a, region=r):
+            bpy.ops.render.opengl()
+        bpy.data.images["Render Result"].save_render(str(OUT / f"{name}.png"))
+
+
+def w08_report(label):
+    def step():
+        o = bpy.context.active_object
+        last = [op.bl_idname for op in bpy.context.window_manager.operators[-2:]]
+        print("CAPTURE REPORT", label, o.name if o else None, o.mode if o else None, last)
+    step.__name__ = f"w08_report_{label}"
+    return step
+
+
+def w08_hover_coat_edge():
+    """Mouse over an upright side edge of the coat (projected), ready for Ctrl+R."""
+    from bpy_extras.view3d_utils import location_3d_to_region_2d
+    a, r, s = v3d()
+    o = bpy.data.objects["SK_keeper_coat"]
+    p = location_3d_to_region_2d(r, s.region_3d, o.matrix_world @ Vector((0.0, -0.3, 0.45)))
+    print("CAPTURE hover", p)
+    mouse(r.x + p.x, win().height - (r.y + p.y))
+
+
+def w08_hover_centre():
+    a, r, s = v3d()
+    mouse(r.x + r.width * 0.62, win().height - (r.y + r.height * 0.45))
+
+
+
 SHOTS = {
     "week01": [
         (1.5, w01_first_run),
@@ -764,6 +925,63 @@ SHOTS = {
         (1.0, w07_view((-0.1, 0.2, 1.0), 10.0, (60, 0, 40))),
         (1.5, lambda: shoot("w07_stats")),
         (0.5, w07_wire_render),
+    ],
+    "week08": [
+        (1.5, w08_open("A")),
+        (0.5, w08_outliner),
+        (0.5, w08_reference),
+        (1.0, w08_view((0, 0, 0.85), 2.6, axis="FRONT")),
+        (1.5, lambda: shoot("w08_reference")),
+        (0.5, w08_open("B")),
+        (0.5, w08_outliner),
+        (0.5, w08_edit("SK_keeper_head", "VERT")),
+        (0.5, w08_tab("MODIFIER")),
+        (1.0, w08_view((0.05, 0, 1.2), 0.9, rot=(70, 0, 25), persp=True)),
+        (1.5, lambda: shoot("w08_mirror")),
+        (0.5, w08_open("C")),
+        (0.5, w08_edit("SK_keeper_coat", "EDGE")),
+        (0.5, w08_tab("MODIFIER")),
+        (1.0, w08_view((0, 0, 0.8), 1.9, axis="FRONT")),
+        (0.8, w08_hover_coat_edge),
+        (0.5, lambda: key("R", ctrl=True)),
+        (0.5, w08_hover_coat_edge),
+        (0.5, lambda: win().event_simulate(type="WHEELUPMOUSE", value="PRESS", x=_POS[0], y=_POS[1])),
+        (1.0, lambda: shoot("w08_loopcut_live")),
+        (0.3, lambda: key("ESC")),
+        (0.3, lambda: key("ESC")),
+        (0.5, w08_object_mode),
+        (0.5, w08_edit("SK_keeper_coat", "EDGE", w08_upper_ring)),
+        (1.0, w08_view((0, 0, 0.8), 2.1, axis="RIGHT")),
+        (1.5, lambda: shoot("w08_coat_ring")),
+        (0.5, w08_open("E")),
+        (0.5, w08_edit("SK_keeper_boot", "FACE", w08_toe)),
+        (1.0, w08_view((0.1, -0.15, 0.15), 1.0, rot=(75, 0, -40), persp=True)),
+        (0.5, w08_hover_centre),
+        (0.5, lambda: key("E")),
+        (0.3, w08_hover_centre),
+        (0.3, lambda: typ("0.05")),
+        (1.0, lambda: shoot("w08_extrude_live")),
+        (0.3, lambda: key("ESC")),
+        (0.3, w08_report("after_esc")),
+        (0.3, lambda: bpy.ops.ed.undo()),
+        (0.5, w08_object_mode),
+        (0.5, w08_open("E")),
+        (0.5, w08_edit("SK_keeper_head", "VERT", lambda bm, o: bm.verts)),
+        (1.0, w08_view((0.05, 0, 1.2), 0.9, rot=(70, 0, 25), persp=True)),
+        (0.5, w08_merge_menu),
+        (1.0, lambda: shoot("w08_merge_menu")),
+        (0.3, lambda: key("ESC")),
+        (0.5, w08_open("D")),
+        (0.5, w08_outliner),
+        (0.5, w08_pivot),
+        (1.0, w08_view((0.2, 0, 0.85), 2.4, axis="FRONT")),
+        (1.5, lambda: shoot("w08_pivot")),
+        (0.5, w08_open("E")),
+        (0.5, w08_outliner),
+        (0.5, w08_stats),
+        (1.0, w08_view((0.05, 0, 0.75), 3.2, rot=(78, 0, 30), persp=True)),
+        (1.5, lambda: shoot("w08_stats")),
+        (0.5, w08_wire_render),
     ],
     "week04": [
         (1.5, w04_open),

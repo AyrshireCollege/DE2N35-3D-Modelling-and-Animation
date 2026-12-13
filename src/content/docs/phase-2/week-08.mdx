@@ -1,6 +1,6 @@
 ---
 title: 'Week 8: Character I'
-description: Box-model the keeper as one mesh, extruding the arms, legs and head out of a mirrored torso with clean, safe extrudes and loop cuts.
+description: Build the keeper's body the PS1 way, from overlapping low-poly pieces modelled straight over the Week 3 reference sheets, with Mirror, loop cuts, safe extrudes and an A-pose from a shoulder pivot.
 sidebar:
   label: 'Week 8 · Character I'
   order: 8
@@ -9,196 +9,334 @@ sidebar:
 import { Aside, Steps } from '@astrojs/starlight/components';
 import WeekHeader from '../../../components/WeekHeader.astro';
 import Figure from '../../../components/Figure.astro';
-import hero from '../../../assets/screens/keeper_hero.jpg';
-import reference from '../../../assets/screens/w8_reference.jpg';
-import mirror from '../../../assets/screens/w8_mirror.jpg';
-import loopLive from '../../../assets/screens/w8_loopcut_live.jpg';
-import torso from '../../../assets/screens/w8_torso_side.jpg';
-import armFaces from '../../../assets/screens/w8_arm_faces.jpg';
-import extrudeLive from '../../../assets/screens/w8_extrude_live.jpg';
-import armExtrude from '../../../assets/screens/w8_arm_extrude.jpg';
-import legExtrude from '../../../assets/screens/w8_leg_extrude.jpg';
-import head from '../../../assets/screens/w8_head.jpg';
-import mergeMenu from '../../../assets/screens/w8_merge_menu.jpg';
-import shadeFlat from '../../../assets/screens/w8_shade_flat.jpg';
-import blockout from '../../../assets/screens/w8_blockout.jpg';
+import Key from '../../../components/Key.astro';
+import Tier from '../../../components/Tier.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Download from '../../../components/Download.astro';
+import compare from '../../../assets/screens/w08_compare.png';
+import exploded from '../../../assets/screens/w08_exploded.png';
+import reference from '../../../assets/screens/w08_reference.png';
+import mirror from '../../../assets/screens/w08_mirror.png';
+import loopLive from '../../../assets/screens/w08_loopcut_live.png';
+import coatRing from '../../../assets/screens/w08_coat_ring.png';
+import extrudeLive from '../../../assets/screens/w08_extrude_live.png';
+import mergeMenu from '../../../assets/screens/w08_merge_menu.png';
+import pivot from '../../../assets/screens/w08_pivot.png';
+import progress from '../../../assets/screens/w08_progress.png';
+import overRef from '../../../assets/screens/w08_over_ref.png';
+import stats from '../../../assets/screens/w08_stats.png';
+import lineup from '../../../assets/screens/w08_lineup.png';
+import portfolio from '../../../assets/screens/w08_portfolio.png';
 
 <WeekHeader
 	week={8}
 	phase="Phase 2 · Modelling"
-	aim="Box-model a whole character as one mesh, using clean, safe extrudes and loop cuts, matched to your turnaround."
-	outputs={['One-mesh character blockout', 'Reference set-up', 'Production log entry 8']}
+	aim="Model a character the PS1 way: simple closed pieces that overlap, each shaped straight over your front and side reference drawings, at the character's real size."
+	outputs={['Reference images set up at true scale', 'Character body from 4+ overlapping pieces', 'Production log entry 8']}
 />
 
-<Aside type="caution" title="Being rebuilt for the PS1 look">
-This page predates the course’s PS1 visual direction. Where its numbers differ, the [Studio Bible](../../toolkit/studio-bible/#our-look-ps1-era-low-poly) budgets and texture sizes are the ones that count: hero character 800–2,000 triangles (never over 3,000), hero prop 300–800 (never over 1,000), small prop up to 150, kit piece up to 50.
-</Aside>
+## You’ll leave with
+
+- Your Week 3 front and side drawings loaded into Blender at their **true scale**, so you model straight over them.
+- **Mirror** with **Clipping**: model half of something, get the whole thing, and never get a seam down the middle.
+- The rules for **safe extrudes and loop cuts**, the two tools that build almost every character.
+- The **overlapping-pieces** method that PS1-era games used: head, coat, arms, hands and boots as separate closed shapes that tuck into each other.
+- An **A-pose** made the professional way: the arm’s pivot on the shoulder, then one rotation.
+- The *Last Light* keeper’s body: **368 triangles**, 1.37 m to the top of the head, every piece named `SK_keeper_`. Next week adds the hat, the face and the costume, then checks and exports it.
+
+<Figure src={compare} alt="The keeper twice from the same three-quarter camera. Left, labelled Week 3 blockout 196: a cone coat, box arms hanging straight down, box legs, a square head and a top hat. Right, labelled Week 8 keeper 368: an eight-sided coat that flares to the hem, six-sided sleeves angled out from the shoulders in an A-pose with mitten hands, two boots with toes, and a rounded head with a nose just above the collar" caption="Same character, same sizes. The blockout planned the shapes; this week builds them as real low-poly pieces. The hat comes back in Week 9." />
 
 ## Today
 
-| Time | What we’re doing |
-| --- | --- |
-| 0:00 | Warm-up: draw your hero in 60 seconds, then in 10 |
-| 0:15 | One mesh, symmetry, and the rules for safe extrudes and loop cuts |
-| 0:35 | **Tutorial:** the keeper blockout |
-| 2:00 | Break |
-| 2:10 | **Challenge:** your character blockout |
-| 3:35 | Line-up: every character next to a 1.78 m height stick |
-| 3:50 | Production log, entry 8 |
+| Time | Min | What we’re doing |
+| --- | --- | --- |
+| 0:00 | 10 | Warm-up: draw your hero in 60 seconds, then in 10. What survived? |
+| 0:10 | 20 | Key ideas: overlapping pieces, reference at true scale, safe extrudes and loop cuts |
+| 0:30 | 90 | **Tutorial:** the keeper’s body (Parts A–E) |
+| 2:00 | 10 | Break |
+| 2:10 | 90 | **Challenge:** your character’s body |
+| 3:40 | 15 | Show-and-tell: the line-up |
+| 3:55 | 5 | Production log, entry 8 |
 
-## Where we’re heading
+## Key ideas
 
-<Figure src={hero} alt="The finished Last Light keeper: a stocky, bald, bearded lighthouse keeper in a cream shirt with rolled sleeves, brown waistcoat, belt with a brass buckle and pouch, olive trousers and tall boots, arms in an A-pose" caption="The finished keeper (Week 9): one mesh for the whole body, faceted, flat colours." width={900} />
+### Overlapping pieces: the PS1 way
 
-The keeper is **one mesh**. The arms, legs, neck and head are all *extruded out of the torso*, so there are no gaps, no floating parts, and one clean surface to rig in Week 14. Only small accessories (the buckle, pouch and buttons) are separate pieces.
+On the original PlayStation, characters had a few hundred triangles and no smooth skin. Artists built them from **separate closed pieces** (a head, a body, upper and lower arms, hands, legs) that simply **overlap** where they meet. Nobody sees the join because one piece tucks inside the next, like a sleeve over a wrist.
 
-He’s built in an **A-pose** (arms down at about 40°), because it bends more naturally than a T-pose when you rig in Week 14. The style is **faceted low-poly**: chunky shapes, flat shading and solid colours.
+That’s how we build the keeper. It has three big advantages for a beginner, and they’re the same reasons the method is still used for low-poly games, mobile games and VR avatars today:
 
-## Safe extrudes and loop cuts
+1. **Each piece is simple.** A head is a box, a sleeve is a six-sided tube. You never have to join an arm to a body with clever topology.
+2. **Mistakes stay small.** A bad hand is one small object you can delete and redo in five minutes.
+3. **It rigs simply.** In Week 14 each piece follows one bone. The sleeve doesn’t need to bend round the shoulder, because it was never welded to it.
 
-These two tools build almost every character. Used carelessly, they also cause most broken meshes. Learn the rules now.
+<Figure src={exploded} alt="An exploded view of the keeper: the head floating above the coat, the two arms and two mitten hands pulled away from the sides, and the pair of boots below. Labels read head 120, arm 72, coat 64, hand 56 and boot 56" caption="The keeper’s five pieces pulled apart, with their triangle counts. The head, arms, hands and boots each use a Mirror, so the numbers include both sides." />
 
-### Extrude (<kbd>E</kbd>)
+Every piece is still a **closed shape** with clean topology: no holes, no loose vertices, no faces pointing inside-out (the [Studio Bible](../../toolkit/studio-bible/#3-topology) rules). “Overlapping” doesn’t mean “messy”.
 
-1. **Finish every extrude with a left-click or <kbd>Enter</kbd>.** If you press <kbd>E</kbd> and then right-click or <kbd>Esc</kbd>, the move is cancelled **but the new geometry stays**, sitting invisibly on top of the old. Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> straight away.
-2. **Lock the direction.** <kbd>E</kbd> then <kbd>X</kbd>, <kbd>Y</kbd> or <kbd>Z</kbd>, or type an amount, so extrusions don’t drift.
-3. **Extrude from faces, not from the mirror line.** With a Mirror modifier, never extrude faces that touch the centre line sideways: the walls they create land *inside* the model. Turn **Clipping** on so centre vertices can’t cross the middle.
-4. **Check before you move on.** Turn on **Overlays › Statistics**. If the vertex count jumps but nothing visible changed, you’ve got doubled geometry. Select all and use **Mesh › Merge › By Distance** (<kbd>M</kbd> › By Distance).
+### Reference at true scale
 
-<Figure src={mergeMenu} alt="The Merge menu in Edit Mode with By Distance highlighted and its tooltip, Merge vertices based on their proximity" caption="M › By Distance: your safety net for doubled vertices." width={1200} />
+In Week 3 you rendered your hero’s front and side views at a **stated scale**: *Last Light* uses **540 pixels per metre**. That number is what makes this week work. Blender sizes a reference image by its longest side, so:
 
-### Loop cut (<kbd>Ctrl</kbd>+<kbd>R</kbd>)
+> image height in pixels ÷ pixels per metre = **Size** in metres
 
-1. **Hover over an edge that crosses the cut you want.** For a horizontal loop, hover over a vertical edge. A yellow preview line shows where it will go.
-2. **Scroll for more cuts** while the preview shows, then **click once to place it and right-click to keep it exactly centred**. Or move the mouse to slide it, then click.
-3. **Loop cuts need an unbroken ring of quads.** They stop at triangles and n-gons, which is another reason to keep your mesh in four-sided faces.
-4. **Only add loops you need.** Every loop runs all the way round, and each one is more to manage. Reposition a loop later with <kbd>G</kbd> <kbd>G</kbd> (edge slide).
+The keeper’s sheets are 972 pixels tall, so 972 ÷ 540 = **1.8 m**. Type that, and every part of the drawing is exactly its real size in the scene. Model over it, and your character is to scale from your reference drawings, which is word for word what Outcome 2 asks for.
 
-<Figure src={loopLive} alt="Loop cut preview on the half box: three yellow horizontal lines across it" caption="Ctrl+R over a vertical edge, scrolled to 3 cuts (the header shows the count). Nothing is cut until you click." />
+### Safe extrudes and loop cuts
 
-## Tutorial: the keeper blockout
+These two tools build almost every piece. Used carelessly, they also cause most broken meshes. Learn the rules now.
 
-<span class="label label-tut">Tutorial · about 85 minutes</span>
+**Extrude (<Key k="E" />)** pushes the selected faces out and builds walls round the sides.
 
-Download the reference sheets: [front](../../ref/keeper_front.png) and [side](../../ref/keeper_side.png). They’re drawn at 400 px per metre, with the ground line 40 px from the bottom.
+1. **Finish every extrude with a left-click or <Key k="Enter" />.** If you press <Key k="E" /> and then right-click or <Key k="Esc" />, the *move* is cancelled **but the new faces stay**, sitting invisibly on top of the old ones. (We checked: after <Key k="Esc" />, Blender’s last action is still *Extrude Region*.) Press <Key k="Ctrl+Z" /> straight away.
+2. **Type the distance.** <Key k="E" />, then a number such as `0.05`, then <Key k="Enter" />. On faces, <Key k="E" /> moves along the face’s **normal** (the direction it points), so a typed number is always “this far out”.
+3. **Clipping on before you extrude anything that touches the middle.** We tested a face on the mirror line both ways. With **Clipping** ticked, the extrude makes 3 walls and the mirrored result is clean. With Clipping off, it makes a 4th wall *inside* the model, on the centre line, and the mirrored mesh has 4 bad edges.
+4. **Check before you move on.** If **Statistics** jumps but nothing visible changed, you’ve doubled some geometry. Select everything in Edit Mode and use <Key k="M" /> › **By Distance**.
 
-### Part A: Reference and half a box (15 min)
+<Figure src={mergeMenu} alt="Blender 5.3 in Edit Mode with the whole head selected and the Merge menu open: At Center, At Cursor, Collapse and By Distance. A labelled box marks By Distance" caption="M › By Distance: your safety net for doubled vertices. On the finished keeper it removed 0, which is what you want to see." />
 
-<Steps>
+**Loop cut (<Key k="Ctrl+R" />)** adds a ring of edges right round a shape.
 
-1. Press <kbd>Numpad 1</kbd>. Choose **Add › Image › Reference** and pick `keeper_front.png`. In its **Object Data** tab, set Size to `2m`, then move it to Y `0.6m` and Z `0.9m`, so it sits behind the character with the **ground** line on the red X axis. Add `keeper_side.png` the same way in side view (<kbd>Numpad 3</kbd>) at X `-0.6m`. Tick **Opacity** (about `0.55`) on both and make them unselectable in the Outliner.
+1. **Hover over an edge that crosses the cut you want.** For a ring round a tube, hover over an upright edge. A yellow preview shows where it will go.
+2. **Scroll the mouse wheel for more cuts** while the preview shows, then **click once, and right-click to keep them evenly spaced**. Or move the mouse to slide the cut, then click.
+3. **Loop cuts need an unbroken ring of four-sided faces.** They stop at triangles and n-gons (faces with five or more sides), which is one more reason to keep your pieces in quads.
+4. **Only add loops you need.** Every loop runs all the way round, and each one costs triangles. Move a loop exactly by typing its **Median** in the <Key k="N" /> sidebar with **Global** clicked (Week 5).
 
-2. Add a cube and scale it to cover the torso from crotch to shoulder.
+<Figure src={loopLive} alt="Blender 5.3 in front orthographic view with the coat over the reference image. Two yellow preview lines cross the coat, and the header reads Cuts: 2, Smoothness: 0.00. Labelled boxes mark the header and the preview lines" caption="Ctrl+R over an upright edge of the coat, then one scroll of the wheel: 2 cuts. Nothing is cut until you click." />
 
-3. <kbd>Tab</kbd> into Edit Mode. Add one vertical loop cut down the middle, right-click to centre it, then select the left half of the faces and delete them (<kbd>X</kbd> › Faces).
+<Aside title="Where else you’ll use this">
+Modelling over scaled reference is how product designers, car modellers and 3D-print makers work: a scanned drawing or a photo at a known scale, traced in CAD or Blender. Mirror modelling is in every 3D package (Maya’s Symmetry, 3ds Max’s Symmetry modifier). And the overlapping-pieces method is how many VR avatars, mobile games and tabletop miniatures are still built, because separate pieces are easy to swap, recolour and print.
+</Aside>
 
-4. Add a **Mirror** modifier and tick **Clipping**.
+## Tutorial: the keeper’s body
 
-</Steps>
+<span class="label label-tut">Tutorial · about 90 minutes</span>
 
-<div class="shot-row two not-content">
-	<Figure src={reference} alt="Front orthographic view with the keeper reference behind a half box mirrored into a full box" caption="Reference behind; half a box in front." />
-	<Figure src={mirror} alt="The half box in Edit Mode with the Mirror modifier panel showing Axis X and Clipping ticked" caption="Mirror on X, Clipping ticked." />
-</div>
+Open `03_Blender/char_keeper_blockout_v001.blend` (or the catch-up file below) and choose **File › Save As** (<Key k="Shift+Ctrl+S" />) to save it as `char_keeper_v001.blend`. The character keeps its own file until it joins the master scene in Week 15.
 
-### Part B: Shape the torso with loop cuts (15 min)
+<Download file="examples/LastLight_Ref_Keeper_front.png" label="Keeper front reference (540 px per metre)" kind="PNG image" />
+<Download file="examples/LastLight_Ref_Keeper_side.png" label="Keeper side reference (540 px per metre)" kind="PNG image" />
 
-<Steps>
+Save both into `02_Reference/`.
 
-1. Hover over a vertical edge, <kbd>Ctrl</kbd>+<kbd>R</kbd>, scroll to **4 cuts**, click and right-click.
-
-2. In front view, slide each loop (<kbd>G</kbd> <kbd>G</kbd>) to a guide line on the reference: **belt** (two loops), **waist**, **armpit** and **shoulder**.
-
-3. Add one vertical loop round the side, so each ring has a front, a side and a back.
-
-4. <kbd>Alt</kbd>-click each ring and scale it (<kbd>S</kbd> <kbd>X</kbd>, then <kbd>S</kbd> <kbd>Y</kbd>) until it matches the front *and* side drawings. The chest ring is widest: that’s what makes him barrel-chested.
-
-</Steps>
-
-<Figure src={torso} alt="Side view of the torso with rings scaled to the reference, the armpit loop selected" caption="Side view: the armpit loop matches the drawing." />
-
-### Part C: Extrude the arm (20 min)
+### Part A: Set up the references (15 min)
 
 <Steps>
 
-1. In front view, select the **two faces** on the side of the chest between the armpit and shoulder loops.
+1. **Put the blockout away.** In the Outliner, double-click `CHAR_keeper`, rename it `BLOCKOUT_keeper` and click its **eye** to hide it. Hide, don’t delete: you’ll compare against it at the end.
 
-	<Figure src={armFaces} alt="Front view with the two side faces between the armpit and shoulder loops selected" />
+2. **A new home for the character.** Right-click **Scene Collection** › **New Collection**, double-click it and name it `CHAR_keeper`. Make one more called `REF` for the images, and click `REF` so the images go in there.
 
-2. Press <kbd>E</kbd> and pull the arm out a short way. **Left-click to confirm.**
+3. **The front image.** Press <Key k="Numpad 1" /> for the front view. Choose **Add › Image › Reference…** and pick `LastLight_Ref_Keeper_front.png`. It arrives standing up, facing you, but huge: Blender’s default **Size** is **5 m**. Press <Key k="F2" /> and name it `REF_front`.
 
-	<Figure src={extrudeLive} alt="An extrude in progress: the shoulder faces pulled out as a box, with the header showing the distance along the normal" caption="Mid-extrude. The header shows the distance. Click to confirm, never right-click." />
+4. **True scale.** Open the **Object Data** tab in Properties (the image’s own settings). Set **Size** to `1.8 m` (972 px ÷ 540). Tick **Opacity** and set it to `0.5`, so the model will show through.
 
-3. Rotate the new end (<kbd>R</kbd> <kbd>Y</kbd>, about `36`) to match the A-pose, and scale it down to an arm’s thickness.
+5. **Ground on the floor.** In the <Key k="N" /> sidebar’s **Item** tab type Location `0`, `0.6`, `0.85`. The sheet runs from 5 cm below the ground to 1.75 m, so its middle is at 0.85 m; Y `0.6` stands it behind the character. **You should see:** the ground line of the drawing sitting on the red X axis, and the top of the hat at 1.6 m.
 
-4. Keep pressing <kbd>E</kbd> and clicking to add segments down to the wrist, scaling each one a little smaller. Finish with a slightly bigger box for the fist.
+6. **Make it unclickable.** Open the **Object** tab › **Visibility** and untick **Selectable**. Now you can click and box-select through the image without grabbing it.
+
+7. **The side image.** Press <Key k="Numpad 3" /> (right side view). Add `LastLight_Ref_Keeper_side.png` the same way, name it `REF_side`, Size `1.8 m`, Opacity `0.5`, Location `-0.6`, `0`, `0.85`, Selectable off.
+
+8. **Back to the character.** Click `CHAR_keeper` in the Outliner: everything you add from now on goes in there.
 
 </Steps>
 
-<Figure src={armExtrude} alt="Front view of the arm extruded down to the wrist in an A-pose, the end face selected" caption="The arm, extruded from the body: no seams, no separate object." />
+<Figure src={reference} alt="Blender 5.3 in front orthographic view with the keeper's front reference image standing at true size. Labelled boxes mark the Object Data tab's Size field reading 1.8 m (972 px divided by 540), the Opacity tick and value 0.5, and the drawing's ground line sitting on the red X axis" caption="The front reference at true scale: Size 1.8 m, Opacity 0.5, ground on the red axis." />
 
-### Part D: Extrude the legs (15 min)
+**For your own drawings:** Size is your image’s height in pixels ÷ your pixels per metre (if your image is wider than it is tall, use the width). Then move it up or down until the drawing’s ground line sits on the red axis.
+
+<Checkpoint week={8} part="A" state="char_keeper_v001: blockout hidden in BLOCKOUT_keeper; REF_front and REF_side at Size 1.8 m, Opacity 0.5, unselectable; empty CHAR_keeper collection." />
+
+### Part B: The head, with Mirror (20 min)
+
+The head is the piece people look at first, so it gets the most triangles: 120 of the 368.
 
 <Steps>
 
-1. Look underneath (<kbd>Ctrl</kbd>+<kbd>Numpad 7</kbd>). Add a loop cut across the bottom close to the centre line. The bottom faces *outside* that cut are where the leg comes from; the thin strip inside it is the crotch.
+1. **The head block.** **Add › Mesh › Cube**. In the sidebar type Location `0`, `0`, `1.21` and Dimensions `0.36`, `0.34`, `0.32` (the Week 3 head: chin 1.05 m, top 1.37 m). Press <Key k="Ctrl+A" /> › **Scale**, then <Key k="F2" /> and name it `SK_keeper_head`.
 
-2. Select the two outer bottom faces, press <kbd>E</kbd> <kbd>Z</kbd> and pull the leg down to the ankle. Click.
+2. **Cut it in half.** <Key k="Tab" /> into Edit Mode. Hover over a **horizontal** edge on the front, press <Key k="Ctrl+R" />, click, then right-click. The new loop runs down the middle, at X 0.
 
-3. Extrude once more (<kbd>E</kbd> <kbd>Z</kbd>) to the ground. Because of the Mirror, you get both legs.
+3. **Delete the left half.** Press <Key k="Alt+Z" /> (X-ray, so you can select through the box), <Key k="1" /> for vertex select, and box-select (drag) every vertex left of the middle line. Press <Key k="X" /> › **Vertices**, then <Key k="Alt+Z" /> again.
+
+4. **Mirror it.** In the **Modifiers** tab choose **Add Modifier › Generate › Mirror**. Axis **X** is already on. Tick **Clipping** (it starts off). **You should see:** a whole head again, but only the right half is real.
+
+5. **Two loops across the face.** Hover over an upright edge, <Key k="Ctrl+R" />, scroll to **2** cuts, click, right-click. Select each new loop in turn (<Key k="Alt+click" />) and type its Median **Z** in the sidebar (Global): `1.25` for the lower one (where the collar will be) and `1.31` for the upper one (under the eyes).
+
+6. **Two upright loops.** Hover over a horizontal edge on the front, <Key k="Ctrl+R" />, scroll to **2**, click, right-click. They land at X 0.06 and 0.12.
+
+7. **Round the head without n-gons.** Press <Key k="Numpad 1" /> and <Key k="Alt+Z" />. Box-select the outside column of vertices (the right-hand edge of the head, X 0.18). Press <Key k="S" /> <Key k="Y" />, type `0.7`, <Key k="Enter" />. <Key k="Alt+Z" /> off. **You should see from above (<Key k="Numpad 7" />):** an eight-sided head instead of a square.
+
+8. **Set the nose width.** <Key k="Alt+click" /> the upright loop nearest the middle and type its Median **X** `0.04`. Mirrored, that makes an 8 cm nose.
+
+9. **The nose.** Press <Key k="3" /> for face select and click the front face between the middle line and that loop, between Z 1.25 and 1.31. Press <Key k="E" />, type `0.05`, press <Key k="Enter" />. Then <Key k="S" />, `0.75`, <Key k="Enter" /> to make the tip a little smaller. <Key k="Tab" /> out.
 
 </Steps>
 
-<Figure src={legExtrude} alt="Front view of the legs extruded down from the hips to the ground, the bottom faces selected" caption="Both legs from one extrude, thanks to the Mirror." />
+<Figure src={mirror} alt="Blender 5.3 in Edit Mode on the right half of the keeper's head, seen from the front-right, with the reference images behind. The mirrored left half shows without its vertices, and a small block nose sticks out at the front. Labelled boxes mark the Mirror modifier in the Outliner, Axis X and Clipping ticked in the Modifiers tab" caption="Half a head is real (you can see its vertices); the Mirror draws the other half. Clipping keeps the middle vertices on the centre line." />
 
-### Part E: Neck and head (15 min)
+**Why scale the outside column, not bevel the corners?** A Bevel on the corners would round the head too, but it leaves a six-sided face on top and bottom: an n-gon. Scaling the outside column uses the loops you already have, so every face stays four-sided. **Why so few triangles on the face?** Look at your reference: the collar comes up to 1.25 m and the hat brim comes down to 1.37 m. Only 12 cm of face shows. The eyes will be painted on in Week 11, the PS1 way, not modelled.
+
+<Checkpoint week={8} part="B" state="SK_keeper_head: half a box with Mirror (X, Clipping), loops at Z 1.25 and 1.31 and X 0.04 and 0.12, outer column scaled Y 0.7, nose extruded 0.05; 120 triangles." />
+
+### Part C: The coat (15 min)
 
 <Steps>
 
-1. Select the top faces of the shoulders that sit next to the centre line. Scale them in (<kbd>S</kbd>) to neck size, then <kbd>E</kbd> <kbd>Z</kbd> up a few centimetres for the neck.
+1. **The cylinder.** **Add › Mesh › Cylinder**, then open **Adjust Last Operation** (bottom left, or <Key k="F9" />): **Vertices** `8`, **Radius** `0.33`, **Depth** `0.95`, **Cap Fill Type** **Triangle Fan**, Location `0`, `0`, `0.775`. That runs from the coat hem (0.30 m) to the shoulders (1.25 m). Name it `SK_keeper_coat`.
 
-2. Extrude again for the jaw, scale out to head width, then extrude three more times up to the crown, scaling to match the drawing. Scale the top ring in to round the skull.
+2. **Shoulders.** <Key k="Tab" />, <Key k="2" /> for edge select, and <Key k="Alt+click" /> an edge of the top ring. Press <Key k="S" /> <Key k="X" /> `0.7` <Key k="Enter" />, then <Key k="S" /> <Key k="Y" /> `0.55` <Key k="Enter" />. Shoulders are wider than they are deep, and so is the coat now.
 
-3. Extrude a small square on the side of the head outwards for the ear.
+3. **Two rings.** Hover over an upright side edge, <Key k="Ctrl+R" />, scroll to **2**, click, right-click. **You should see:** rings at 0.62 m and 0.93 m.
+
+4. **Match the side view.** Press <Key k="Numpad 3" />. <Key k="Alt+click" /> the upper ring. Press <Key k="S" /> <Key k="Shift+Z" /> `1.05` <Key k="Enter" />: a fuller chest, and the ring doesn’t move up or down (Week 7’s trick). Check it against the front view (<Key k="Numpad 1" />) too. <Key k="Tab" /> out.
 
 </Steps>
 
-<Figure src={head} alt="The neck and head extruded up from the shoulders as rings, the top face selected" caption="Neck, jaw and skull: five extrudes up from the shoulders." />
+<Figure src={coatRing} alt="Blender 5.3 in right orthographic view, Edit Mode on the coat over the side reference image. The coat's upper ring is selected and marked with a labelled box: Upper ring, Alt+click, matched to the side view" caption="Shape in both views. A ring that fits the front drawing can still be wrong from the side." />
 
-### Part F: Shade Flat and check (5 min)
+**Why Triangle Fan?** A cylinder’s cap is normally one eight-sided face: an n-gon. The coat will bend at the hips once it’s rigged, and the [Studio Bible](../../toolkit/studio-bible/#3-topology) rule is *no n-gons on anything that deforms*. Triangle Fan splits the cap into 8 triangles round a centre point, so the coat is 64 triangles, every one of them predictable.
+
+**Why only 8 sides?** The coat is big, but it’s a simple shape. Eight sides already read as round at game distance, and every extra side costs 8 more triangles. Spend triangles where the silhouette needs them; this is the PS1 discipline in one decision.
+
+<Checkpoint week={8} part="C" state="SK_keeper_coat: 8-sided cylinder, Triangle Fan caps, shoulders scaled X 0.7 / Y 0.55, rings at 0.62 and 0.93 m, upper ring S Shift+Z 1.05; 64 triangles." />
+
+### Part D: An arm and a mitten hand (25 min)
+
+You build **one** arm and **one** hand hanging straight down over the reference, where they’re easy to measure, then pose them.
 
 <Steps>
 
-1. <kbd>Tab</kbd> out, then right-click › **Shade Flat**.
+1. **The sleeve.** **Add › Mesh › Cylinder** with **Vertices** `6`, **Radius** `0.065`, **Depth** `0.56`, **Cap Fill Type** **Triangle Fan**, Location `0.27`, `0`, `0.9`. Name it `SK_keeper_arm`. It runs from the shoulder (1.18 m, tucked inside the coat) to the wrist (0.62 m).
 
-2. Check **Statistics**: the keeper blockout is only a few hundred faces. If the count jumps unexpectedly, select all in Edit Mode and **Merge › By Distance**.
+2. **Elbow and cuff.** <Key k="Tab" />, hover over an upright edge, <Key k="Ctrl+R" />, click, right-click: one ring at the elbow. <Key k="Alt+click" /> the **bottom** ring and press <Key k="S" /> `1.2` <Key k="Enter" />: the cuff flares like a heavy oilskin sleeve. <Key k="Tab" /> out.
+
+3. **The mitten.** **Add › Mesh › Cube**, Location `0.27`, `0`, `0.575`, Dimensions `0.07`, `0.11`, `0.13`, <Key k="Ctrl+A" /> › **Scale**. Name it `SK_keeper_hand`. Its top sits 2 cm up inside the cuff: that overlap hides the wrist.
+
+4. **The thumb.** <Key k="Tab" />, hover over an upright edge, <Key k="Ctrl+R" />, click, right-click. Face select (<Key k="3" />), click the **upper front** face (facing −Y), press <Key k="E" />, `0.04`, <Key k="Enter" />, then <Key k="S" /> `0.7` <Key k="Enter" />. <Key k="Tab" /> out. **You should see:** a mitten with a stubby thumb pointing forwards: 28 triangles.
+
+5. **Hand follows arm.** Click the hand, <Key k="Shift+click" /> the arm (so the arm is active) and press <Key k="Ctrl+P" /> › **Object**.
+
+6. **Pivot on the shoulder.** Click the arm, <Key k="Tab" />, <Key k="1" />, and click the **centre vertex of the top cap**. <Key k="Shift+S" /> › **Cursor to Selected**, <Key k="Tab" />, **Object › Set Origin › Origin to 3D Cursor**, then <Key k="Shift+C" /> (the Week 7 recipe). **You should see:** Location `0.27 m`, `0 m`, `1.18 m`.
+
+7. **The A-pose.** In the sidebar type **Rotation Y** `-35`. The arm swings out from the shoulder, and the hand comes with it.
+
+8. **Both arms.** With the arm selected, **Add Modifier › Generate › Mirror** and set **Mirror Object** to `SK_keeper_coat` (the Week 6 lug trick). Do the same for the hand.
 
 </Steps>
 
-<div class="shot-row two not-content">
-	<Figure src={shadeFlat} alt="The Object context menu with Shade Flat highlighted" caption="Right-click › Shade Flat." />
-	<Figure src={blockout} alt="The finished one-mesh keeper blockout in grey" caption="The blockout: one mesh, mirrored." />
-</div>
+<Figure src={pivot} alt="Blender 5.3 in front orthographic view over the reference image, the arm selected and both arms angled out in an A-pose with mitten hands. Labelled boxes in the sidebar mark Location X 0.27, Z 1.18 (origin on the shoulder) and Rotation Y minus 35 degrees (the A-pose)" caption="The pivot is on the shoulder, so one number poses the arm and the hand follows." />
 
-<Aside type="tip" title="Prefer a smooth style?">If your game is smooth rather than faceted, the same blockout works: add **Subdivision Surface** below the Mirror and use **Shade Smooth**. The extrude and loop-cut rules don’t change.</Aside>
+**Why an A-pose?** Your reference shows the arms hanging down, which is how people stand. But in Week 14 the rig bends the arms from the shoulder, and a piece that starts halfway between down and level bends both ways with the least stretch. That’s why game characters are delivered in an A-pose (arms about 35–45° from the body) rather than arms-down. The reference gives you the arm’s **length and thickness**; the pivot gives you the **pose**.
 
-## Challenge: your character blockout
+**Why negative?** In front view, X points right. Rotating round Y by a negative angle swings the bottom of a right-hand arm outwards. If yours swings into the coat, type `35` instead.
+
+<Checkpoint week={8} part="D" state="SK_keeper_arm (6 sides, elbow ring, cuff S 1.2; origin on the shoulder at 0.27, 0, 1.18; Rotation Y −35) with child SK_keeper_hand (mitten with thumb); both mirrored on SK_keeper_coat; arms 72 + hands 56 triangles." />
+
+### Part E: Boots, assemble and check (15 min)
+
+<Steps>
+
+1. **A boot.** **Add › Mesh › Cube**, Location `0.1`, `0`, `0.2`, Dimensions `0.15`, `0.2`, `0.4`, <Key k="Ctrl+A" /> › **Scale**. Name it `SK_keeper_boot`. Its top is 10 cm up inside the coat.
+
+2. **The foot.** <Key k="Tab" />, hover over an upright edge, <Key k="Ctrl+R" />, click, right-click, then type the new loop’s Median **Z** `0.1`. Face select, click the **lower front** face, press <Key k="E" />, `0.1`, <Key k="Enter" />. <Key k="Tab" /> out. **You should see:** a boot with a toe.
+
+3. **Origin between the feet.** Make sure the 3D cursor is at the world origin (<Key k="Shift+C" />). With the boot selected, **Object › Set Origin › Origin to 3D Cursor**. Then **Add Modifier › Generate › Mirror**: the boot mirrors across its own origin, which is now the middle of the character. Two boots, 5 cm apart.
+
+4. **The character’s origin.** Click the coat and use **Origin to 3D Cursor** too. The Studio Bible puts a character’s origin **on the floor between the feet**: in Week 15 you’ll place the keeper by typing where he stands.
+
+5. **One character.** Click the head, <Key k="Shift+click" /> the arm and the boot, then <Key k="Shift+click" /> the coat last, and press <Key k="Ctrl+P" /> › **Object**. (The hand is already the arm’s child.) Move the coat now and the whole keeper moves.
+
+6. **Check from every side.** <Key k="Numpad 1" />, <Key k="Numpad 3" />, <Key k="Ctrl+Numpad 3" /> (the other side) and <Key k="Numpad 7" />. Every join should overlap a little, with no gaps and nothing poking through where it shouldn’t.
+
+7. **Check the count.** Turn on **Viewport Overlays › Statistics**, click the coat, right-click it in the Outliner › **Select Hierarchy**. Press <Key k="Tab" /> (all five pieces go into Edit Mode together, as in Week 6), <Key k="A" />, <Key k="M" /> › **By Distance**, then <Key k="Tab" />. **You should see:** “Removed 0 vertices”, and **Triangles 368**. **Save** (<Key k="Ctrl+S" />).
+
+</Steps>
+
+<Figure src={extrudeLive} alt="Close-up of the boots in Edit Mode during an extrude: the toe's front face is being pushed further out, and the header reads D: 0.05 = 5 cm (0.0500 m) normal, marked with a labelled box: distance along the normal" caption="Mid-extrude: the header shows the typed distance along the normal. Click or press Enter to confirm; never right-click." />
+
+<Figure src={stats} alt="Blender 5.3 in perspective with the whole keeper selected between the two reference images, the 1.6 m height stick on the left. A labelled box marks the Statistics overlay: Triangles 368 of 380, the five pieces with both mirrored sides" caption="368 triangles for the keeper. The other 12 in the scene are the height stick. Statistics counts after the Mirrors, which is what the engine receives." />
+
+<Figure src={progress} alt="Four views from the same three-quarter camera, labelled B head, C plus coat, D plus arms and hands, E plus boots, showing the keeper growing one piece at a time" caption="One piece per part, each one overlapping the last." />
+
+<Figure src={overRef} alt="The finished body over the Week 3 sheets, front and side, both at 540 pixels per metre. The coat, head and boots sit exactly on the drawing's shapes; the arms angle out past the drawing's arms in the A-pose; the hat on the drawing has no model yet" caption="Model over reference, pixel for pixel. Everything matches except the arms (posed on purpose) and the hat (Week 9)." />
+
+<Checkpoint week={8} part="E" state="char_keeper_v001 finished for Week 8: SK_keeper_coat (origin on the floor) parenting head, arm (with hand) and boot; Merge by Distance removed 0; 5 objects, 368 triangles, 1.37 m to the top of the head, 1.37 m from hand to hand." />
+
+<Figure src={portfolio} alt="The keeper's body twice on a dark background from the same three-quarter view. Left, labelled Shaded. Right, labelled Wireframe 368 triangles: every edge drawn, showing the big simple coat, the six-sided sleeves, the box hands and boots, and the extra loops on the head" caption="The portfolio pair. The wireframe proves the budget: the head has the most loops; the coat, which is biggest, has the fewest." />
+
+<Aside title="Why no Subdivision Surface?">
+Older tutorials (and the old version of this page) smooth a character with a **Subdivision Surface** modifier. It turns every four-sided face into four, every time you raise the level, so a 400-triangle body becomes 1,600 or 6,400. The PS1 look is the opposite: few triangles, flat faces, the detail painted on. So we model **low-poly from the start** and never deliver a live Subdivision Surface ([Studio Bible](../../toolkit/studio-bible/#2-triangle-budgets)). If your own game is meant to look smooth, talk to your client before Week 9.
+</Aside>
+
+**Where it’s heading:** in Week 9 the keeper gets his sou’wester hat (back up to 1.6 m), a beard over the collar, buttons and a belt, then the clean-up checklist and an FBX export. He’s unwrapped in Week 10, painted in Week 11 and rigged in Week 14.
+
+For further study, Grant Abbitt’s video [Blender Low Poly Character: PS1 Style Modeling for Beginners](https://www.youtube.com/watch?v=uIHuqFLa_X0) builds a different character with the same method. Watch it for a second way of thinking about it; your keeper follows this page.
+
+## Challenge: your character’s body
 
 <span class="label label-chal">Challenge · assessed project</span>
 
-<Steps>
+**Counts towards:** Outcome 2 (your hero character, built to scale from your reference drawings), and authentication (log entry 8 with a dated Statistics screenshot). Start from your Week 3 hero turnaround and blockout. Parts A–E show every technique; go back to them rather than repeating them here.
 
-1. **Set up your turnaround** from Week 3 as reference images, ground line on Z = 0.
+### Core
 
-2. **Start from half a box** with Mirror and Clipping, and shape the torso with loop cuts.
+<Tier level="core" />
 
-3. **Extrude** the arms (A-pose), legs, neck and head out of the torso. One mesh, no separate limbs.
+- [ ] Your front and side drawings set up as **reference images at true scale** (Size = pixels ÷ pixels per metre), ground line on the red axis, Opacity on, Selectable off.
+- [ ] A body from **at least four overlapping pieces** (for example head, body, arms, legs or feet), each a closed shape, in a `CHAR_` collection, named `SK_<character>_<piece>`.
+- [ ] At least one piece modelled as a **half with Mirror and Clipping**.
+- [ ] Your character’s **real height** matches the reference to within 2 cm (check the dimensions in the sidebar).
+- [ ] Origin **on the floor between the feet**, and every piece parented to one root piece.
+- [ ] **Never over 3,000 triangles**, counted with Statistics.
 
-4. **Check:** Statistics, Merge by Distance, and your character’s real height.
+### Studio
 
-</Steps>
+<Tier level="studio" />
+
+- [ ] Arms in an **A-pose** made from a **shoulder pivot**, with the hand parented to the arm.
+- [ ] **No n-gons** on any piece that will bend (Triangle Fan caps on cylinders), and Merge by Distance removes 0.
+- [ ] The body **under 1,200 triangles**, leaving room for next week’s details inside the 800–2,000 aim, with a log line listing each piece’s count and saying where you spent the most and why.
+- [ ] A **model-over-reference** screenshot, front and side, with Opacity on.
+- [ ] A **shaded + wireframe** pair of the body.
+
+### Stretch
+
+<Tier level="stretch" />
+
+- [ ] **A swap piece.** PS1 games made crowds by swapping heads and hats on the same body. Make a second head (or headgear) that fits your body’s neck or collar, under 200 triangles, in its own collection. Show both on the same body in your log, and say which reads better at the size your camera shows the character.
+- [ ] **Low-res check.** Set the render resolution to 320 × 240 (**Output Properties › Format**, Week 3), frame your character through a camera at the distance of your widest shot, and render. Which pieces can you still recognise? Write two lines on what you’d simplify or exaggerate.
+
+## Show-and-tell: the line-up
+
+Everyone opens their character beside a height stick at their character’s height (the keeper’s is 1.6 m, from Week 2) and shows the front view on screen. Walk the room. For each one, use this prompt:
+
+> “At game distance, I read this character as **___**. The piece that sells it is **___**. The piece I’d spend more triangles on is **___**, because **___**.”
+
+<Figure src={lineup} alt="Front orthographic view of the keeper's body beside the 1.6 m height stick. The top of his head is below the top of the stick, where the hat will reach next week" caption="The keeper against the 1.6 m stick: 1.37 m to the top of the head. The hat closes the gap in Week 9." />
+
+## Common problems
+
+| What you see | Why | Fix |
+| --- | --- | --- |
+| The reference is enormous | Blender adds images at Size 5 m | Object Data › **Size** = pixels ÷ pixels per metre |
+| The character floats or sinks against the drawing | The image’s ground line isn’t on Z 0 | Move the image up or down until the ground line sits on the red axis |
+| You keep selecting the image instead of the model | It’s still selectable | Object › Visibility › untick **Selectable** |
+| The model hides the drawing | Opacity is off, or you’re in solid view | Tick **Opacity**; use <Key k="Alt+Z" /> for X-ray |
+| A seam or a gap down the middle of the head | Clipping was off, so middle vertices moved off the centre line | Tick **Clipping**; select the middle vertices and type Median X `0` |
+| Something odd inside the head after an extrude | Extruded a face on the mirror line with Clipping off: a wall on the centre line | <Key k="Ctrl+Z" />, tick Clipping, extrude again |
+| Statistics jumped but nothing looks different | A cancelled extrude left doubled faces | <Key k="Ctrl+Z" />, or <Key k="A" /> then <Key k="M" /> › **By Distance** |
+| The loop cut won’t go round | The ring hits a triangle or n-gon | Cut in a different direction, or keep that area in quads |
+| Two rings moved apart when you scaled them | Plain <Key k="S" /> scales round their shared middle | <Key k="S" /> <Key k="Shift+Z" />, or scale one ring at a time |
+| The arm swings round its middle, not the shoulder | Its origin is still in the middle | Edit Mode, click the top cap’s centre vertex, **Cursor to Selected**, **Origin to 3D Cursor** |
+| The arm swings into the coat | Rotation the wrong way | Type the angle with the other sign |
+| The hand stays behind when the arm turns | Not parented | Hand, then <Key k="Shift+click" /> arm, <Key k="Ctrl+P" /> › **Object** |
+| The second arm appears in the wrong place | Mirror is using the arm’s own origin | Set **Mirror Object** to the body piece |
+| One boot, or both on top of each other | The boot’s origin isn’t at the middle | 3D cursor to the world origin (<Key k="Shift+C" />), **Origin to 3D Cursor** |
+| Gaps where pieces meet | No overlap | Push the piece 1–2 cm further in: sleeves into the coat, hands into the cuffs |
 
 ## Before you go
 
-- [ ] Production log entry 8: blockout next to the reference, plus your face count
-- [ ] This week (about 1.5 hours): tidy proportions; collect face and costume references
+- [ ] **Production log entry 8** (dated): your model-over-reference screenshot, a Statistics screenshot with the count, your pieces and their counts, and two lines: what you finished today, and what’s next
+- [ ] `char_<name>_v001.blend` saved in `03_Blender`, with the blockout hidden, not deleted
+- [ ] This week (about 1.5 hours): finish any missing piece; collect reference for your character’s hat, hair or face details and costume for Week 9
