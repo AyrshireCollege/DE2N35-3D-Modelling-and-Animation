@@ -12,6 +12,12 @@ Real studios keep a **style bible**: one document that says how every asset is b
 
 The aim is simple: **assets you’re proud to show.** A hiring manager looking at your portfolio checks the same things this page lists: clean shapes, sensible triangle counts, tidy topology, good names, and models that drop straight into a game engine.
 
+## Our look: PS1-era low-poly
+
+Every finished asset in this course, and your final teaser, aims for the look of late-1990s PlayStation games: **few triangles, small pixel-sharp textures and simple surfaces.** It’s a style with a big following in today’s indie games, it’s achievable in 18 weeks, and it rewards exactly the skills studios hire for: strong shapes, careful budgets and clean UVs.
+
+Weeks 1–5 are **blockout** (rough shapes to plan with), so the look doesn’t apply yet. From Week 6, everything you finish follows the rules on this page. For further study, Grant Abbitt’s video [Blender Low Poly Character: PS1 Style Modeling for Beginners](https://www.youtube.com/watch?v=uIHuqFLa_X0) shows the style on a character.
+
 <Aside type="tip" title="The portfolio test">
 Before you call an asset finished, ask: *would I put this in my portfolio next to its wireframe?* If the wireframe would embarrass you, it isn’t finished yet.
 </Aside>
@@ -33,10 +39,12 @@ Game engines draw triangles, and every one costs performance. A budget forces yo
 
 | Asset | Aim for | Never over |
 | --- | --- | --- |
-| Hero character | 4,000–6,000 | 10,000 |
-| Hero prop | up to 2,000 | 2,000 |
-| Small prop | up to 500 | 500 |
-| Kit piece (wall, floor tile) | up to 300 | 300 |
+| Hero character | 800–2,000 | 3,000 |
+| Hero prop | 300–800 | 1,000 |
+| Small prop | up to 150 | 300 |
+| Kit piece (wall, floor tile) | up to 50 | 150 |
+
+These are PS1-style budgets: tight on purpose. A low count with a strong silhouette is harder, and more impressive, than a high count.
 
 Count triangles with **Viewport Overlays › Statistics**, with modifiers switched on, because that’s what the engine receives. Each week, a screenshot of the Statistics overlay is your evidence.
 
@@ -47,6 +55,7 @@ Count triangles with **Viewport Overlays › Statistics**, with modifiers switch
 **Topology** is the layout of the faces on your model.
 
 - **Quads (four-sided faces) wherever the mesh bends:** shoulders, elbows, hips, knees, the neck. Quads bend predictably.
+- **Characters are built from overlapping pieces** (head, body, arms, legs), the PS1 method. Each piece is a closed shape, and where two meet they overlap slightly, which hides the joint.
 - **Triangles are fine on props that never bend.**
 - **No n-gons (faces with five or more sides) on anything that deforms.**
 - **No errors:** no holes where there shouldn’t be any, no loose vertices, no faces pointing inside-out, and no duplicate faces on top of each other.
@@ -72,9 +81,10 @@ Low-poly models look professional when you **control which edges look sharp and 
 
 We all use **one approach**, so every asset in a scene looks like it belongs together and textures stay small.
 
-- **Props and kit pieces share a palette atlas:** one small image (512 × 512 pixels) made of colour swatches and gentle gradients. Each part of a model is unwrapped onto the swatch it should be. One texture, many assets, and it looks great in a stylised game.
-- **The character gets one small painted texture** (512 × 512) for details a palette can’t give, such as a face or a badge.
-- **Materials use only Base Color, Roughness and, if something glows, Emission.** These three survive the trip into a game engine.
+- **Props and kit pieces share a palette atlas:** one small image (128 × 128 pixels, `T_palette_128.png`) made of colour swatches and gentle gradients. Each part of a model is unwrapped onto the swatch it should be. One texture, many assets, and it looks great in a stylised game.
+- **The character gets one small painted texture** (256 × 256) for details a palette can’t give, such as a face or a badge. A hero prop may have its own 128 × 128 texture if the palette can’t carry its detail.
+- **Keep pixels sharp:** set every Image Texture node’s **Interpolation** to **Closest**. Blender then shows each texture pixel as a crisp square instead of blurring it, which is the PS1 look. In Unity, set the texture’s **Filter Mode** to **Point (no filter)** for the same result.
+- **Materials use Base Color from the texture, one Roughness value for the whole material (no roughness map), and Emission only if something glows.** No normal maps. These survive the trip into a game engine, and they keep the look simple and consistent.
 - **UV rules:** no stretching (check with the checker texture), islands packed with no overlaps, seams hidden where the camera won’t see them, and the same texel density (pixels per metre) on every painted asset.
 
 <Aside type="caution">Node-based procedural materials (wood made from a Wave Texture, for example) don’t export to game engines. You can try them as a Stretch task, but your assessed assets use the palette atlas and painted textures.</Aside>
@@ -87,7 +97,7 @@ We all use **one approach**, so every asset in a scene looks like it belongs tog
 | Static mesh object | `SM_` | `SM_lantern`, `SM_wall_window_2m` |
 | Character mesh | `SK_` | `SK_keeper` |
 | Material | `M_` | `M_palette`, `M_keeper` |
-| Texture image | `T_` | `T_palette_512`, `T_keeper_basecolor` |
+| Texture image | `T_` | `T_palette_128`, `T_keeper_basecolor_256` |
 | Collection | upper-case group | `CHAR`, `PROPS`, `ENV`, `CAMERAS`, `LIGHTS` |
 
 - Save a new version every session: **File › Save Incremental** (<Key k="Ctrl+Alt+S" />). Never save over your only copy, and never call anything `final_final`.

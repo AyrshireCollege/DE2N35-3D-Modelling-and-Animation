@@ -65,5 +65,175 @@
       "bytes": 141529,
       "file": "week02_partC.blend"
     }
+  },
+  "week03": {
+    "_blender": "5.3.1",
+    "_built": "2026-12-13",
+    "checkpoint_A": {
+      "bytes": 100841,
+      "file": "week03_partA.blend"
+    },
+    "checkpoint_B": {
+      "bytes": 101593,
+      "file": "week03_partB.blend"
+    },
+    "checkpoint_C": {
+      "bytes": 103659,
+      "file": "week03_partC.blend"
+    },
+    "checkpoint_D": {
+      "bytes": 105666,
+      "file": "week03_partD.blend"
+    },
+    "checkpoint_E": {
+      "bytes": 105856,
+      "file": "week03_partE.blend"
+    },
+    "fps": 24,
+    "keeper_height_m": 1.6,
+    "keeper_parts": 7,
+    "keeper_tris": 196,
+    "keeper_width_m": 0.815,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "room_tris": 186,
+    "shot01_camera": {
+      "frames": [
+        1,
+        72
+      ],
+      "lens": 24,
+      "location": [
+        1.2,
+        -2.6,
+        1.5
+      ],
+      "rotation": [
+        85,
+        0,
+        14
+      ]
+    },
+    "shot02_camera": {
+      "frames": [
+        73,
+        120
+      ],
+      "lens": 50,
+      "location": [
+        0.3,
+        -0.9,
+        1.3
+      ],
+      "rotation": [
+        86,
+        0,
+        6
+      ]
+    },
+    "shot03_camera": {
+      "frames": [
+        121,
+        216
+      ],
+      "lens": 35,
+      "location": [
+        1.8,
+        -1.8,
+        2.4
+      ],
+      "rotation": [
+        65,
+        0,
+        31
+      ]
+    },
+    "shot04_camera": {
+      "frames": [
+        217,
+        288
+      ],
+      "lens": 24,
+      "location": [
+        0.55,
+        1.95,
+        1.7
+      ],
+      "rotation": [
+        68,
+        0,
+        128
+      ]
+    },
+    "shot05_camera": {
+      "frames": [
+        289,
+        360
+      ],
+      "lens": 50,
+      "location": [
+        0.4,
+        -1.8,
+        1.2
+      ],
+      "rotation": [
+        84,
+        0,
+        27
+      ]
+    },
+    "shot06_camera": {
+      "frames": [
+        361,
+        432
+      ],
+      "lens": 85,
+      "location": [
+        -0.7,
+        -0.7,
+        1.05
+      ],
+      "rotation": [
+        84,
+        0,
+        21
+      ]
+    },
+    "shot07_camera": {
+      "frames": [
+        433,
+        600
+      ],
+      "lens": 24,
+      "location": [
+        2.6,
+        -2.8,
+        2.0
+      ],
+      "rotation": [
+        78,
+        0,
+        42
+      ]
+    },
+    "shot08_camera": {
+      "frames": [
+        601,
+        720
+      ],
+      "lens": 24,
+      "location": [
+        -0.3,
+        -0.9,
+        0.5
+      ],
+      "rotation": [
+        136,
+        0,
+        -37
+      ]
+    }
   }
 }

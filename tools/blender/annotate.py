@@ -58,6 +58,21 @@ WEEKS = {
             (None, "C, side", (856, 16)),
         ]),
     },
+    "week03": {
+        "w03_shot_camera": ("w03_shot_camera", None, [
+            ((24, 836, 1150, 868), "Markers bound to cameras: CAM_01 to CAM_08", (330, 720)),
+            ((1352, 346, 1572, 376), "Focal Length", (1150, 400)),
+            ((60, 84, 290, 124), "Looking through the bound camera", (300, 92)),
+        ]),
+        "w03_output": ("w03_output", (1100, 200, 1600, 600), [
+            ((250, 82, 490, 120), "1920 × 1080", (40, 88)),
+            ((250, 234, 490, 258), "24 fps", (40, 234)),
+            ((250, 318, 490, 340), "End 720", (40, 318)),
+        ]),
+        "w03_ortho_camera": ("w03_ortho_camera", None, [
+            ((1352, 314, 1592, 372), "Type: Orthographic, scale 2 m", (1000, 420)),
+        ]),
+    },
 }
 
 
