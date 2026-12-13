@@ -125,6 +125,7 @@ def save_checkpoint(week: int, part: str, publish: bool = True) -> Path:
     The public copy is what the Checkpoint component links to.
     """
     EXAMPLES.mkdir(parents=True, exist_ok=True)
+    bpy.context.preferences.filepaths.save_version = 0  # no .blend1 backups in the repo
     name = f"week{week:02d}_part{part}.blend"
     path = EXAMPLES / name
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True, relative_remap=True)
