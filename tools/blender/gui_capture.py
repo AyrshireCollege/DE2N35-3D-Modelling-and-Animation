@@ -479,6 +479,72 @@ def w05_legs_view():
     s.region_3d.view_distance = 2.6
 
 
+
+# Week 6 ----------------------------------------------------------------------
+def w06_open(part):
+    def step():
+        bpy.ops.wm.open_mainfile(filepath=str(REPO / f"examples/last-light/week06_part{part}.blend"))
+    step.__name__ = f"w06_open_{part}"
+    return step
+
+
+def w06_modifier_view(obj, target=(0, 0, 0.17), dist=0.62, rot=(72, 0, 28)):
+    """Select obj, Modifiers tab, Statistics on, a three-quarter view of the lantern."""
+    def step():
+        o = bpy.data.objects[obj]
+        select_only(o)
+        a, r, s = v3d()
+        s.show_object_viewport_camera = False
+        s.overlay.show_stats = True
+        s.show_region_ui = False
+        s.region_3d.view_perspective = "PERSP"
+        s.region_3d.view_rotation = Euler((radians(rot[0]), radians(rot[1]), radians(rot[2]))).to_quaternion()
+        s.region_3d.view_location = target
+        s.region_3d.view_distance = dist
+        area("PROPERTIES").spaces.active.context = "MODIFIER"
+        o_area = area("OUTLINER")
+        with bpy.context.temp_override(window=win(), area=o_area, region=region(o_area)):
+            bpy.ops.outliner.show_one_level(open=True)
+            bpy.ops.outliner.show_one_level(open=True)
+    step.__name__ = f"w06_view_{obj}"
+    return step
+
+
+def w06_collapse_smooth():
+    """Fold the Smooth by Angle panel so the modifier being taught has the room."""
+    for o in bpy.data.objects:
+        for m in getattr(o, "modifiers", []):
+            m.show_expanded = not m.name.startswith("Smooth by Angle")
+
+
+def w06_select_all():
+    """Right-click SM_lantern_base in the Outliner > Select Hierarchy."""
+    base = bpy.data.objects["SM_lantern_base"]
+    for o in [base, *base.children_recursive]:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = base
+
+
+def w06_wire_render():
+    """View > Viewport Render Image with the Wireframe overlay on, for the portfolio pair."""
+    a, r, s = v3d()
+    for o in bpy.data.objects:
+        o.select_set(False)
+    s.overlay.show_stats = False
+    s.overlay.show_wireframes = True
+    s.overlay.wireframe_threshold = 1.0
+    s.overlay.show_floor = False
+    s.overlay.show_axis_x = s.overlay.show_axis_y = False
+    s.overlay.show_cursor = False
+    s.region_3d.view_rotation = Euler((radians(80), 0, radians(24))).to_quaternion()
+    s.region_3d.view_location = (0, 0, 0.175)
+    s.region_3d.view_distance = 0.75
+    with bpy.context.temp_override(window=win(), area=a, region=r):
+        bpy.ops.render.opengl()
+    bpy.data.images["Render Result"].save_render(str(OUT / "w06_wire_render.png"))
+
+
+
 SHOTS = {
     "week01": [
         (1.5, w01_first_run),
@@ -541,6 +607,30 @@ SHOTS = {
         (0.8, w05_report("extrude")),
         (0.5, w05_legs_view),
         (1.5, lambda: shoot("w05_legs")),
+    ],
+    "week06": [
+        (1.5, w06_open("A")),
+        (0.5, w06_collapse_smooth),
+        (1.0, w06_modifier_view("SM_lantern_base", target=(0, 0, 0.1), dist=0.6, rot=(62, 0, 28))),
+        (1.5, lambda: shoot("w06_bevel")),
+        (0.5, w06_open("B")),
+        (0.5, w06_collapse_smooth),
+        (1.0, w06_modifier_view("SM_lantern_bars")),
+        (1.5, lambda: shoot("w06_array")),
+        (0.5, w06_open("C")),
+        (0.5, w06_collapse_smooth),
+        (1.0, w06_modifier_view("SM_lantern_roof", target=(0, 0, 0.2), dist=0.5, rot=(98, 0, 28))),
+        (1.5, lambda: shoot("w06_solidify")),
+        (0.5, w06_open("D")),
+        (0.5, w06_collapse_smooth),
+        (1.0, w06_modifier_view("SM_lantern_lug", target=(0, 0, 0.29), dist=0.2, rot=(80, 0, 20))),
+        (1.5, lambda: shoot("w06_mirror")),
+        (0.5, w06_open("E")),
+        (0.5, w06_collapse_smooth),
+        (1.0, w06_modifier_view("SM_lantern_base")),
+        (0.5, w06_select_all),
+        (1.5, lambda: shoot("w06_stats")),
+        (0.5, w06_wire_render),
     ],
     "week04": [
         (1.5, w04_open),

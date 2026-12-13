@@ -211,7 +211,7 @@ def lantern_sheet():
     dim_v(d, 80 + 270 + 0.12 * PXM, top, floor, "0.35 m")
     dim_h(d, 80 + 270 - 0.085 * PXM, 80 + 270 + 0.085 * PXM, floor + 40, "0.17 m (roof)")
     dim_h(d, 80 + 270 - 0.08 * PXM, 80 + 270 + 0.08 * PXM, floor + 90, "0.16 m (base)")
-    notes = ["604 triangles (Week 1 blockout) · budget for a hero prop: up to 2,000",
+    notes = ["604 triangles (Week 1 blockout) · hero-prop budget: aim 300–800, never over 1,000",
              "Origin on the floor at the centre of the base",
              "Parts: base, glass, 4 bars, roof, knob, ring handle"]
     for i, n in enumerate(notes):

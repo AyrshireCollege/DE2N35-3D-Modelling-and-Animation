@@ -1,6 +1,6 @@
 ---
 title: 'Week 6: Hero prop'
-description: Rebuild the Last Light lantern as a finished hero prop with Bevel, Array, Solidify and Mirror modifiers, inside a polycount budget.
+description: Turn your blockout into a finished, game-ready hero prop with Bevel, Array, Solidify and Mirror modifiers, a triangle budget, a clean-up check and an FBX export.
 sidebar:
   label: 'Week 6 · Hero prop'
   order: 6
@@ -9,141 +9,336 @@ sidebar:
 import { Aside, Steps } from '@astrojs/starlight/components';
 import WeekHeader from '../../../components/WeekHeader.astro';
 import Figure from '../../../components/Figure.astro';
-import addMod from '../../../assets/screens/w6_add_modifier.jpg';
-import bevel from '../../../assets/screens/w6_bevel.jpg';
-import array from '../../../assets/screens/w6_array.jpg';
-import solidify from '../../../assets/screens/w6_solidify.jpg';
-import mirror from '../../../assets/screens/w6_mirror.jpg';
-import stats from '../../../assets/screens/w6_stats.jpg';
-import done from '../../../assets/screens/w6_lantern_done.jpg';
-import tt from '../../../assets/screens/w12_turntable_strip.jpg';
+import Key from '../../../components/Key.astro';
+import Tier from '../../../components/Tier.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import compare from '../../../assets/screens/w06_compare.png';
+import stack from '../../../assets/screens/w06_stack.png';
+import bevel from '../../../assets/screens/w06_bevel.png';
+import array from '../../../assets/screens/w06_array.png';
+import bars from '../../../assets/screens/w06_bars.png';
+import solidify from '../../../assets/screens/w06_solidify.png';
+import roofUnder from '../../../assets/screens/w06_roof_under.png';
+import mirror from '../../../assets/screens/w06_mirror.png';
+import handle from '../../../assets/screens/w06_handle.png';
+import candle from '../../../assets/screens/w06_candle.png';
+import stats from '../../../assets/screens/w06_stats.png';
+import portfolio from '../../../assets/screens/w06_portfolio.png';
 
 <WeekHeader
 	week={6}
 	phase="Phase 2 · Modelling"
-	aim="Use modifiers to build a detailed, game-ready hero prop quickly, without losing the ability to change your mind."
-	outputs={['Lantern v2 (or your hero prop)', 'Polycount screenshot', 'Production log entry 6']}
+	aim="Use modifiers to build a finished, game-ready hero prop inside a PS1 triangle budget, without losing the ability to change your mind."
+	outputs={['Lantern v2 (or your hero prop), 300–800 triangles', 'Statistics screenshot and a shaded + wireframe pair', 'FBX export with the class settings', 'Production log entry 6']}
 />
 
-<Aside type="caution" title="Being rebuilt for the PS1 look">
-This page predates the course’s PS1 visual direction. Where its numbers differ, the [Studio Bible](../../toolkit/studio-bible/#our-look-ps1-era-low-poly) budgets and texture sizes are the ones that count: hero character 800–2,000 triangles (never over 3,000), hero prop 300–800 (never over 1,000), small prop up to 150, kit piece up to 50.
+<Aside title="The look starts today">
+Weeks 1–5 were blockout. From today, everything you **finish** aims for the **PS1-era low-poly** look in the [Studio Bible](../../toolkit/studio-bible/#our-look-ps1-era-low-poly): few triangles, strong silhouettes, crisp edges where the light catches. Your hero prop is the first asset you finish to that standard.
 </Aside>
+
+## You’ll leave with
+
+- **Four modifiers** every games artist uses (Bevel, Array, Solidify and Mirror), and the idea behind them all: the **modifier stack**.
+- A **triangle budget** you can read, defend and fix, using the Statistics overlay.
+- The *Last Light* lantern rebuilt as a **hero prop**: 708 triangles, a candle and flame inside, a handle that pivots on its hinge, exported to FBX for Unity.
+- **Your own hero prop**, finished to the same standard. It’s your first finished model for Outcome 2: built to scale from your Week 3 reference sheet.
+
+<Figure src={compare} alt="Two lanterns side by side from the front. Left, labelled Week 1 604: the blockout with a thin ring handle and a round knob. Right, labelled Week 6 708: the same size and shape, with bevelled rims on the base, a thicker roof edge, a chunkier faceted ring and knob, and two small plates holding the ring" caption="Same size, same shapes, from the same reference sheet. Week 6 spends 104 more triangles where the camera notices them." />
 
 ## Today
 
-| Time | What we’re doing |
-| --- | --- |
-| 0:00 | Warm-up: what makes a hero prop? Three game examples |
-| 0:15 | Modifiers, the stack, and non-destructive modelling |
-| 0:30 | Polycount budgets: why games count triangles |
-| 0:45 | **Tutorial:** lantern v2 |
-| 2:15 | Break |
-| 2:25 | **Challenge:** your hero prop |
-| 3:35 | Show-and-tell: triangle counts on the board |
-| 3:50 | Production log, entry 6 |
+| Time | Min | What we’re doing |
+| --- | --- | --- |
+| 0:00 | 10 | Warm-up: what makes a hero prop? Three game examples |
+| 0:10 | 20 | Key ideas: the modifier stack, triangle budgets, spending triangles where they show |
+| 0:30 | 90 | **Tutorial:** lantern v2 (Parts A–E) |
+| 2:00 | 10 | Break |
+| 2:10 | 90 | **Challenge:** your hero prop |
+| 3:40 | 15 | Show-and-tell: triangle counts on the board |
+| 3:55 | 5 | Production log, entry 6 |
 
-## Modifiers and budgets
+## Key ideas
 
-A **modifier** changes an object without changing its mesh. You can tweak it, reorder it or switch it off at any time, which is why it’s called **non-destructive**. Modifiers run from top to bottom, so order matters.
+### What makes a hero prop?
 
-Game engines draw triangles, and every triangle costs performance. Studios give each asset a **budget**. Ours, for the PS1 look, are:
+A **hero prop** is the object the story turns on: the lantern the keeper lights, the key that opens the vault, the sword the player draws. The camera goes in close on it, so it gets more care and more triangles than anything else in the scene except the character. In *Last Light*, shots 6 and 7 are a close-up and an extreme close-up of the lantern, so every edge you add today will be seen.
 
-| Asset | Triangle budget |
-| --- | --- |
-| Hero prop | 300–800, never over 1,000 |
-| Small prop | up to 150, never over 300 |
-| Kit piece (wall, floor tile) | up to 50, never over 150 |
-| Hero character | 800–2,000, never over 3,000 |
+### Modifiers and the stack
+
+A **modifier** changes what an object looks like without changing its mesh. You can tweak it, switch it off, reorder it or delete it at any time, so it’s called **non-destructive**. Modifiers live in the **Properties** editor, on the **Modifiers** tab (the blue spanner).
+
+An object can have several modifiers. They run **from top to bottom**, each one working on the result of the one above. That list is the **stack**, and the order matters: you’ll prove it with the roof in Part C.
+
+<Figure src={stack} alt="The same lantern base three times. 1 Base mesh, 60 triangles: sixteen flat sides with sharp top and bottom edges. 2 plus Bevel, 124 triangles: a thin angled strip now runs round the top and bottom edges. 3 plus Smooth by Angle, still 124 triangles: the sixteen sides now shade as one smooth curve, while the bevelled rims stay crisp" caption="The stack on the lantern’s base. The mesh underneath never changes; each modifier adds to the result of the one above it." />
+
+### Budgets: spend triangles where they show
+
+Game engines draw **triangles**, and every one costs performance, so studios give every asset a **budget**. Ours are PS1-style, tight on purpose:
+
+| Asset | Aim for | Never over |
+| --- | --- | --- |
+| Hero prop | 300–800 | 1,000 |
+| Small prop | up to 150 | 300 |
+| Kit piece (wall, floor tile) | up to 50 | 150 |
+| Hero character | 800–2,000 | 3,000 |
+
+A budget isn’t a target to fill. It’s a limit that makes you choose. Spend triangles on the **silhouette** (the outline the camera sees) and on edges that **catch the light**. Don’t spend them on things nobody notices: the inside of a ring’s cross-section, the hidden bottom of a base, 32 sides on a knob 3 cm wide. **Count with modifiers switched on**, because that’s what the game engine receives.
+
+<Aside title="Where else you’ll use this">
+Every 3D package works this way. 3ds Max calls it the **modifier stack**; Maya keeps a **construction history**; product designers and architectural visualisers lean on the same non-destructive habits. Budgets matter anywhere a computer draws in real time: mobile games, VR, web 3D. And Solidify is the modifier 3D-printing hobbyists use to give a model real wall thickness.
+</Aside>
 
 ## Tutorial: lantern v2
 
 <span class="label label-tut">Tutorial · about 90 minutes</span>
 
-Open your Week 1 lantern and save it as `prop_lantern_v002.blend`. Every part is rebuilt or upgraded below. Modifiers live in the **wrench** tab of the Properties editor.
+Open your Week 1 lantern, `03_Blender/prop_lantern_v001.blend` (or the Week 1 catch-up file), and choose **File › Save Incremental** (<Key k="Ctrl+Alt+S" />). Blender saves `prop_lantern_v002.blend` and leaves v001 untouched. Turn on **Viewport Overlays › Statistics** (Week 1): **Triangles** should read **604**.
 
-<Figure src={addMod} alt="The Add Modifier menu with categories Edit, Generate, Deform, Normals, Physics, Geometry, Hair and Instances" caption="Properties › wrench tab › Add Modifier. Bevel, Array, Mirror, Solidify and Subdivision Surface are under Generate." width={900} />
-
-### Part A: Bevel the base (10 min)
+### Part A: Bevel the base, then smooth what should be smooth (15 min)
 
 <Steps>
 
-1. Select `lantern_base` and set its cylinder to **24 vertices**: delete it and re-add it with the same sizes, or start fresh.
+1. **Add a Bevel.** Click `SM_lantern_base`. In the Properties editor click the **Modifiers** tab (the blue spanner), then **Add Modifier › Generate › Bevel**. **You should see:** a fat bevel, because the default **Amount** is `0.1 m`, which is huge on a 16 cm base.
 
-2. **Add Modifier › Generate › Bevel**. Set Amount to `4mm`, Segments to `2` and Limit Method to **Angle**.
+2. **Set it to size.** Type **Amount** `0.004` (4 mm). Leave **Segments** at `1` and **Limit Method** at **Angle**, `30°`. Statistics, with the base selected, now reads **Triangles 124 / 668**: 124 for the base, 668 for the whole lantern.
 
-3. Right-click the object › **Shade Auto Smooth**. Smooth faces, crisp edges.
+3. **See what the Angle limit saves.** Set **Limit Method** to **None**: the base jumps to **188** triangles and looks no better. Set it back to **Angle**.
+
+4. **Smooth the soft parts.** Press <Key k="A" /> with the mouse over the viewport to select every part of the lantern. Right-click › **Shade Auto Smooth**. Each part gets a **Smooth by Angle** modifier: faces that meet at less than 30° shade as one smooth curve, and sharper edges stay crisp. It has a **pin** icon on its header because it always stays **last** in the stack, so anything you add later goes above it.
 
 </Steps>
 
-<Figure src={bevel} alt="The lantern base selected, with the Bevel modifier panel showing Amount 0.004 m and Segments 2" />
+<Figure src={bevel} alt="Blender 5.3 with the lantern base selected and the Modifiers tab open. Labelled boxes mark the Statistics overlay reading Triangles 124 / 668, the Add Modifier button, the Bevel modifier's Amount 0.004 m and Segments 1, its Limit Method Angle and Angle 30 degrees, and the Smooth by Angle modifier pinned at the bottom of the stack" caption="Part A done: Bevel at 4 mm, 1 segment, Angle limit, with Smooth by Angle pinned last. Triangles reads this object / whole scene." />
 
-### Part B: Radial Array for the bars (25 min)
+**Why these numbers?** A 4 mm, one-segment bevel is a **chamfer**: a thin strip that catches a highlight, which is what makes an edge read on screen. More segments would round it off, and those triangles are invisible at PS1 scale. **Limit Method › Angle** bevels only edges sharper than 30°. The top and bottom rims are 90° corners, so they get bevelled; the 16 sides meet at 22.5°, so they’re left alone.
 
-Instead of placing four bars by hand, model **one** and let an Array spin copies round the centre.
+That’s the PS1 look in two settings. PlayStation games shaded curved surfaces smoothly and left hard corners hard. A smooth cylinder with crisp, chamfered rims reads as metal, not as a stack of flat boards.
+
+<Checkpoint week={6} part="A" state="prop_lantern_v002: Bevel on the base (124 triangles), Smooth by Angle on every part; 668 triangles in all." />
+
+### Part B: Four bars from one, with Array (10 min)
+
+In Week 1 you placed four bars by hand. If you change one now, you have to change all four. An **Array** makes copies of one object that update when you edit the original.
 
 <Steps>
 
-1. Add a cylinder (8 vertices, radius `6mm`, depth `17cm`). In **Edit Mode**, move its geometry `68mm` along X. The object’s origin stays in the centre of the lantern, and that’s the point the copies will turn around.
+1. **Delete three bars.** In the Outliner click `SM_lantern_bar_02`, <Key k="Ctrl+click" mac="Cmd+click" /> `_03` and `_04`, then press <Key k="X" /> over the viewport › **Delete**.
 
-2. Add an **Empty › Plain Axes** at the centre and name it `lantern_array_pivot`. Rotate it `90°` on Z.
+2. **Rename the one left.** Click `SM_lantern_bar_01`, press <Key k="F2" /> and call it `SM_lantern_bars`.
 
-3. On the bar, **Add Modifier › Array**. Set Count to `4`, untick **Relative Offset**, tick **Object Offset** and choose `lantern_array_pivot`.
+3. **Put it on the centre line.** In the <Key k="N" /> sidebar (**Item** tab), type Location X `0`. The bar jumps into the middle of the glass. That looks wrong for a moment, but the Array spins its copies round the object’s **origin**, so the origin has to sit on the lantern’s centre line.
+
+4. **Add the Array.** **Add Modifier › Generate › Array**. Blender 5.3 lists two: **Array** and **Array (Legacy)**. Choose **Array**. Set **Shape** to **Circle**, **Count** to `4` and **Radius** to `0.07` m. **You should see:** four bars back where they were, 7 cm from the centre, as one object.
 
 </Steps>
 
-<Figure src={array} alt="One bar with an Array modifier making four bars around the base, Object Offset set to the pivot empty" caption="Four bars from one. Change the Count to 6 and the empty’s rotation to 60° for a hexagonal lantern." />
+<Figure src={array} alt="The lantern with its four bars selected as one object. Labelled boxes mark the Statistics overlay reading 112 triangles, and the Array modifier's Shape set to Circle, Count 4 and Radius 0.07 m" caption="Four bars, one object, 112 triangles: the same as before, but now you can change them all at once." />
 
-### Part C: Solidify the glass and roof (15 min)
+Now try it: set **Count** to `6` and you have a hexagonal cage of six bars (168 triangles). Set it back to `4`, the number on your reference sheet.
+
+<Aside title="Watching an older tutorial?">
+Before Blender 5, a ring of copies meant the Array modifier now called **Array (Legacy)**: Relative Offset off, Object Offset on, and an Empty rotated to spin the copies. It still works, and you’ll meet it in older videos. The 5.3 **Array** does the same job with one setting, **Shape › Circle**.
+</Aside>
+
+<Figure src={bars} alt="The lantern from a three-quarter view with four bars evenly spaced round the glass" width={520} />
+
+<Checkpoint week={6} part="B" state="SM_lantern_bars: one bar with an Array (Circle, Count 4, Radius 0.07 m), 112 triangles; 668 triangles in all." />
+
+### Part C: Solidify the glass and the roof (20 min)
+
+Real glass and real metal sheet have **thickness**. In close-up, an edge with no thickness looks like paper. **Solidify** gives a surface thickness without you modelling a second side.
 
 <Steps>
 
-1. Add the glass as a 24-sided cylinder **without caps**: in the Add Cylinder panel, set **Cap Fill Type** to *Nothing*. Add **Solidify** with Thickness `3mm`.
+1. **Open the glass.** Click `SM_lantern_glass` and press <Key k="Tab" />. Press <Key k="3" /> for face select, click the top cap, turn on X-ray (<Key k="Alt+Z" />) and <Key k="Shift+click" /> the bottom cap. Press <Key k="X" /> › **Faces**, then <Key k="Alt+Z" /> and <Key k="Tab" /> again. The glass is now an open tube.
 
-2. Do the same for the roof: a cone with no cap, plus **Solidify** at `4mm` and a small **Bevel**.
+2. **Give it thickness.** **Add Modifier › Generate › Solidify**. Type **Thickness** `0.003` (3 mm). Leave **Offset** at `-1`: the thickness grows **inwards**, so the outside stays at the 6.5 cm radius on the reference sheet. Leave **Rim › Fill** ticked: it closes the top and bottom edges of the tube. The glass is now **128** triangles.
+
+3. **Open the roof.** Click `SM_lantern_roof`, <Key k="Tab" />, and look from underneath (<Key k="Ctrl+Numpad 7" />, or orbit under). Click the flat face across the bottom of the cone, press <Key k="X" /> › **Faces**, then <Key k="Tab" />.
+
+4. **Solidify the roof.** Add a **Solidify** with **Thickness** `0.004` (4 mm). From below, the roof is now a shell with a real edge, like folded tin. Statistics: **124** for the roof, **800** for the lantern.
+
+5. **Prove that order matters.** Add a **Bevel** to the roof and type **Amount** `0.002`. It lands under Solidify, so it bevels the thick edges Solidify made: the roof jumps to **252** triangles. Now click the small **v** on the Bevel’s header › **Move to First**. Bevel runs first, on the thin cone, and the roof drops to **188**, with a different look. Same two modifiers, different order, different result.
+
+6. **Make the call, then delete it.** Orbit round and look hard. At this size, the 4 mm Solidify edge already catches the light, and either Bevel costs 64–128 triangles you can’t see. Click the **X** on the Bevel’s header to delete it. The roof goes back to **124**.
 
 </Steps>
 
-<Figure src={solidify} alt="The lantern roof selected with Solidify and Bevel modifiers stacked in the panel" caption="Solidify gives thin shells real thickness. Order matters: Solidify first, then Bevel the edges it creates." />
+<Figure src={solidify} alt="The lantern with the roof selected. Labelled boxes mark the Statistics overlay reading 124 of 800 triangles, the Solidify modifier's Thickness 0.004 m and Offset minus 1, and Rim Fill ticked" caption="The roof with Solidify. 800 triangles in all: the top of the aim, with the candle and flame still to add." />
 
-### Part D: Mirror the hinges (10 min)
+<Figure src={roofUnder} alt="The lantern roof seen from slightly below, showing the thickness of its edge all the way round the eave" caption="From below, the roof’s 4 mm edge reads as real metal. In the low shots of the teaser, this is the edge the camera sees." width={720} />
+
+Step 6 is the most important skill today: **trying something, judging it, and deleting it** when it doesn’t pay for itself. With modifiers it costs nothing to try. Studio artists make that call all day.
+
+<Checkpoint week={6} part="C" state="Glass (3 mm) and roof (4 mm) with Solidify, roof Bevel tried and deleted; 800 triangles in all." />
+
+### Part D: Budget pass, a hinge and Mirror (20 min)
+
+800 is the top of the hero-prop aim, and the candle and flame still need adding. Time for a **budget pass**: check every part, and spend less where it doesn’t show.
 
 <Steps>
 
-1. Model **one** handle hinge (a small box) on the right-hand side of the knob.
+1. **Read every part.** Click each part in turn and read the first Triangles number:
 
-2. Add **Mirror** on X. Its partner appears on the other side and copies every change you make.
+	| Part | Triangles |
+	| --- | --- |
+	| Base | 124 |
+	| Glass | 128 |
+	| Bars | 112 |
+	| Roof | 124 |
+	| Handle (ring) | **192** |
+	| Knob | **120** |
+
+	The ring and the knob, two pieces a few centimetres across, cost 312: two-fifths of the lantern. The ring’s **outline** matters, because it’s silhouette. Its 6-sided cross-section doesn’t: nobody can count the sides of a 1 cm tube. The knob’s 12 × 6 sphere is far rounder than anything around it.
+
+2. **A lighter knob.** Click `SM_lantern_knob` and delete it (<Key k="X" /> › **Delete**). <Key k="Shift+A" /> › **Mesh › UV Sphere**, then open **Adjust Last Operation** (bottom left, or <Key k="F9" />): **Segments** `8`, **Rings** `4`, **Radius** `0.015`, **Location** Z `0.265`. Rename it `SM_lantern_knob`. **48** triangles.
+
+3. **A lighter ring.** Delete `SM_lantern_handle`. Add a **Torus** and set: **Major Segments** `12`, **Minor Segments** `4`, **Major Radius** `0.035`, **Minor Radius** `0.005`, **Location** Z `0.31`, **Rotation** X `90`. Rename it `SM_lantern_handle`. **96** triangles, and a 4-sided cross-section reads as forged flat iron, which suits a lighthouse lantern.
+
+4. **Put the ring’s pivot on its hinge.** The ring’s origin is in its middle, so if you rotated it now it would spin like a wheel. In the sidebar’s **View** tab type **3D Cursor** Location `0`, `0`, `0.275` (the bottom of the ring). Choose **Object › Set Origin › Origin to 3D Cursor**, then press <Key k="Shift+C" /> to put the cursor back. In Week 13 this ring **swings** when the keeper lifts the lantern, and it can only swing properly from its hinge.
+
+5. **One lug.** <Key k="Shift+A" /> › **Mesh › Cube**. In the sidebar (**Item** tab) type Location `0`, `0.0075`, `0.28` and Dimensions `0.012`, `0.003`, `0.02`, then apply the scale (<Key k="Ctrl+A" /> › **Scale**, Week 5). Rename it `SM_lantern_lug`. It’s a small plate standing beside the ring, on its back side.
+
+6. **Mirror makes the other.** **Add Modifier › Generate › Mirror**. Under **Axis**, click **X** to turn it off and click **Y** to turn it on. Then set **Mirror Object** to `SM_lantern_base`. **You should see:** a second lug on the front, the same distance from the centre. The two lugs now hold the ring like the jaws of a hinge.
+
+7. **Parent the new parts.** In the Outliner click `SM_lantern_knob`, <Key k="Ctrl+click" mac="Cmd+click" /> `SM_lantern_handle` and `SM_lantern_lug`, then <Key k="Ctrl+click" mac="Cmd+click" /> `SM_lantern_base` **last** so it’s the active object. Press <Key k="Ctrl+P" /> › **Object** (Week 1). Finally, with the three new parts selected, right-click › **Shade Auto Smooth**.
 
 </Steps>
 
-<Figure src={mirror} alt="Close-up of the lantern top with two hinges, the Mirror modifier set to the X axis" />
+<Figure src={mirror} alt="Close-up of the top of the lantern with the lug selected beside the ring. Labelled boxes mark the selected lug with the text One lug: Mirror makes the other, the Mirror modifier's Axis with only Y on, and Mirror Object set to the base" caption="Mirror flips a copy across a centre. Without a Mirror Object, that centre is the lug’s own origin, and the copy would land on top of the original." />
 
-### Part E: Check the budget (10 min)
+Why a **Mirror Object**? Mirror flips across an object’s **origin**. The lug’s origin is in its own middle, so on its own it would mirror onto itself. Pointing Mirror at the base flips it across the **lantern’s** centre instead. You’ll use Mirror properly in Week 8, where the keeper’s head is modelled as one half and mirrored.
 
-Open the **Viewport Overlays** drop-down and tick **Statistics**. Select the whole lantern and read **Triangles**.
+<Figure src={handle} alt="Close-up of the lantern top: an eight-sided faceted knob on the roof, two small plates on top of it, and the twelve-sided ring passing between them" caption="The hinge: two mirrored lugs, a lighter knob and a ring with its pivot on the hinge, ready to swing in Week 13." width={620} />
 
-<Figure src={stats} alt="The viewport statistics overlay showing 11 objects and 1,840 triangles for the lantern" caption="1,840 triangles: under the 2,000 hero-prop budget." width={1100} />
+<Checkpoint week={6} part="D" state="Knob 48 and ring 96 triangles, ring pivot on its hinge (Z 0.275), lug + Mirror (Y, mirror object SM_lantern_base); 656 triangles in all." />
 
-<Aside type="caution" title="Over budget?">Lower the segments first: Bevel segments, cylinder vertices and Array count. The roof doesn’t need 64 sides, and nobody will count them.</Aside>
+### Part E: Candle, clean-up and export (25 min)
 
-<Figure src={done} alt="The finished lantern v2 in solid view: bevelled base, four bars, glass, roof, knob, hinges and handle" caption="Lantern v2. Compare it with your Week 1 blockout." />
+<Steps>
 
-<Figure src={tt} alt="Four turntable renders of the lantern with dark metal, brass trim and glass" caption="Where it’s heading: the same lantern after UVs and materials in Weeks 10 and 11." />
+1. **A candle.** Add a **Cylinder**: **Vertices** `8`, **Radius** `0.015`, **Depth** `0.06`, **Location** Z `0.06`. It stands on the base inside the glass. Rename it `SM_lantern_candle` (28 triangles).
+
+2. **A flame.** Add a **UV Sphere**: **Segments** `6`, **Rings** `3`, **Radius** `0.008`, **Location** Z `0.107`. In the sidebar type Dimensions Z `0.03` to stretch it into a flame, then <Key k="Ctrl+A" /> › **Scale**. Rename it `SM_lantern_flame` (24 triangles). It’s a separate object on purpose: in Week 11 it glows, and in Week 13 it flickers.
+
+3. **Parent and smooth.** Parent the candle and the flame to the base (<Key k="Ctrl+P" /> › **Object**, base last), and give them **Shade Auto Smooth**.
+
+4. **Run the clean-up checklist** from the [Studio Bible](../../toolkit/studio-bible/#clean-up-checklist-run-it-on-every-asset-before-you-hand-it-in). Press <Key k="A" /> to select every part, then <Key k="Tab" />: all of them go into Edit Mode together. Press <Key k="A" /> again, then:
+	- <Key k="M" /> › **By Distance**. The status bar reports **Removed 0 vertices**: no doubled-up vertices.
+	- <Key k="Shift+N" /> (**Mesh › Normals › Recalculate Outside**), so every face points outwards.
+	- <Key k="Alt+A" />, then **Select › Select All by Trait › Non Manifold** (Week 5). Only the **rims of the glass and the roof** light up. That’s expected: Edit Mode shows the mesh *before* modifiers, and you opened those two yourself. Solidify closes them, so what the engine gets has no holes.
+
+	Press <Key k="Tab" /> to go back to Object Mode.
+
+5. **Apply rotation and scale.** With every part still selected, <Key k="Ctrl+A" /> › **Rotation & Scale**. The ring’s Rotation X `90` becomes `0`, and every Scale reads `1.000`: what game engines expect. Use **Rotation & Scale**, not All Transforms: applying Location would move every part’s origin to the world centre, and the ring would lose its hinge.
+
+6. **Check the budget.** Statistics, with everything selected: **Triangles 708 / 708**. Inside the 300–800 aim, with a candle and a flame the Week 1 lantern didn’t have.
+
+</Steps>
+
+<Figure src={candle} alt="The inside of the lantern with the glass hidden for this picture: four bars, an eight-sided candle on the base and a small six-sided flame above it" caption="Inside the lantern (glass hidden for this picture). The flame is its own object, ready to glow in Week 11." width={620} />
+
+<Figure src={stats} alt="The whole lantern selected in Blender 5.3. Labelled boxes mark the Statistics overlay reading 9 of 9 objects and Triangles 708 / 708, and the Outliner showing SM_lantern_base at the top of the hierarchy" caption="The finished lantern: 9 parts, 708 triangles, every part parented to the base." />
+
+Now export it. **FBX** is the file format Unity and Unreal read most reliably, and the class standard is **Unity 6**.
+
+<Steps>
+
+7. **Make an exports folder.** Every export goes in `03_Blender/exports/`, kept apart from your `.blend` files. (You can make the folder in the export window with its **Create New Directory** button.)
+
+8. **Select the whole lantern.** In the Outliner, right-click `SM_lantern_base` › **Select Hierarchy**.
+
+9. **Export.** **File › Export › FBX (.fbx)**. Set these on the right of the export window, then name the file `SM_lantern.fbx` and click **Export FBX**:
+
+	| Setting | Set to | Why |
+	| --- | --- | --- |
+	| Include › **Limit to › Selected Objects** | ticked | Only the lantern, not anything else in the file |
+	| Include › **Object Types** | **Mesh** only (click Mesh) | No cameras or lights tag along |
+	| Transform › **Apply Scalings** | **FBX Units Scale** | Writes the file in metres, so the engine needs no scale fix |
+	| Transform › **Forward** / **Up** | leave **-Z Forward** / **Y Up** | Unity’s axes |
+	| Transform › **Apply Transform** | ticked | Bakes the axis change into the mesh, so parts arrive with rotation 0 and scale 1 |
+	| Geometry › **Smoothing** | **Face** | Keeps your smooth and sharp edges; Unreal warns without it |
+	| Geometry › **Apply Modifiers** | leave ticked | The engine gets the bevels, bars and thickness, not the bare mesh |
+	| **Animation** (tick box on the panel’s header) | unticked | Nothing is animated yet |
+
+10. **Save** (<Key k="Ctrl+S" />).
+
+</Steps>
+
+We checked the file this build wrote: it is in metres, every part has rotation 0 and scale 1, and opening it again in Blender (**File › Import › FBX (.fbx)**) gives 9 parts, 708 triangles and a lantern exactly 0.35 m tall. You’ll bring every asset into Unity and check it there in Week 12, ready for the asset review.
+
+<Figure src={portfolio} alt="The finished lantern twice. Left, labelled Shaded: the lantern in plain grey with smooth glass and crisp rims. Right, labelled Wireframe 708 triangles: the same view with every edge drawn, showing long clean faces on the glass and roof, and the extra edges only round the base rims, the bars, the ring and the knob" caption="The portfolio test from the Studio Bible: shaded beside its wireframe. The wireframe shows where the triangles were spent." />
+
+<Checkpoint week={6} part="E" state="Lantern v2 finished: 9 parts, 708 triangles, candle and flame, clean-up run, rotation and scale applied; exported as SM_lantern.fbx." />
+
+<Aside type="caution" title="Over budget?">
+Do a budget pass before you delete anything. Select each part, list its triangles, and ask of the biggest numbers: *would anyone notice if this had half the sides?* Lower **Segments** and **Rings** on small round parts first, then cylinder **Vertices** on parts that are mostly hidden, then modifier settings (Bevel **Segments**, Array **Count**). Keep the sides that make the silhouette.
+</Aside>
+
+**Where it’s heading:** in Week 10 you’ll unwrap the lantern, in Week 11 it gets the class palette texture and a glowing flame, and in Week 13 the ring swings from the hinge you set today.
 
 ## Challenge: your hero prop
 
 <span class="label label-chal">Challenge · assessed project</span>
 
-<Steps>
+**Counts towards:** Outcome 2 (a finished model, built to scale from your reference drawings, with appropriate surfaces to follow in Weeks 10–11), and authentication (log entry 6 with a dated Statistics screenshot). Work from your **hero prop reference sheet** from Week 3, and start from your Week 1 hero-prop blockout if you made one. Parts A–E show every technique; go back to them rather than repeating them here.
 
-1. **Model your hero prop** from its reference sheet, using at least **three different modifiers**.
+### Core
 
-2. **Keep the modifiers live** until you’re happy, and save versions as you go.
+<Tier level="core" />
 
-3. **Check the budget** with Statistics and screenshot it for your log.
+- [ ] Your hero prop is modelled at the **sizes on your reference sheet** (check them in the <Key k="N" /> sidebar).
+- [ ] At least **two different modifiers**, each doing a job you can name (for example: Bevel to catch the light, Array for repeated parts).
+- [ ] **Never over 1,000 triangles**, counted in Statistics with the modifiers on.
+- [ ] Origin on the floor at the centre of the base; every part named `SM_…` and parented to the main part.
+- [ ] **Shade Auto Smooth** on every part, and a dated Statistics screenshot in your log.
+- [ ] Saved as a new version: `prop_<name>_v002.blend` (or later).
 
-</Steps>
+### Studio
+
+<Tier level="studio" />
+
+- [ ] **Inside the 300–800 aim**, with a **budget pass** in your log: every part and its triangle count, and one part you rebuilt lighter, with the reason.
+- [ ] At least **three different modifiers**, with one decision you tried and rejected (like the roof Bevel in Part C).
+- [ ] The **clean-up checklist** run: Merge by Distance, Recalculate Outside, Non Manifold, with any lit-up edges explained in your log.
+- [ ] Any part that will **move** in your teaser has its origin on its pivot (a lid on its hinge, a wheel at its axle).
+- [ ] **Rotation & Scale applied** and **exported** to `03_Blender/exports/SM_<name>.fbx` with the class settings from Part E.
+- [ ] A **shaded + wireframe** pair, like the one above, in your log.
+
+### Stretch
+
+<Tier level="stretch" />
+
+- [ ] **Build a LOD.** Games swap in a cheaper **level of detail** (LOD) when an object is far away. Save a copy as `prop_<name>_LOD1_v001.blend` and bring it to **half your triangles or fewer**, using only modifier settings, Segments and Vertices. Render both from 10 m away with the same camera: if you can’t tell them apart, your LOD works.
+- [ ] **Check your export.** Start a new file (**File › New › General**), delete the default cube, and **File › Import › FBX (.fbx)** your export. Record its height and triangle count: both must match your `.blend` exactly.
+
+## Show-and-tell: triangle counts on the board
+
+Write your prop’s name and triangle count on the board. Then show your shaded + wireframe pair to the person next to you, and swap. Use this prompt:
+
+> “Your triangles are best spent on **___**, because it’s part of the silhouette. I’d look at **___** next, because **___**. The budget I’d expect for a prop like this is about **___**.”
+
+## Common problems
+
+| What you see | Why | Fix |
+| --- | --- | --- |
+| The bevel is enormous | The default Amount is 0.1 m | Type `0.004` (or the size you want) into **Amount** |
+| The bevel is uneven or lopsided | The object’s scale isn’t applied | <Key k="Ctrl+A" /> › **Scale**, then check the Amount again |
+| The bevel runs up every side of a round part | **Limit Method** is **None** | Set it to **Angle**, `30°` |
+| Sides of a cylinder look like flat boards | No smooth shading | Right-click › **Shade Auto Smooth** |
+| The Array copies pile up in one spot or spin round the wrong point | The object’s origin isn’t on the centre line | Type Location X `0` (and Y `0`), then let **Radius** set the distance |
+| The Array has Relative Offset and no Shape setting | You chose **Array (Legacy)** | Delete it and add **Array** instead |
+| Solidify makes the part fatter than the sheet | **Offset** is `1` | Set **Offset** to `-1` so the thickness grows inwards |
+| The open edge of a Solidify part looks hollow | **Rim › Fill** is off | Tick **Fill** |
+| Mirror’s copy lands on top of the original | Mirror flips across the object’s own origin | Set **Mirror Object** to the part at the centre (here, the base) |
+| Non Manifold lights up the glass and roof | Edit Mode shows the mesh before modifiers | Expected: Solidify closes them. Anything else that lights up is a real hole |
+| A part flies off when you apply transforms | You chose **All Transforms** or **Location** on a child part | Undo; use **Rotation & Scale** on parented parts |
+| The ring spins round its middle | Its origin is still in its centre | 3D Cursor to the hinge, **Origin to 3D Cursor** |
+| A modifier vanished, but its effect stayed | <Key k="Ctrl+A" /> with the mouse over the Modifiers tab **applies** the modifier for good | <Key k="Ctrl+Z" />. Keep the mouse over the viewport when you press <Key k="Ctrl+A" /> |
+| The export includes a camera or a light | **Object Types** still has them all on | Click **Mesh** so it’s the only one highlighted |
 
 ## Before you go
 
-- [ ] Production log entry 6: hero prop screenshot plus triangle count
-- [ ] This week (about 1.5 hours): finish the hero prop; add bevels to everything that catches light
+- [ ] **Production log entry 6** (dated): a Statistics screenshot of your hero prop, your shaded + wireframe pair, your budget list, and two lines: what you finished today, and what’s next
+- [ ] Your hero prop saved as a new version, and exported to `03_Blender/exports/` if you reached Studio
+- [ ] This week (about 1.5 hours): finish the hero prop; give every edge that catches the light a bevel it can afford

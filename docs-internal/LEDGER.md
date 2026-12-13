@@ -62,16 +62,16 @@ Budgets/stats:  back wall 44 tris, left wall 64, table 140 (1.0 × 0.6 × 0.75 m
 Rubric:         3,3,3,3,3,2,3,3,3,2 = 28/30, pass 1
 Open issues:    two old-page errors fixed (extrude −0.7 → 0.7; one threshold face, not two); the stair landmark moves to Week 7 (Array with object offset, taught W6) and the Week 4 plan rows were updated to match
 
-## Week 06: Hero prop  [status: built (pre-audit)]
-SQA:            O2; log entry 6
-New skills:     modifier stack; Bevel, Array (Object Offset with an empty), Solidify, Mirror modifiers; Shade Auto Smooth; Statistics overlay; triangle budgets
-Reused skills:  primitives (W1); Edit Mode moves (W5)
-Last Light:     lantern blockout → lantern v2 `prop_lantern_v002.blend`
-Student project: blocked prop → hero prop with 3+ modifiers
-Deliverables:   hero prop, triangle-count screenshot, log entry 6
-Budgets/stats:  lantern 1,840 tris *(claimed)*
-Rubric:         1,1,2,1,2,1,1,2,2,0 = 13/30 (audit)
-Open issues:    flame and candle never modelled; "stays in Blender" budget wording; no apply or export step; hidden step in Part A
+## Week 06: Hero prop  [status: reviewed]
+SQA:            O2 first finished model, built to scale from the W3 hero-prop reference sheet (surfaces follow in W10–11); authentication log entry 6 (dated Statistics screenshot, shaded + wireframe pair, budget list)
+New skills:     modifier stack (add, Move to First, delete) with Bevel (Amount, Segments, Limit Method Angle), Array (5.3 node-based: Shape Circle, Count, Radius), Solidify (Thickness, Offset −1, Rim Fill), Mirror (Axis, Mirror Object); Shade Auto Smooth (Smooth by Angle, pinned last); budget pass (per-part Statistics); clean-up checklist in multi-object Edit Mode (M › By Distance, Shift+N, Non Manifold) + Ctrl+A › Rotation & Scale; FBX export with the class Unity settings; origin on a moving part's pivot
+Reused skills:  Save Incremental (W4); Statistics, Shift+A + F9, F2, Ctrl+P, Origin to 3D Cursor, N sidebar (W1); Outliner Ctrl+click (W3); Tab, 3, Alt+Z, X › Faces, Ctrl+Numpad 7, Ctrl+A › Scale, Non Manifold, Shift+C, View tab 3D Cursor (W5)
+Last Light:     week01_partC (prop_lantern_v001, 604 tris) → week06_partA–E (prop_lantern_v002): bevelled base, Array bars, Solidify glass + roof, lighter knob and ring with the ring's pivot on its hinge (Z 0.275), Mirror lugs, candle + flame; exported SM_lantern.fbx
+Student project: hero-prop sheet (+ W1 blockout) → finished hero prop: Core ≥2 modifiers, ≤1,000 tris; Studio 300–800 + budget pass + ≥3 modifiers + clean-up + FBX; Stretch LOD1 at ≤50 % + re-import check
+Deliverables:   hero prop .blend (v002+), Statistics screenshot, shaded + wireframe pair, budget list, FBX (Studio), log entry 6
+Budgets/stats:  lantern 604 → A 668 → B 668 → C 800 → D 656 → E **708 tris** (base 124, glass 128, bars 112, roof 124, knob 48, ring 96, lugs 24, candle 28, flame 24); 9 parts; 0.35 × 0.17 m; roof Bevel tried 252 (below Solidify) / 188 (above), deleted; base Limit None 188; Merge by Distance removed 0; FBX UnitScaleFactor 100, all parts rotation 0 / scale 1, re-import 9 objects, 708 tris, 0.35 m
+Rubric:         3,3,3,3,3,2,2,3,3,3 = 28/30, pass 1 (then a readability tidy in Part A)
+Open issues:    Unity editor not installed on the build machine: the FBX is checked by parsing and Blender re-import only; Unity check in W12. FBX "Apply Transform" is flagged experimental with animation: re-test when the lantern is animated (W13). Checkpoints B–E are ~270 KB because the node-based Array is stored in the file. The W3 lantern sheet's budget note was patched in place (and in make_week03_sheets.py), not regenerated.
 
 ## Week 07: Environment kit  [status: built (pre-audit)]
 SQA:            O2; log entry 7
@@ -82,7 +82,7 @@ Student project: greybox → 4+ kit pieces, 2 props (≤ 500 tris), rebuilt scen
 Deliverables:   kit, 2 props, assembled environment, log entry 7
 Budgets/stats:  none measured
 Rubric:         1,2,3,2,2,1,1,3,2,0 = 17/30 (audit)
-Open issues:    collection instances not taught; 6 parts in 90 min; add the spiral stair landmark (Array with an empty, from W6) to match the Last Light plan
+Open issues:    collection instances not taught; 6 parts in 90 min; add the spiral stair landmark to match the Last Light plan. W6 found that Blender 5.3's Generate › Array is node-based: build the spiral with Array › Shape › Transform (Translation + Rotation per copy), not an Empty and Array (Legacy); verify in the W7 build
 
 ## Week 08: Character I  [status: built (pre-audit)]
 SQA:            O2 (to scale from reference drawings); log entry 8
@@ -128,7 +128,7 @@ Student project: unwrapped → surfaced assets, 1 painted texture, first render
 Deliverables:   materials, painted texture, render, log entry 11
 Budgets/stats:  —
 Rubric:         1,1,2,1,2,1,1,3,1,0 = 13/30 (audit)
-Open issues:    texture approach (Q1); procedural doesn't export; lighting belongs in W16; flame and candle undefined
+Open issues:    texture approach (Q1); procedural doesn't export; lighting belongs in W16; candle and flame now exist as separate objects (W6: SM_lantern_candle, SM_lantern_flame), ready for Emission
 
 ## Week 12: Asset review  [status: built (pre-audit)]  GATE O2
 SQA:            **O2 hand-in** (≥ 4 surfaced models, to scale); log entry 12
@@ -139,13 +139,13 @@ Student project: surfaced assets → O2 review pack
 Deliverables:   turntable, wireframe, comparison and .blend per asset
 Budgets/stats:  keeper 7,960 tris *(claimed)*
 Rubric:         1,2,3,1,2,2,1,2,2,0 = 16/30 (audit)
-Open issues:    no export test; keyframes taught ahead of W13; O2 gate page missing
+Open issues:    keyframes taught ahead of W13; O2 gate page missing; the Unity import check (Filter Mode Point, scale 1, rotation 0) of the W6 FBX settings has not been done yet: needs a Unity 6 editor
 
 ## Week 13: Bring it to life  [status: planned]
 SQA:            O3 (move models)
 New skills:     (planned) keyframe workflow, timing and spacing, ease in/out, anticipation, overlap, Graph Editor polish
 Reused skills:  insert keyframe, Graph Editor, interpolation (W12 if kept)
-Last Light:     lantern turntable → lantern animation test
+Last Light:     lantern turntable → lantern animation test (the ring's pivot is already on its hinge from W6, for overlap)
 Student project: hero prop animation test
 Open issues:    depends on the W12 decision (turntable rig supplied or not)
 
@@ -215,11 +215,15 @@ New skills:     (planned) showreel breakdown (turntables, wireframes, shot reel)
 | Loop cut and slide | 5 | 7, 8, 9 |
 | Delete faces, Bridge Edge Loops | 5 | — |
 | Inset, extrude | 5 | 7, 8, 9 |
-| Bevel tool (Segments) | 5 | 6 |
-| Modifier stack | 6 | 7, 8, 9 |
-| Bevel / Array / Solidify / Mirror modifiers | 6 | 7, 8 |
-| Shade Auto Smooth | 6 | — |
-| Statistics overlay, triangle budgets | 6 | 7, 9, 12 |
+| Bevel tool (Segments) | 5 | 6 (as a modifier) |
+| Modifier stack (add, Move to First, delete) | 6 | 7, 8, 9 |
+| Bevel (Angle limit) / Array (5.3 node-based, Circle) / Solidify / Mirror (Mirror Object) | 6 | 7, 8 |
+| Shade Auto Smooth (Smooth by Angle) | 6 | 7, 8, 9 |
+| Statistics per part, budget pass | 6 | 7, 9, 12 |
+| Clean-up checklist (Merge by Distance, Recalculate Outside, Non Manifold) in multi-object Edit Mode | 6 | 7, 9, 12 |
+| Apply Rotation & Scale on parented parts | 6 | 7, 12 |
+| Origin on a moving part's pivot | 6 | 13, 14 |
+| FBX export (class Unity settings) | 6 | 12 |
 | Origin to cursor, cursor to selected | 7 | — |
 | Increment snapping | 7 | — |
 | Linked duplicate (Alt+D) | 7 | — |
@@ -239,4 +243,4 @@ New skills:     (planned) showreel breakdown (turntables, wireframes, shot reel)
 | Insert keyframe, Graph Editor, interpolation | 12 | (13) |
 | Render animation (Ctrl+F12) | 12 | (17) |
 | Orthographic camera, Film › Transparent | 3 | 8 (reference images), 12 |
-| **Not yet taught anywhere** (documented in the Studio Bible, still to be taught in a week): apply transforms, Merge by Distance / Recalculate Normals / Non-Manifold, FBX/glTF export, collection instances, sharp edges / Weighted Normal, palette atlas | — | — |
+| **Not yet taught anywhere** (documented in the Studio Bible, still to be taught in a week): collection instances, sharp edges / Weighted Normal, palette atlas, the Unity import check | — | — |
