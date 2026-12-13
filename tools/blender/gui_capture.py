@@ -71,9 +71,13 @@ def view(axis="FRONT", frame=True, ortho=None):
 
 
 # Input simulation (needs --enable-event-simulate) ---------------------------
+_POS = [0, 0]  # last simulated mouse position (window pixels from the bottom-left)
+
+
 def mouse(x, y):
     """Move the simulated mouse to image pixel (x, y), measured from the top-left."""
     w = win()
+    _POS[:] = [int(x), int(w.height - y)]
     w.event_simulate(type="MOUSEMOVE", value="NOTHING", x=int(x), y=int(w.height - y))
 
 
@@ -85,8 +89,20 @@ def click(x, y):
 
 
 def key(k, **mods):
-    win().event_simulate(type=k, value="PRESS", **mods)
-    win().event_simulate(type=k, value="RELEASE", **mods)
+    """Press a key where the simulated mouse is (keys go to the area under it)."""
+    x, y = _POS
+    win().event_simulate(type=k, value="PRESS", x=x, y=y, **mods)
+    win().event_simulate(type=k, value="RELEASE", x=x, y=y, **mods)
+
+
+def typ(text):
+    """Type a value into a modal tool, e.g. typ("0.7") after E."""
+    names = {".": "PERIOD", "-": "MINUS", "0": "ZERO", "1": "ONE", "2": "TWO", "3": "THREE", "4": "FOUR",
+             "5": "FIVE", "6": "SIX", "7": "SEVEN", "8": "EIGHT", "9": "NINE"}
+    x, y = _POS
+    for ch in text:
+        win().event_simulate(type=names[ch], value="PRESS", x=x, y=y, unicode=ch)
+        win().event_simulate(type=names[ch], value="RELEASE", x=x, y=y)
 
 
 def viewport_centre():
@@ -304,6 +320,165 @@ def w04_output_tab():
         bpy.ops.view2d.scroll_down(deltax=0, deltay=600)
 
 
+# Week 5 ----------------------------------------------------------------------
+import bmesh  # noqa: E402
+from math import radians  # noqa: E402
+from mathutils import Euler, Vector  # noqa: E402
+
+
+def w05_open(part):
+    def step():
+        bpy.ops.wm.open_mainfile(filepath=str(REPO / f"examples/last-light/week05_part{part}.blend"))
+    step.__name__ = f"w05_open_{part}"
+    return step
+
+
+def select_only(o):
+    for x in bpy.data.objects:
+        x.select_set(False)
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+
+
+def sidebar_item():
+    a, r, s = v3d()
+    s.show_region_ui = True
+    ui = region(a, "UI")
+    try:
+        ui.active_panel_category = "Item"
+    except Exception as e:  # read-only in some versions
+        print("CAPTURE sidebar tab:", e)
+
+
+def frame_selected(axis=None, dist=None):
+    a, r, s = v3d()
+    with bpy.context.temp_override(window=win(), area=a, region=r):
+        if axis:
+            bpy.ops.view3d.view_axis(type=axis)
+        bpy.ops.view3d.view_selected()
+    if dist:
+        s.region_3d.view_distance = dist
+
+
+def w05_wall_edit():
+    select_only(bpy.data.objects["GREY_wall_back"])
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_mode(type="FACE")
+    bpy.ops.mesh.select_all(action="SELECT")
+    a, r, s = v3d()
+    s.show_object_viewport_camera = False
+    s.shading.show_xray = True
+    s.region_3d.view_perspective = "PERSP"
+    s.region_3d.view_rotation = Euler((radians(62), 0, radians(160))).to_quaternion()  # from outside, behind the wall
+    frame_selected()
+    bpy.ops.mesh.select_all(action="DESELECT")
+    s.region_3d.view_location = (-0.7, 2.1, 1.5)
+    s.region_3d.view_distance = 7.5
+    sidebar_item()
+
+
+def w05_wall_cuts():
+    o = bpy.data.objects["GREY_wall_back"]
+    bm = bmesh.from_edit_mesh(o.data)
+    for ax, val in ((0, -0.5), (0, 0.5), (2, 2.1)):
+        no = Vector((0, 0, 0)); no[ax] = 1
+        co = Vector((0, 0, 0)); co[ax] = val - o.location[ax]
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no)
+    bmesh.update_edit_mesh(o.data)
+    bpy.ops.mesh.select_mode(type="EDGE")
+    bpy.ops.mesh.select_all(action="DESELECT")
+    bm = bmesh.from_edit_mesh(o.data)
+    for e in bm.edges:  # the loop at X -0.5, as Alt+click selects it
+        if all(abs((o.matrix_world @ v.co).x + 0.5) < 1e-4 for v in e.verts):
+            e.select_set(True)
+    bmesh.update_edit_mesh(o.data)
+    a, r, s = v3d()
+    s.shading.show_xray = False
+
+
+def w05_table_make():
+    v3d()[2].show_object_viewport_camera = False
+    bpy.data.objects.remove(bpy.data.objects["GREY_table"])
+    lay = bpy.context.view_layer
+    lay.active_layer_collection = lay.layer_collection.children["ENV"]
+    bpy.ops.mesh.primitive_cube_add()
+    t = bpy.context.active_object
+    t.name = "GREY_table"
+    t.dimensions = (1.0, 0.6, 0.05)
+    t.location = (-1.2, 0.6, 0.725)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_mode(type="FACE")
+    bm = bmesh.from_edit_mesh(t.data)
+    for f in bm.faces:
+        f.select_set(f.normal.z > 0.9)
+    bmesh.update_edit_mesh(t.data)
+    a, r, s = v3d()
+    s.show_region_ui = False
+    s.region_3d.view_perspective = "PERSP"
+    s.region_3d.view_rotation = Vector((0.82, 0.42, 0.18, 0.35)).normalized()
+    frame_selected(dist=1.6)
+    mouse(*viewport_centre())
+
+
+def w05_report(label):
+    def step():
+        o = bpy.context.active_object
+        bm = bmesh.from_edit_mesh(o.data)
+        zs = sorted({round((o.matrix_world @ v.co).z, 4) for v in bm.verts})
+        ops = [op.bl_idname for op in bpy.context.window_manager.operators[-1:]]
+        print("CAPTURE REPORT", label, "faces", len(bm.faces), "z", zs[:3], "...", zs[-3:], "last", ops)
+    step.__name__ = f"w05_report_{label}"
+    return step
+
+
+def w05_select_bottom():
+    o = bpy.context.active_object
+    bm = bmesh.from_edit_mesh(o.data)
+    bm.normal_update()
+    for f in bm.faces:
+        f.select_set(False)
+    for f in bm.faces:
+        if f.normal.z < -0.9:
+            f.select_set(True)
+    bmesh.update_edit_mesh(o.data)
+    bpy.data.objects["GREY_floor"].hide_set(True)  # H: hide the floor to look underneath
+    a, r, s = v3d()
+    s.region_3d.view_rotation = Euler((radians(140), 0, radians(-30))).to_quaternion()  # from below
+    frame_selected(dist=1.8)
+    mouse(*viewport_centre())
+
+
+def w05_table_cuts_corners():
+    o = bpy.context.active_object
+    bm = bmesh.from_edit_mesh(o.data)
+    for ax, val in ((0, -1.6), (0, -0.8), (1, 0.4), (1, 0.8)):
+        no = Vector((0, 0, 0)); no[ax] = 1
+        co = Vector((0, 0, 0)); co[ax] = val - o.location[ax]
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no)
+    bm.normal_update()
+    for f in bm.faces:
+        f.select_set(False)
+    n = 0
+    for f in bm.faces:
+        c = o.matrix_world @ f.calc_center_median()
+        if f.normal.z < -0.9 and abs(c.z - 0.70) < 1e-4 and 0.40 < abs(c.x + 1.2) < 0.46 and 0.20 < abs(c.y - 0.6) < 0.26:
+            f.select_set(True)
+            n += 1
+    bmesh.update_edit_mesh(o.data)
+    print("CAPTURE corners selected", n)
+    mouse(*viewport_centre())
+
+
+def w05_legs_view():
+    bpy.data.objects["GREY_floor"].hide_set(False)  # Alt+H
+    a, r, s = v3d()
+    s.region_3d.view_rotation = Vector((0.82, 0.42, 0.18, 0.35)).normalized()
+    o = bpy.context.active_object
+    s.region_3d.view_location = o.location + Vector((0, 0, -0.35))
+    s.region_3d.view_distance = 2.6
+
+
 SHOTS = {
     "week01": [
         (1.5, w01_first_run),
@@ -339,6 +514,33 @@ SHOTS = {
         (0.5, w03_open_turn),
         (1.0, w03_ortho),
         (1.5, lambda: shoot("w03_ortho_camera")),
+    ],
+    "week05": [
+        (1.5, w05_open("A")),
+        (1.0, w05_wall_edit),
+        (1.5, lambda: shoot("w05_editmode")),
+        (0.5, w05_wall_cuts),
+        (1.5, lambda: shoot("w05_median")),
+        (0.5, w05_open("C")),
+        (1.0, w05_table_make),
+        (0.5, lambda: key("B", ctrl=True)),
+        (0.5, lambda: typ("0.01")),
+        (0.3, lambda: key("RET")),
+        (0.8, w05_report("bevel")),
+        (1.0, lambda: shoot("w05_bevel")),
+        (0.5, w05_select_bottom),
+        (0.5, lambda: key("I")),
+        (0.5, lambda: typ("0.04")),
+        (0.3, lambda: key("RET")),
+        (0.8, w05_report("inset")),
+        (1.0, lambda: shoot("w05_inset")),
+        (0.5, w05_table_cuts_corners),
+        (0.5, lambda: key("E")),
+        (0.5, lambda: typ("0.7")),
+        (0.3, lambda: key("RET")),
+        (0.8, w05_report("extrude")),
+        (0.5, w05_legs_view),
+        (1.5, lambda: shoot("w05_legs")),
     ],
     "week04": [
         (1.5, w04_open),

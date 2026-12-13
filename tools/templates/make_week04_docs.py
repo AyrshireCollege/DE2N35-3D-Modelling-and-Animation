@@ -37,12 +37,12 @@ WEEKS = [
 # Last Light: task, done when, hours, priority. Hours add up to the Scope
 # Calculator's 37.5 h (assets 20 + shots 14.5 + edit/title/render 3).
 LL = {
-    5: ("Stair landmark modelled from the room sheet; greybox walls given real thickness",
-        "Stair 3.0 m tall, matches the room sheet; every camera still frames its shot", 2.5),
+    5: ("Greybox walls rebuilt as single pieces with a real doorway and window; table from one cube",
+        "Openings go right through the walls; table top at 0.75 m; every camera still frames its shot", 2.5),
     6: ("Lantern rebuilt as the hero prop in the PS1 style",
         "Under 1,000 triangles; origin on the base; matches the lantern sheet", 3.0),
-    7: ("Kit: floor, wall, doorway and corner pieces; room rebuilt from the kit",
-        "4 pieces on a 1 m grid, each under 150 triangles", 3.0),
+    7: ("Kit: floor, wall, doorway and corner pieces, plus the spiral stair landmark; room rebuilt from the kit",
+        "4 pieces on a 1 m grid, each under 150 triangles; stair 3.0 m tall, matches the room sheet", 3.0),
     8: ("Keeper: head, hat, coat and arms from overlapping pieces",
         "Lines up with every guide line on the turnaround", 3.0),
     9: ("Keeper: legs and hands; clean-up checklist",

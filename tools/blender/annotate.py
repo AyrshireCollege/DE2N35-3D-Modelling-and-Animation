@@ -73,6 +73,27 @@ WEEKS = {
             ((1352, 314, 1592, 372), "Type: Orthographic, scale 2 m", (1000, 420)),
         ]),
     },
+    "week05": {
+        "w05_editmode": ("w05_editmode", None, [
+            ((50, 28, 148, 48), "Edit Mode", (60, 140)),
+            ((152, 28, 212, 48), "Vertex / Edge / Face (1 2 3)", (226, 64)),
+            ((1182, 28, 1204, 48), "X-ray (Alt+Z)", (1010, 64)),
+        ]),
+        "w05_median": ("w05_median", None, [
+            ((620, 236, 652, 586), "Selected loop", (680, 600)),
+            ((1048, 116, 1280, 194), "Median X / Y / Z", (790, 150)),
+            ((1048, 278, 1278, 298), "Click Global first", (790, 300)),
+        ]),
+        "w05_bevel": ("w05_bevel", None, [
+            ((62, 784, 224, 808), "Adjust Last Operation: Bevel", (240, 790)),
+        ]),
+        "w05_inset": ("w05_inset", None, [
+            ((62, 784, 224, 808), "Inset Faces", (240, 790)),
+        ]),
+        "w05_legs": ("w05_legs", None, [
+            ((62, 784, 224, 808), "Extrude Region and Move", (240, 790)),
+        ]),
+    },
     "week04": {
         "w04_render": ("w04_render", None, [
             ((1356, 248, 1594, 278), "Render Engine: EEVEE", (1020, 300)),
