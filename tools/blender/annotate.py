@@ -151,6 +151,44 @@ WEEKS = {
             ((1338, 74, 1596, 174), "Everything in ENV is SM_", (1090, 186)),
         ]),
     },
+    "week08": {
+        "w08_reference": ("w08_reference", None, [
+            ((1440, 305, 1565, 329), "Size 1.8 m (972 px ÷ 540)", (1060, 250)),
+            ((1440, 487, 1565, 511), "Opacity 0.5", (1250, 540)),
+            ((470, 700, 830, 732), "Ground line on the red X axis", (500, 750)),
+        ]),
+        "w08_mirror": ("w08_mirror", None, [
+            ((1442, 316, 1490, 338), "Axis X", (1330, 280)),
+            ((1440, 412, 1590, 436), "Clipping ticked", (1240, 470)),
+            ((1458, 104, 1590, 124), "Mirror on the head", (1150, 60)),
+        ]),
+        "w08_loopcut_live": ("w08_loopcut_live", None, [
+            ((576, 54, 734, 78), "Scroll the wheel: 2 cuts", (760, 56)),
+            ((520, 240, 830, 318), "Yellow preview: nothing is cut until you click", (840, 270)),
+        ]),
+        "w08_coat_ring": ("w08_coat_ring", None, [
+            ((500, 346, 800, 376), "Upper ring (Alt+click), matched to the side view", (820, 350)),
+        ]),
+        "w08_extrude_live": ("w08_extrude_live", None, [
+            ((552, 54, 762, 78), "Distance along the normal", (780, 56)),
+        ]),
+        "w08_merge_menu": ("w08_merge_menu", None, [
+            ((576, 440, 752, 462), "By Distance", (380, 500)),
+        ]),
+        "w08_pivot": ("w08_pivot", None, [
+            ((1046, 132, 1280, 194), "Origin on the shoulder: X 0.27, Z 1.18", (620, 120)),
+            ((1046, 232, 1280, 254), "Rotation Y −35°: the A-pose", (760, 290)),
+        ]),
+        "w08_stats": ("w08_stats", None, [
+            ((60, 198, 240, 218), "368: the five pieces, both mirrored sides", (250, 230)),
+        ]),
+        "w08_over_ref": ("w08_over_ref", None, []),
+        "w08_compare": ("w08_compare", None, []),
+        "w08_progress": ("w08_progress", None, []),
+        "w08_exploded": ("w08_exploded_labelled", None, []),
+        "w08_portfolio": ("w08_portfolio", None, []),
+        "w08_lineup": ("w08_lineup", None, []),
+    },
     "week04": {
         "w04_render": ("w04_render", None, [
             ((1356, 248, 1594, 278), "Render Engine: EEVEE", (1020, 300)),
@@ -199,10 +237,86 @@ def prep_week02(src_dir):
     strip.save(src_dir / "w02_side_strip.png")
 
 
+def prep_week08(src_dir):
+    """Composite the build renders (copied into src_dir) into the page figures."""
+    import json
+    stats = json.loads((REPO / "examples/last-light/stats.json").read_text())["week08"]
+    font = ImageFont.truetype("arialbd.ttf", 24)
+
+    def tag(d, xy, text):
+        x, y = xy
+        w = d.textlength(text, font=font)
+        d.rectangle((x - 6, y - 4, x + w + 6, y + 30), fill=(255, 255, 255), outline=(40, 40, 40), width=2)
+        d.text((x, y), text, font=font, fill=(20, 20, 20))
+
+    # Model over the reference: both at 540 px per metre, so they line up pixel for pixel
+    tiles = []
+    for v in ("front", "side"):
+        ref = Image.open(REPO / f"public/examples/LastLight_Ref_Keeper_{v}.png").convert("RGB")
+        mod = Image.open(src_dir / f"w08_ortho_{v}.png").convert("RGB")
+        tiles.append(Image.blend(ref, mod, 0.6))
+    out = Image.new("RGB", (1000, 1030), "white")
+    for i, t in enumerate(tiles):
+        out.paste(t, (13 + i * 500, 50))
+    d = ImageDraw.Draw(out)
+    tag(d, (20, 8), "Front: model over the Week 3 sheet")
+    tag(d, (520, 8), "Side")
+    out.save(src_dir / "w08_over_ref.png")
+
+    # Blockout beside the keeper, same camera
+    a = Image.open(src_dir / "w08_blockout.png").convert("RGB")
+    b = Image.open(src_dir / "w08_prog_E.png").convert("RGB")
+    out = Image.new("RGB", (1280, 800), "white")
+    out.paste(a, (0, 0))
+    out.paste(b, (640, 0))
+    d = ImageDraw.Draw(out)
+    tag(d, (20, 20), f"Week 3 blockout · {stats['start_blockout']['tris']}")
+    tag(d, (660, 20), f"Week 8 keeper · {stats['final_tris']}")
+    out.save(src_dir / "w08_compare.png")
+
+    # Progress after each part
+    labels = {"B": "B · head", "C": "C · + coat", "D": "D · + arms, hands", "E": "E · + boots"}
+    out = Image.new("RGB", (1600, 560), "white")
+    for i, p in enumerate("BCDE"):
+        im = Image.open(src_dir / f"w08_prog_{p}.png").convert("RGB").crop((70, 60, 570, 760)).resize((400, 560))
+        out.paste(im, (i * 400, 0))
+        tag(ImageDraw.Draw(out), (i * 400 + 16, 14), labels[p])
+    out.save(src_dir / "w08_progress.png")
+
+    # Exploded view with a label per piece
+    ex = Image.open(src_dir / "w08_exploded.png").convert("RGB")
+    spots = json.loads((src_dir / "w08_exploded.json").read_text())
+    d = ImageDraw.Draw(ex)
+    place = {"SK_keeper_head": (140, -30), "SK_keeper_coat": (-330, 60), "SK_keeper_arm": (110, -70),
+             "SK_keeper_hand": (70, 50), "SK_keeper_boot": (160, 10)}
+    for n, (x, y, t) in spots.items():
+        dx, dy = place[n]
+        tx, ty = x + dx, y + dy
+        d.line((x, y, tx, ty + 12), fill=(40, 40, 40), width=2)
+        tag(d, (tx, ty), f"{n.replace('SK_keeper_', '')} · {t}")
+    ex.save(src_dir / "w08_exploded_labelled.png")
+
+    # Portfolio pair from the viewport renders
+    sh = Image.open(src_dir / "w08_shaded_render.png").convert("RGB")
+    wi = Image.open(src_dir / "w08_wire_render.png").convert("RGB")
+    w, h = sh.size
+    box = (int(w * 0.3), 0, int(w * 0.7), h)
+    sh, wi = sh.crop(box), wi.crop(box)
+    out = Image.new("RGB", (sh.width * 2, sh.height), "white")
+    out.paste(sh, (0, 0))
+    out.paste(wi, (sh.width, 0))
+    d = ImageDraw.Draw(out)
+    tag(d, (16, 16), "Shaded")
+    tag(d, (sh.width + 16, 16), f"Wireframe · {stats['final_tris']} triangles")
+    out.save(src_dir / "w08_portfolio.png")
+
+
 def main(week, src_dir):
     src_dir = Path(src_dir)
     if week == "week02":
         prep_week02(src_dir)
+    if week == "week08":
+        prep_week08(src_dir)
     for out_name, (src, crop, marks) in WEEKS[week].items():
         im = Image.open(src_dir / f"{src}.png").convert("RGB")
         if crop:

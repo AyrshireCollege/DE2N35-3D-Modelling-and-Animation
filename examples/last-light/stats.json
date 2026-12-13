@@ -1334,5 +1334,431 @@
       "loop_edges": 8,
       "new_faces": 4
     }
+  },
+  "week08": {
+    "_blender": "5.3.1",
+    "_built": "2026-12-13",
+    "a_pose": {
+      "hand_centre": [
+        0.617,
+        0.0,
+        0.6844
+      ],
+      "rotation_y": -35,
+      "shoulder": [
+        0.27,
+        0.0,
+        1.18
+      ]
+    },
+    "arm_check": {
+      "faces": 48,
+      "faces_on_x0": 0,
+      "loose_verts": 0,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "verts": 40
+    },
+    "arm_straight": {
+      "elbow_z": [
+        0.9
+      ],
+      "tris": 36
+    },
+    "boot_check": {
+      "faces": 28,
+      "faces_on_x0": 0,
+      "loose_verts": 0,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "verts": 32
+    },
+    "checkpoint_A": {
+      "bytes": 102159,
+      "file": "week08_partA.blend"
+    },
+    "checkpoint_B": {
+      "bytes": 103855,
+      "file": "week08_partB.blend"
+    },
+    "checkpoint_C": {
+      "bytes": 105514,
+      "file": "week08_partC.blend"
+    },
+    "checkpoint_D": {
+      "bytes": 107217,
+      "file": "week08_partD.blend"
+    },
+    "checkpoint_E": {
+      "bytes": 107725,
+      "file": "week08_partE.blend"
+    },
+    "coat_check": {
+      "faces": 40,
+      "faces_on_x0": 0,
+      "loose_verts": 0,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "verts": 34
+    },
+    "coat_cylinder": {
+      "first_vertex": [
+        0.0,
+        0.0,
+        -0.475
+      ],
+      "tris": 32
+    },
+    "coat_origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "coat_rings": {
+      "cuts_z": [
+        0.6167,
+        0.9333
+      ],
+      "half_width_after": {
+        "high": 0.2772,
+        "low": 0.297
+      },
+      "half_width_before": {
+        "high": 0.264,
+        "low": 0.297
+      }
+    },
+    "final_bounds": [
+      [
+        -0.683,
+        -0.33,
+        0.0
+      ],
+      [
+        0.683,
+        0.33,
+        1.37
+      ]
+    ],
+    "final_checks": {
+      "SK_keeper_arm": {
+        "faces": 48,
+        "faces_on_x0": 0,
+        "loose_verts": 0,
+        "ngons": 0,
+        "non_manifold_edges": 0,
+        "verts": 40
+      },
+      "SK_keeper_boot": {
+        "faces": 28,
+        "faces_on_x0": 0,
+        "loose_verts": 0,
+        "ngons": 0,
+        "non_manifold_edges": 0,
+        "verts": 32
+      },
+      "SK_keeper_coat": {
+        "faces": 40,
+        "faces_on_x0": 0,
+        "loose_verts": 0,
+        "ngons": 0,
+        "non_manifold_edges": 0,
+        "verts": 34
+      },
+      "SK_keeper_hand": {
+        "faces": 28,
+        "faces_on_x0": 0,
+        "loose_verts": 0,
+        "ngons": 0,
+        "non_manifold_edges": 0,
+        "verts": 32
+      },
+      "SK_keeper_head": {
+        "faces": 60,
+        "faces_on_x0": 0,
+        "loose_verts": 0,
+        "ngons": 0,
+        "non_manifold_edges": 0,
+        "verts": 62
+      }
+    },
+    "final_height_m": 1.37,
+    "final_objects": 5,
+    "final_pieces": {
+      "SK_keeper_arm": {
+        "origin": [
+          0.27,
+          0.0,
+          1.18
+        ],
+        "parent": "SK_keeper_coat",
+        "tris": 72
+      },
+      "SK_keeper_boot": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": "SK_keeper_coat",
+        "tris": 56
+      },
+      "SK_keeper_coat": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "tris": 64
+      },
+      "SK_keeper_hand": {
+        "origin": [
+          0.617,
+          0.0,
+          0.6844
+        ],
+        "parent": "SK_keeper_arm",
+        "tris": 56
+      },
+      "SK_keeper_head": {
+        "origin": [
+          0.0,
+          0.0,
+          1.21
+        ],
+        "parent": "SK_keeper_coat",
+        "tris": 120
+      }
+    },
+    "final_tris": 368,
+    "hand": {
+      "dims": [
+        0.07,
+        0.15,
+        0.13
+      ],
+      "tris": 28
+    },
+    "hand_check": {
+      "faces": 28,
+      "faces_on_x0": 0,
+      "loose_verts": 0,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "verts": 32
+    },
+    "head_box_tris": 20,
+    "head_check": {
+      "faces": 60,
+      "faces_on_x0": 0,
+      "loose_verts": 0,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "verts": 62
+    },
+    "head_half": {
+      "faces": 5,
+      "verts": 8
+    },
+    "head_round": {
+      "outer_scale_y": 0.7,
+      "outer_y": 0.119,
+      "tris_after": 108,
+      "upright_loops": [
+        0.06,
+        0.12
+      ]
+    },
+    "merge_removed": {
+      "SK_keeper_arm": 0,
+      "SK_keeper_boot": 0,
+      "SK_keeper_coat": 0,
+      "SK_keeper_hand": 0,
+      "SK_keeper_head": 0
+    },
+    "mirror_defaults": {
+      "axis": [
+        true,
+        false,
+        false
+      ],
+      "clipping": false,
+      "merge": true,
+      "merge_threshold": 0.001
+    },
+    "nose": {
+      "faces_added": 3,
+      "tip_y": -0.22
+    },
+    "partB_head": {
+      "bounds": [
+        [
+          -0.18,
+          -0.22,
+          1.05
+        ],
+        [
+          0.18,
+          0.17,
+          1.37
+        ]
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        1.21
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tris": 120
+    },
+    "partC_coat": {
+      "bounds": [
+        [
+          -0.33,
+          -0.33,
+          0.3
+        ],
+        [
+          0.33,
+          0.33,
+          1.25
+        ]
+      ],
+      "modifiers": [],
+      "origin": [
+        0.0,
+        0.0,
+        0.775
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tris": 64
+    },
+    "partD_arm": {
+      "bounds": [
+        [
+          -0.6465,
+          -0.078,
+          0.6825
+        ],
+        [
+          0.6465,
+          0.078,
+          1.2123
+        ]
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "origin": [
+        0.27,
+        0.0,
+        1.18
+      ],
+      "rotation_deg": [
+        0.0,
+        -35.0,
+        0.0
+      ],
+      "tris": 72
+    },
+    "partD_hand": {
+      "bounds": [
+        [
+          -0.683,
+          -0.095,
+          0.6111
+        ],
+        [
+          0.683,
+          0.055,
+          0.7577
+        ]
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "origin": [
+        0.617,
+        0.0,
+        0.6844
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "tris": 56
+    },
+    "partE_boot": {
+      "bounds": [
+        [
+          -0.175,
+          -0.2,
+          0.0
+        ],
+        [
+          0.175,
+          0.1,
+          0.4
+        ]
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tris": 56
+    },
+    "ref_images": {
+      "front_location": [
+        0.0,
+        0.6000000238418579,
+        0.8500000238418579
+      ],
+      "front_px": [
+        480,
+        972
+      ],
+      "opacity": 0.5,
+      "px_per_m": 540,
+      "side_location": [
+        -0.6000000238418579,
+        0.0,
+        0.8500000238418579
+      ],
+      "side_px": [
+        480,
+        972
+      ],
+      "size_m": 1.8,
+      "z_range": [
+        -0.05,
+        1.75
+      ]
+    },
+    "start_blockout": {
+      "objects": 7,
+      "tris": 196
+    }
   }
 }
