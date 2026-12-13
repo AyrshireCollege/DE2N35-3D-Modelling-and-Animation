@@ -1,0 +1,226 @@
+# DE2N 35 build ledger
+
+Status key: planned · built · reviewed · shipped.
+Foundations (build tooling, `Key` / `Tier` / `Checkpoint` components, Studio Bible, version strings) shipped on branch `content/foundations`. Phase 0 decisions: see `CLAUDE.md`.
+Weeks 1–12 are published but were written before the audit. None of them passes the rubric (see `AUDIT.md` §2), so their status is **built (pre-audit)** until each one goes through the Phase 1 loop.
+Triangle counts marked *(claimed)* come from existing screenshots and haven't been measured by a build script.
+
+---
+
+## Week 01: Studio onboarding  [status: built (pre-audit)]
+SQA:            O1 groundwork (idea, mood board); authentication (log entry 1)
+New skills:     interface areas; navigation (orbit, pan, zoom, numpad views); metric units / unit scale; add primitives with the Adjust Last Operation panel (F9); G/R/S with axis lock and typed values; N sidebar; Shift+D; F2 rename; Ctrl+P parent; M move to collection; save with a version number
+Reused skills:  —
+Last Light:     nothing → lantern blockout from primitives (`prop_lantern_blockout_v001.blend`, not in repo)
+Student project: nothing → 3 ideas, chosen idea, mood board, optional primitive blockout
+Deliverables:   lantern blockout, game idea, mood board, log entry 1
+Budgets/stats:  none measured
+Rubric:         1,2,3,1,2,2,1,2,2,1 = 17/30 (audit, pre-loop)
+Open issues:    SM_ naming; macOS keys; tiers; checkpoint; version string 5.2 LTS → 5.3
+
+## Week 02: The pitch  [status: built (pre-audit)]
+SQA:            O1 treatment (taught and practised); log entry 2
+New skills:     viewport shading (Flat, Custom colour and background); overlays toggle; H hide; Viewport Render to an image; silhouette and shape-language tests
+Reused skills:  primitives, typed transforms, N sidebar, collections (W1)
+Last Light:     lantern → three keeper silhouette blockouts (A round / B square / C triangle)
+Student project: idea → sketches, 3 silhouettes, treatment draft
+Deliverables:   treatment draft, silhouette test, log entry 2
+Budgets/stats:  —
+Rubric:         1,2,3,2,3,2,1,3,2,0 = 19/30 (audit)
+Open issues:    treatment template missing; no worked budget or Scope Calculator; menu path "Render Viewport Preview" needs fixing
+
+## Week 03: Shots and turnarounds  [status: built (pre-audit)]
+SQA:            O1 storyboard (≥ 8 frames), O1 reference drawings; log entry 3
+New skills:     cameras, focal length, Lock Camera to View; output resolution, fps and frame range; timeline markers; Bind Camera to Markers; Workbench F12 render and Save As; File › Append; shot sizes, camera moves, the 180° rule, pacing
+Reused skills:  primitives, typed dimensions (W1); keeper collection (W2)
+Last Light:     keeper silhouettes → greybox room, 10 cameras bound to markers, storyboard grid
+Student project: treatment → greybox of their location, 8+ frame storyboard, 3 A4 reference sheets
+Deliverables:   storyboard, 3 reference sheets, log entry 3
+Budgets/stats:  —
+Rubric:         2,2,3,2,3,1,1,3,2,0 = 19/30 (audit)
+Open issues:    tutorial too long for 75 min; no exemplar prop or environment reference sheets
+
+## Week 04: Greenlight  [status: built (pre-audit)]  GATE O1
+SQA:            O1 production plan; **O1 hand-in**; client sign-off; log entry 4
+New skills:     project folder structure; relative output paths (//); render engine switch; collection colour tags; Save Incremental; MoSCoW scoping
+Reused skills:  output settings, markers and cameras (W3); collections (W1)
+Last Light:     storyboard file → master scene `scene_lastlight_v001/v002.blend`
+Student project: paperwork → signed-off O1 pack and production file
+Deliverables:   production plan, master scene file, greenlight sign-off
+Budgets/stats:  —
+Rubric:         2,2,3,2,3,2,1,2,2,0 = 19/30 (audit)
+Open issues:    production-plan template missing; O1 gate page with SQA mapping missing
+
+## Week 05: Greybox  [status: built (pre-audit)]
+SQA:            O2 (make and modify models to scale); log entry 5
+New skills:     Edit Mode; vertex/edge/face select; loop select; X-ray; loop cut and slide; delete faces; Bridge Edge Loops; inset; extrude; bevel (Ctrl+B, segments)
+Reused skills:  typed dimensions, N sidebar (W1); cameras (W3); collections (W4)
+Last Light:     greybox room → kit wall with window and door, table, assembled greybox
+Student project: storyboard greybox → Edit Mode greybox to scale, checked through every camera; props blocked
+Deliverables:   wall piece, table, greybox scene, log entry 5
+Budgets/stats:  none measured
+Rubric:         1,2,3,2,2,2,1,3,2,0 = 18/30 (audit)
+Open issues:    checkpoint; macOS keys; tiers
+
+## Week 06: Hero prop  [status: built (pre-audit)]
+SQA:            O2; log entry 6
+New skills:     modifier stack; Bevel, Array (Object Offset with an empty), Solidify, Mirror modifiers; Shade Auto Smooth; Statistics overlay; triangle budgets
+Reused skills:  primitives (W1); Edit Mode moves (W5)
+Last Light:     lantern blockout → lantern v2 `prop_lantern_v002.blend`
+Student project: blocked prop → hero prop with 3+ modifiers
+Deliverables:   hero prop, triangle-count screenshot, log entry 6
+Budgets/stats:  lantern 1,840 tris *(claimed)*
+Rubric:         1,1,2,1,2,1,1,2,2,0 = 13/30 (audit)
+Open issues:    flame and candle never modelled; "stays in Blender" budget wording; no apply or export step; hidden step in Part A
+
+## Week 07: Environment kit  [status: built (pre-audit)]
+SQA:            O2; log entry 7
+New skills:     origin to 3D cursor; Cursor to Selected; increment snapping (Absolute Increment Snap); Array with relative offset; Array + empty for a spiral; individual insets; Alt+D linked duplicate; modular grid rules
+Reused skills:  loop cuts, inset, extrude (W5); Array, Bevel (W6)
+Last Light:     greybox → kit (planks, walls, stair), barrel, crate, assembled room
+Student project: greybox → 4+ kit pieces, 2 props (≤ 500 tris), rebuilt scene
+Deliverables:   kit, 2 props, assembled environment, log entry 7
+Budgets/stats:  none measured
+Rubric:         1,2,3,2,2,1,1,3,2,0 = 17/30 (audit)
+Open issues:    collection instances not taught; 6 parts in 90 min
+
+## Week 08: Character I  [status: built (pre-audit)]
+SQA:            O2 (to scale from reference drawings); log entry 8
+New skills:     reference image empties (opacity, unselectable); box modelling; Mirror with Clipping; Subdivision Surface (Ctrl+2); Subdivide; A-pose
+Reused skills:  loop cuts, extrude, scale (W5); Mirror modifier (W6)
+Last Light:     keeper silhouette → keeper blockout (body, legs, head, hat)
+Student project: turnaround → character blockout
+Deliverables:   character blockout, log entry 8
+Budgets/stats:  —
+Rubric:         1,2,3,1,2,2,1,2,2,0 = 16/30 (audit)
+Open issues:    live Subdivision conflicts with the low-poly budget (decision Q2)
+
+## Week 09: Character II  [status: built (pre-audit)]  FORMATIVE check-in
+SQA:            O2; formative check-in; log entry 9
+New skills:     edge flow rules; joint loops (3 per joint); loop slide (G G); mitten hands; simple face by extrude and inset; wireframe overlay; object colour display
+Reused skills:  loop cuts, inset, extrude (W5); Statistics (W6); Mirror and Subdivision (W8)
+Last Light:     keeper blockout → finished keeper with lantern
+Student project: blockout → finished character
+Deliverables:   character, wireframe, check-in notes, log entry 9
+Budgets/stats:  keeper 7,960 tris *(claimed, W12 screenshot)*
+Rubric:         1,2,3,1,2,2,1,3,2,0 = 17/30 (audit)
+Open issues:    no clean-up checklist; budget counted with subdivision
+
+## Week 10: UVs  [status: built (pre-audit)]
+SQA:            O2 (surfacing groundwork); log entry 10
+New skills:     UV Editing workspace; generated Color Grid checker; Image Texture node (first use); mark seam; Unwrap (Angle Based); Smart UV Project; texel density; Average Islands Scale; Pack Islands; multi-object editing
+Reused skills:  edge and loop select (W5); Mirror modifier display (W8)
+Last Light:     untextured props and keeper → all unwrapped
+Student project: models → all unwrapped, checker screenshots
+Deliverables:   unwrapped assets, checker screenshots, log entry 10
+Budgets/stats:  no texel density figure set
+Rubric:         1,2,3,2,2,1,1,3,2,0 = 17/30 (audit)
+Open issues:    texture approach not chosen (decision Q1)
+
+## Week 11: Surfacing  [status: built (pre-audit)]
+SQA:            O2 (surface appropriately); log entry 11
+New skills:     Shading workspace; Principled BSDF (Base Color, Metallic, Roughness, Normal); Link Materials (Ctrl+L); glass with Transmission and Blended render method; procedural wood nodes; Emission; Texture Paint; saving images; world colour; point and area lights; object shadow visibility; EEVEE F12
+Reused skills:  UVs (W10); cameras (W3)
+Last Light:     unwrapped assets → materials and first lit render
+Student project: unwrapped → surfaced assets, 1 painted texture, first render
+Deliverables:   materials, painted texture, render, log entry 11
+Budgets/stats:  —
+Rubric:         1,1,2,1,2,1,1,3,1,0 = 13/30 (audit)
+Open issues:    texture approach (Q1); procedural doesn't export; lighting belongs in W16; flame and candle undefined
+
+## Week 12: Asset review  [status: built (pre-audit)]  GATE O2
+SQA:            **O2 hand-in** (≥ 4 surfaced models, to scale); log entry 12
+New skills:     empties as pivots; parenting a camera; insert keyframe (I); frame range; Graph Editor; interpolation (Bézier vs Linear); render animation (Ctrl+F12); orthographic camera; wireframe capture
+Reused skills:  cameras (W3); lights (W11); Statistics (W6)
+Last Light:     surfaced assets → turntables, wireframes, ortho reference comparison
+Student project: surfaced assets → O2 review pack
+Deliverables:   turntable, wireframe, comparison and .blend per asset
+Budgets/stats:  keeper 7,960 tris *(claimed)*
+Rubric:         1,2,3,1,2,2,1,2,2,0 = 16/30 (audit)
+Open issues:    no export test; keyframes taught ahead of W13; O2 gate page missing
+
+## Week 13: Bring it to life  [status: planned]
+SQA:            O3 (move models)
+New skills:     (planned) keyframe workflow, timing and spacing, ease in/out, anticipation, overlap, Graph Editor polish
+Reused skills:  insert keyframe, Graph Editor, interpolation (W12 if kept)
+Last Light:     lantern turntable → lantern animation test
+Student project: hero prop animation test
+Open issues:    depends on the W12 decision (turntable rig supplied or not)
+
+## Week 14: Rigging  [status: planned]
+SQA:            O3 (move models)
+New skills:     (planned) armature, Rigify or a simple hand-built rig, weight painting, posing
+Open issues:    rig choice depends on the character topology decision (Q2)
+
+## Week 15: Layout and blocking  [status: planned]  FORMATIVE animatic
+SQA:            O3 (assemble per storyboard; move camera)
+New skills:     (planned) Link / Append assets into the master scene, camera animation, NLA, blocked animatic
+
+## Week 16: Polish and light  [status: planned]
+SQA:            O3 (pace and timing)
+New skills:     (planned) arcs, holds, spacing polish, three-point and world lighting, EEVEE settings, AgX
+
+## Week 17: Delivery  [status: planned]  GATE O3
+SQA:            **O3 hand-in** (30 s, appropriate format)
+New skills:     (planned) PNG sequence render, encoding to H.264 MP4, title card, file checks
+
+## Week 18: Premiere  [status: planned]  REMEDIATION
+SQA:            remediation for anyone not yet competent
+New skills:     (planned) showreel breakdown (turntables, wireframes, shot reel)
+
+---
+
+## Skills index
+
+| Skill | Introduced | Reused in |
+|---|---|---|
+| Interface, navigation, numpad views | 1 | all |
+| Metric units / unit scale | 1 | 4 |
+| Add primitive + Adjust Last Operation (F9) | 1 | 2, 3, 5, 6, 7 |
+| G/R/S, axis lock, typed values | 1 | all |
+| N sidebar dimensions | 1 | 2, 3, 5, 7 |
+| Duplicate (Shift+D) | 1 | 3, 5 |
+| Rename (F2), naming | 1 | all |
+| Parent (Ctrl+P) | 1 | 12 |
+| Collections (M) | 1 | 2, 4, 5 |
+| Versioned save | 1 | all |
+| Viewport shading options / overlays | 2 | 9, 10, 12 |
+| Hide (H) | 2 | — |
+| Viewport Render to image | 2 | 12 |
+| Shape language / silhouette | 2 | 8 |
+| Camera, focal length, Lock Camera to View | 3 | 4, 5, 11, 12 |
+| Output resolution / fps / frame range | 3 | 4, 12 |
+| Timeline markers + Bind Camera to Markers | 3 | 4 |
+| F12 render + Save As | 3 | 11, 12 |
+| File › Append | 3 | (15) |
+| Project folders, relative paths | 4 | 11, 12 |
+| Save Incremental | 4 | all after |
+| Edit Mode, select modes, loop select, X-ray | 5 | 6–10 |
+| Loop cut and slide | 5 | 7, 8, 9 |
+| Delete faces, Bridge Edge Loops | 5 | — |
+| Inset, extrude | 5 | 7, 8, 9 |
+| Bevel tool | 5 | — |
+| Modifier stack | 6 | 7, 8, 9 |
+| Bevel / Array / Solidify / Mirror modifiers | 6 | 7, 8 |
+| Shade Auto Smooth | 6 | — |
+| Statistics overlay, triangle budgets | 6 | 7, 9, 12 |
+| Origin to cursor, cursor to selected | 7 | — |
+| Increment snapping | 7 | — |
+| Linked duplicate (Alt+D) | 7 | — |
+| Reference image empties | 8 | 12 |
+| Mirror with Clipping, box modelling | 8 | 9 |
+| Subdivision Surface | 8 | 9 |
+| Edge flow / joint loops | 9 | (14) |
+| Wireframe overlay | 9 | 12 |
+| Seams, Unwrap, Smart UV Project | 10 | — |
+| Texel density, Average Islands Scale, Pack | 10 | — |
+| Image Texture node, checker | 10 | 11 |
+| Principled BSDF, Link Materials | 11 | — |
+| Procedural node texture | 11 | — |
+| Emission | 11 | — |
+| Texture Paint, save image | 11 | — |
+| Lights (point, area), world colour | 11 | 12 |
+| Insert keyframe, Graph Editor, interpolation | 12 | (13) |
+| Render animation (Ctrl+F12) | 12 | (17) |
+| Orthographic camera | 12 | — |
+| **Not yet taught anywhere** (documented in the Studio Bible, still to be taught in a week): apply transforms, Merge by Distance / Recalculate Normals / Non-Manifold, FBX/glTF export, collection instances, sharp edges / Weighted Normal, palette atlas | — | — |

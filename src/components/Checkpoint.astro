@@ -1,0 +1,58 @@
+---
+// Catch-up download at the end of a tutorial part:
+// <Checkpoint week={5} part="B" state="The wall piece with its window." />
+//
+// The file must exist in public/checkpoints/ (the build scripts put it there).
+// If it doesn't, the site build fails, so a page can never link to a file
+// that wasn't really built.
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+	week: number;
+	part: string;
+	state: string;
+}
+const { week, part, state } = Astro.props;
+const file = `week${String(week).padStart(2, '0')}_part${part}.blend`;
+const onDisk = join(process.cwd(), 'public', 'checkpoints', file);
+let bytes: number;
+try {
+	bytes = statSync(onDisk).size;
+} catch {
+	throw new Error(`Checkpoint ${file} is missing from public/checkpoints/. Run the week's build script.`);
+}
+const size = bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.ceil(bytes / 1024)} KB`;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+
+<aside class="checkpoint not-content" aria-label={`Checkpoint: end of Part ${part}`}>
+	<p class="cp-title">Checkpoint · end of Part {part}</p>
+	<p class="cp-state">{state}</p>
+	<p class="cp-link">
+		<a href={`${base}checkpoints/${file}`} download>Download {file}</a> ({size}, Blender 5.3)
+	</p>
+	<p class="cp-help">Fallen behind? Open this file, save it into your own folder with your next version number, and carry on from the next part.</p>
+</aside>
+
+<style>
+	.checkpoint {
+		border: 2px dashed var(--ac-teal);
+		border-radius: 0.75rem;
+		padding: 0.9rem 1.2rem;
+		margin: 1.5rem 0;
+	}
+	.checkpoint p {
+		margin: 0.2rem 0;
+	}
+	.cp-title {
+		font-weight: 800;
+		font-size: var(--sl-text-sm);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+	}
+	.cp-help {
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+</style>

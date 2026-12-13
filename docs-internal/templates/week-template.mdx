@@ -1,0 +1,82 @@
+---
+title: 'Week N: <Title>'
+description: <One sentence: what students build and why it matters.>
+sidebar:
+  label: 'Week N · <Title>'
+  order: N
+---
+
+{/* House template for every week page. Copy it to src/content/docs/phase-X/week-NN.mdx.
+    Every number, menu path and screenshot must come from tools/blender/build_weekNN.py
+    and examples/last-light/stats.json. Check shortcuts with tools/blender/keymap_lookup.py. */}
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import WeekHeader from '../../../components/WeekHeader.astro';
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Tier from '../../../components/Tier.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+
+<WeekHeader
+	week={N}
+	phase="Phase X · <Name>"
+	aim="<Intro: what students can do by the end, in one sentence.>"
+	outputs={['<Last Light result>', '<Your project result>', 'Production log entry N']}
+/>
+
+## Today
+
+{/* Must add up to exactly 240 min: about 40% tutorial, 45% challenge, 15% show-and-tell and log. */}
+
+| Time | Min | What we’re doing |
+| --- | --- | --- |
+| 0:00 | | |
+
+## Key ideas
+
+{/* Short. The industry reason behind this week’s technique. One diagram. */}
+
+## Tutorial: <Last Light task>
+
+<span class="label label-tut">Tutorial · about N minutes</span>
+
+### Part A: <Name> (N min)
+
+<Steps>
+
+1. <Exact menu path> (<Key k="Ctrl+X" />). **You should see:** <expected result>.
+
+</Steps>
+
+<Checkpoint week={N} part="A" state="<What the file contains at this point.>" />
+
+{/* Parts B–E follow the same pattern. */}
+
+## Challenge: your project
+
+<span class="label label-chal">Challenge · assessed project</span>
+
+<Brief: what to do to your own project, pointing back to tutorial parts instead of repeating them.>
+
+### <Tier level="core" />
+
+- [ ] <Observable check>
+
+### <Tier level="studio" />
+
+- [ ] <Observable check, linked to the Studio Bible>
+
+### <Tier level="stretch" />
+
+- [ ] <Observable check>
+
+## Common problems
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+
+## Before you go
+
+- [ ] Production log entry N: dated screenshot plus two lines (what you did, what’s next)
+- [ ] File saved with Save Incremental
+- [ ] This week (about N hours): <independent study>

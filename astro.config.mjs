@@ -63,6 +63,7 @@ export default defineConfig({
 				{
 					label: 'Toolkit',
 					items: [
+						{ slug: 'toolkit/studio-bible' },
 						{ slug: 'toolkit/blender-keys' },
 						{ slug: 'toolkit/files-and-folders' },
 						{ slug: 'toolkit/last-light' },

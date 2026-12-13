@@ -1,0 +1,51 @@
+---
+// A Blender shortcut for Windows and macOS: <Key k="Ctrl+Alt+S" />
+//
+// The macOS form follows Blender 5.3's own rule
+// (scripts/modules/bl_keymap_utils/platform_helpers.py): every Ctrl shortcut
+// gains a Cmd twin, except Ctrl + H, M, Space, W, `, . or Tab on their own,
+// and Ctrl+Alt+Q. Alt is labelled Option. Pass `mac` to override.
+interface Props {
+	k: string;
+	mac?: string;
+}
+const { k, mac } = Astro.props;
+
+const parts = k.split('+').map((p) => p.trim());
+const mods = new Set(parts.slice(0, -1));
+const key = parts[parts.length - 1];
+const ctrlOnlyExceptions = new Set(['H', 'M', 'Space', 'W', '`', '.', 'Tab']);
+const keepCtrl =
+	(mods.has('Ctrl') && mods.size === 1 && ctrlOnlyExceptions.has(key)) ||
+	(mods.has('Ctrl') && mods.has('Alt') && mods.size === 2 && key === 'Q');
+
+const macParts = mac
+	? mac.split('+').map((p) => p.trim())
+	: parts.map((p, i) => {
+			if (i === parts.length - 1) return p;
+			if (p === 'Ctrl' && !keepCtrl) return 'Cmd';
+			if (p === 'Alt') return 'Option';
+			return p;
+		});
+const same = macParts.join('+') === parts.join('+');
+---
+
+<span class="key"
+	>{parts.map((p, i) => (<>{i > 0 && '+'}<kbd>{p}</kbd></>))}{
+		!same && (
+			<span class="key-mac">
+				{' '}(macOS: {macParts.map((p, i) => (<>{i > 0 && '+'}<kbd>{p}</kbd></>))})
+			</span>
+		)
+	}</span
+>
+
+<style>
+	.key {
+		white-space: nowrap;
+	}
+	.key-mac {
+		font-size: 0.9em;
+		color: var(--sl-color-gray-2);
+	}
+</style>
