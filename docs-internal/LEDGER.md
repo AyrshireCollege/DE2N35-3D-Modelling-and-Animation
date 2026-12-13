@@ -27,7 +27,7 @@ Student project: idea + mood board → treatment draft, Scope Calculator verdict
 Deliverables:   treatment draft, Scope Calculator, silhouettes, log entry 2
 Budgets/stats:  keepers 1.6 m tall (measured); tris without lantern: A 6,720 (7 default UV spheres), B 84, C 310; lantern 604. Last Light scope 37.5 h of 38.0 h (13 weeks × 3.25 h × 90%); budget £810.00 + £0.00 + £81.00 = £891.00 (formulas evaluated with the Python `formulas` engine; LibreOffice/Excel not available on this machine)
 Rubric:         3,3,3,3,3,2,3,3,2,2 = 27/30, pass 1
-Open issues:    Day rate £150 is a teaching figure: lecturer to confirm. Week 3 page still has a 10-camera greybox; the treatment now says 8 shots, so rework W3 to match. Viewport Render saves a grey (World) background, taught as-is. No screenshot of the Append file browser or the Shading popover (popups can't be window-captured); the viewport header is annotated instead. Workbook not yet opened in Excel itself
+Open issues:    Week 3 page still has a 10-camera greybox; the treatment now says 8 shots, so rework W3 to match. Viewport Render saves a grey (World) background, taught as-is. No screenshot of the Append file browser or the Shading popover (popups can't be window-captured); the viewport header is annotated instead. Workbook not yet opened in Excel itself
 
 ## Week 03: Shots and turnarounds  [status: built (pre-audit)]
 SQA:            O1 storyboard (≥ 8 frames), O1 reference drawings; log entry 3

@@ -53,7 +53,7 @@ Reused (from W1, on purpose): Add primitives; typed Location / Rotation / Dimens
 - Typing Dimensions on a rotated cone: the sidebar's Dimensions follow the object's own axes, so C's arm keeps its length when rotated. Confirmed by the build (heights all 1.6 m).
 - Students may add parts into the wrong collection: tip to click the collection first so new objects land in it.
 - Laptops and Macs without a numpad: Local View is also bound to the main-keyboard `/` (checked in the keymap), and Emulate Numpad (W1) covers Numpad 1 and 3.
-- Day rate of £150 is a teaching figure. Lecturer to confirm or change (one cell in the workbook and one line on the page).
+- Day rate of £150: a teaching figure, confirmed by the lecturer on 2026-12-13.
 
 ## Review (Phase 1, step 4), pass 1
 

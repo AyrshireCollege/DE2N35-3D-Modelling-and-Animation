@@ -51,6 +51,7 @@ When a choice trades craft quality for speed of writing, choose craft. Every wee
 | Lecturer notes | `docs-internal/lecturer/weekNN.md`. **Not published.** |
 | Export checks | **Unity 6 is the class standard.** Unreal Engine 5 is a Stretch task. |
 | Blender version | **5.3** everywhere (lab and home). Drop all "5.2 LTS" wording. |
+| Class day rate (budgets) | **£150 a day**, a teaching figure used in the Scope Calculator and every treatment budget (confirmed 2026-12-13). |
 
 ### Verified Blender 5.3 facts (from the installed 5.3.1 keymap source)
 

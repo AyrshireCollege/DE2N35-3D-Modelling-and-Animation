@@ -21,7 +21,7 @@
 - Open `week02_partA/B/C.blend` in another window for catch-up.
 - Have `templates/DE2N35_Scope_Calculator.xlsx` and `templates/LastLight_Treatment_v002.docx` open on the lecturer PC.
 - Check the lab has Excel or browser access to Google Sheets (the workbook uses only INDEX, MATCH, IF, ROUND, SUM and TEXT, so either works). The formulas were checked with a Python formula engine, not in Excel itself: open it once in the lab before the session.
-- **Decide the class day rate.** The page and workbook use £150 as a teaching figure. If you want a different rate, change cell B37 on both calculator sheets (and the generator, `tools/templates/make_scope_calculator.py`) and the two lines on the Week 2 page.
+- **Class day rate: £150** (confirmed by the lecturer, 2026-12-13). If it ever changes, change cell B37 on both calculator sheets (and the generator, `tools/templates/make_scope_calculator.py`) and the two lines on the Week 2 page.
 
 ## Demo tips
 
