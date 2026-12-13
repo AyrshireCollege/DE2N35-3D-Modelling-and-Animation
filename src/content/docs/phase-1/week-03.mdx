@@ -1,181 +1,367 @@
 ---
 title: 'Week 3: Shots and turnarounds'
-description: Plan your 30 seconds shot by shot with a 3D storyboard, and draw the sheets your models will be built from.
+description: Plan your 30 seconds shot by shot with a 3D storyboard, and make the reference sheets your models will be built from.
 sidebar:
   label: 'Week 3 · Shots and turnarounds'
   order: 3
 ---
 
-import { Aside, Steps, Card, CardGrid } from '@astrojs/starlight/components';
+import { Aside, Steps, Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
 import WeekHeader from '../../../components/WeekHeader.astro';
 import Figure from '../../../components/Figure.astro';
-import greybox from '../../../assets/screens/h3_greybox.jpg';
-import camview from '../../../assets/screens/h3_camera_view.jpg';
-import markers from '../../../assets/screens/h3_markers.jpg';
-import grid from '../../../assets/screens/storyboard_grid.jpg';
-import b01 from '../../../assets/screens/board_01.jpg';
-import b02 from '../../../assets/screens/board_02.jpg';
-import b06 from '../../../assets/screens/board_06.jpg';
-import b07 from '../../../assets/screens/board_07.jpg';
-import b08 from '../../../assets/screens/board_08.jpg';
-import { Image } from 'astro:assets';
+import Key from '../../../components/Key.astro';
+import Tier from '../../../components/Tier.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Download from '../../../components/Download.astro';
+import xws from '../../../assets/screens/w03_size_xws.png';
+import wide from '../../../assets/screens/w03_size_wide.png';
+import medium from '../../../assets/screens/w03_size_medium.png';
+import closeup from '../../../assets/screens/w03_size_closeup.png';
+import xcu from '../../../assets/screens/w03_size_xcu.png';
+import rule180 from '../../../assets/screens/w03_180_rule.png';
+import board from '../../../assets/screens/w03_storyboard.png';
+import refKeeper from '../../../assets/screens/w03_ref_keeper.png';
+import refLantern from '../../../assets/screens/w03_ref_lantern.png';
+import refRoom from '../../../assets/screens/w03_ref_room.png';
+import orthoCam from '../../../assets/screens/w03_ortho_camera.png';
+import shotCam from '../../../assets/screens/w03_shot_camera.png';
+import output from '../../../assets/screens/w03_output.png';
 
 <WeekHeader
 	week={3}
 	phase="Phase 1 · Pre-production"
-	aim="Plan your teaser shot by shot, and produce the reference drawings your models will be built from."
-	outputs={['Storyboard (8+ frames)', '3 A4 reference sheets', 'Production log entry 3']}
+	aim="Plan your teaser shot by shot with a 3D storyboard a client can read, and make the scaled reference sheets your models will be built from."
+	outputs={['Storyboard (8+ frames)', '3 A4 reference sheets', 'Greybox location with cameras', 'Production log entry 3']}
 />
+
+## You’ll leave with
+
+- A **storyboard** of at least 8 key frames for your 30 seconds, captioned to client-presentation standard. This is Outcome 1 evidence.
+- **Three A4 reference sheets** (your hero, your hero prop and your location), drawn to scale with real sizes written on. This is Outcome 1 evidence too, and in Week 8 you’ll model straight over them.
+- A **greybox** of your location with one camera per shot, cutting on time.
 
 ## Today
 
-| Time | What we’re doing |
-| --- | --- |
-| 0:00 | Warm-up: speed-model a potion bottle (about 20 cm) |
-| 0:15 | Treatment peer review |
-| 0:30 | Shots, camera moves and pacing |
-| 0:50 | Turnarounds and reference sheets |
-| 1:05 | **Tutorial:** the Last Light 3D storyboard |
-| 2:20 | Break |
-| 2:30 | **Challenge:** your storyboard and reference sheets |
-| 3:35 | Show-and-tell: storyboards against the clock |
-| 3:50 | Production log, entry 3 |
+| Time | Min | What we’re doing |
+| --- | --- | --- |
+| 0:00 | 10 | Warm-up: speed-model a potion bottle about 20 cm tall, from primitives |
+| 0:10 | 15 | Treatment peer review: swap drafts, check all seven headings |
+| 0:25 | 20 | Key ideas: shot sizes, lenses, moves, the 180° rule, pacing, reference sheets |
+| 0:45 | 80 | **Tutorial:** the Last Light turnaround and 3D storyboard (Parts A–E) |
+| 2:05 | 10 | Break |
+| 2:15 | 80 | **Challenge:** your storyboard and reference sheets |
+| 3:35 | 15 | Show-and-tell: storyboards against the clock |
+| 3:50 | 10 | Production log, entry 3 |
 
-## Camera language
+## Key ideas
 
 ### Five shot sizes
 
+The **shot size** is how much of the subject fills the frame. Each size does a job, so pick it on purpose. All five frames below come from the Last Light greybox you’ll build today.
+
 <div class="shot-sizes not-content">
-	<figure><Image src={b08} alt="Extreme wide shot of the whole room" width={480} /><figcaption><b>Extreme wide</b> · where are we?</figcaption></figure>
-	<figure><Image src={b01} alt="Wide shot of the room with the keeper" width={480} /><figcaption><b>Wide</b> · the character in their space</figcaption></figure>
-	<figure><Image src={b02} alt="Medium shot of the keeper" width={480} /><figcaption><b>Medium</b> · action and body language</figcaption></figure>
-	<figure><Image src={b06} alt="Close-up of the lantern" width={480} /><figcaption><b>Close-up</b> · emotion and detail</figcaption></figure>
-	<figure><Image src={b07} alt="Extreme close-up of the lantern" width={480} /><figcaption><b>Extreme close-up</b> · tension</figcaption></figure>
+	<figure><Image src={xws} alt="Extreme wide shot: the whole lighthouse room from high outside, small table, keeper and stair" width={480} /><figcaption><b>Extreme wide</b> · where are we?</figcaption></figure>
+	<figure><Image src={wide} alt="Wide shot: the room from a corner, keeper beside the table and the stair column" width={480} /><figcaption><b>Wide</b> · the character in their space</figcaption></figure>
+	<figure><Image src={medium} alt="Medium shot from above: the keeper stands inside the doorway next to the table" width={480} /><figcaption><b>Medium</b> · action and body language</figcaption></figure>
+	<figure><Image src={closeup} alt="Close-up: the lantern fills most of the frame" width={480} /><figcaption><b>Close-up</b> · emotion and detail</figcaption></figure>
+	<figure><Image src={xcu} alt="Extreme close-up: only the lantern’s glass and bars fill the frame" width={480} /><figcaption><b>Extreme close-up</b> · tension</figcaption></figure>
 </div>
+
+### Lenses: real focal lengths
+
+A camera’s **focal length** (in millimetres) sets how much it sees. Blender’s cameras use real lens numbers, so a shot planned here works like a shot planned on a film set.
+
+| Lens | Feels like | Use it for |
+| --- | --- | --- |
+| 24 mm | Wide, deep, a bit dramatic | Establishing shots, reveals, low angles |
+| 35 mm | Natural, slightly wide | Following a character round a space |
+| 50 mm | Close to the human eye | Medium shots, plain storytelling |
+| 85 mm | Tight and flat; the background softens away | Close-ups of faces and hero props |
+
+Long lenses flatten depth and short lenses stretch it, so a close-up at 85 mm flatters the subject and one at 24 mm warps it. Choose the lens first, then move the camera to frame the shot.
 
 ### Four camera moves
 
 <CardGrid>
-	<Card title="Pan">The camera turns left or right on the spot.</Card>
-	<Card title="Tilt">The camera turns up or down. Great for revealing height.</Card>
-	<Card title="Dolly">The camera moves forward or back. Push in for drama, pull out to reveal.</Card>
+	<Card title="Pan">The camera turns left or right on the spot. It follows action across a room.</Card>
+	<Card title="Tilt">The camera turns up or down. Great for revealing height, like Last Light’s stair in shot 8.</Card>
+	<Card title="Dolly">The camera moves forward or back. Push in for tension (shot 1), pull back to reveal (shot 7).</Card>
 	<Card title="Orbit">The camera circles the subject to show off a hero or hero prop.</Card>
 </CardGrid>
 
-<Aside title="The 180-degree rule">Draw an imaginary line through the two things that matter in a scene, and keep every camera on one side of it. Cross it and characters seem to swap places on screen.</Aside>
+Every move needs a **reason**: something to discover, something to reveal, a feeling to build. A camera that drifts for no reason makes the viewer feel lost, not excited.
+
+### The 180° rule
+
+Draw an imaginary line through the two things that matter in a scene, and keep every camera on **one side** of it. Cross the line and the characters seem to swap sides of the screen between cuts, and the viewer loses track of where everyone is.
+
+<Figure src={rule180} alt="Plan view of the Last Light room. A dashed orange line runs through the keeper and the lantern on the table. Blue dots for shots 5, 6 and 7 all sit below the line. A red cross above the line is labelled: Not here, crossing the line flips the keeper" caption="Shots 5, 6 and 7 all stay on one side of the keeper–lantern line, so the keeper always faces the same way on screen." />
 
 ### Pacing
 
-30 seconds is about 10–12 shots, averaging around 3 seconds each. Short shots build tension; one long shot makes a good payoff.
+Thirty seconds is short: 8 to 12 shots, so about 2.5 to 4 seconds each. Last Light uses **8 shots** (the number in its treatment), averaging 3.75 seconds:
 
-## Tutorial: a 3D storyboard for Last Light
+- **Short shots (2–3 s)** build tension. Shot 2 is only 2 seconds.
+- **One long shot** is the payoff. Shot 7, where the lantern lights, runs 7 seconds.
+- **Hold the title** long enough to read it twice: 5 seconds.
 
-<span class="label label-tut">Tutorial · about 75 minutes</span>
+A shot shorter than about 1.5 seconds is hard to read unless it’s part of a fast montage.
 
-### Part A: Greybox the room
+### Reference sheets: draw it before you build it
 
-<Steps>
+A **reference sheet** shows a model from the front, side (and for props, top) at **the same scale**, with real sizes written on. It’s what you model over, and it’s how a client or a team-mate checks the design before anyone spends hours building it.
 
-1. Start a new **General** file, delete the cube and press <kbd>Shift</kbd>+<kbd>C</kbd>.
+- **Orthographic** views have no perspective: a 1 m box looks 1 m tall wherever it sits. That’s what makes the sheet measurable.
+- **Guide lines** run across every view at key heights (chin, shoulders, coat hem), so front and side agree.
+- **A stated scale** (Last Light uses 540 pixels per metre) means the image loads into Blender at the right size in Week 8.
 
-2. **Floor:** Mesh › Plane, Size `4m`. Rename it `ENV_floor`.
+<Aside title="Where else you’ll use this">
+Even if you never animate again, these skills carry over. Storyboards plan adverts, cutscenes, app screens and YouTube videos. Orthographic sheets with dimensions are how product designers, architects, engineers and 3D-print makers communicate. The 180° rule applies to any video you’ll ever film.
+</Aside>
 
-3. **Back wall:** a cube with Dimensions `4m`, `0.2m`, `3m` at Y `2.1m`, Z `1.5m`. Rename it `ENV_wall_back`.
+## Tutorial: the Last Light turnaround and 3D storyboard
 
-4. **Left wall:** duplicate the back wall (<kbd>Shift</kbd>+<kbd>D</kbd>, right-click), Rotation Z `90`, Location X `-2.1m`, Y `0`. Rename it `ENV_wall_left`.
+<span class="label label-tut">Tutorial · about 80 minutes</span>
 
-5. **Landmark and table:** a cylinder (Radius `0.6m`, Depth `3m`) at X `1.3m`, Y `1.3m`, Z `1.5m` for the stair; a cube of `1m` × `0.6m` × `0.75m` at Z `0.375m` for the table.
+Start from your Week 2 keeper file, or download the catch-up file at the end of Week 2, Part C.
 
-6. **Bring in earlier work:** File › Append your lantern and your winning keeper collection. Put the lantern on the table and stand the keeper at the open side.
+### Part A: Build the winning keeper (10 min)
 
-</Steps>
-
-<Figure src={greybox} alt="Greybox room with floor, two walls, stair cylinder, table, lantern, keeper and cameras" caption="The finished greybox with all ten cameras placed." />
-
-### Part B: One camera per shot
-
-<Steps>
-
-1. In the **Output** tab, set Resolution `1920 × 1080`, Frame Rate `24` and Frame End `720`.
-
-2. Add a camera, rename it `CAM_01`, and press <kbd>Ctrl</kbd>+<kbd>Numpad 0</kbd> to look through it.
-
-3. In the <kbd>N</kbd> sidebar’s **View** tab, tick **Camera to View**, frame the shot, then untick it.
-
-4. Choose a lens in the Camera tab: `24mm` wide, `50mm` medium, `85mm` close-up.
-
-5. Repeat for every shot in the shot list below.
-
-</Steps>
-
-<Figure src={camview} alt="Looking through a camera at the lantern on the table, with Camera to View ticked" caption="Camera to View ticked in the View tab, framing shot 4." />
-
-| Shot | Starts at frame | Length | Shot type | Action |
-| --- | --- | --- | --- | --- |
-| 1 | 1 | 3 s | Wide | Dark, dusty room; the door creaks open |
-| 2 | 73 | 3 s | Medium | The keeper steps inside |
-| 3 | 145 | 2 s | Close-up | The keeper looks around |
-| 4 | 193 | 3 s | Medium | The lantern on the table, covered in dust |
-| 5 | 265 | 3 s | Medium | The keeper walks to the table |
-| 6 | 337 | 2 s | Close-up | A hand reaches for the lantern |
-| 7 | 385 | 2 s | Extreme close-up | The lantern flickers alight |
-| 8 | 433 | 5 s | Wide, dolly out | Warm light reveals the whole room |
-| 9 | 553 | 3 s | Low angle | The keeper lifts the lantern high |
-| 10 | 625 | 4 s | Title card | LAST LIGHT |
-
-### Part C: Bind cameras to the timeline
+Last week’s vote picked keeper B’s head and hat with C’s flared coat. Now you build that combination.
 
 <Steps>
 
-1. Set the current frame to `1`, hover over the Timeline and press <kbd>M</kbd> to add a marker.
+1. **Open and save as.** Open your `char_keeper_shapes` file and save it straight away as `LastLight/03_Blender/char_keeper_blockout_v001.blend` (**File › Save As**, <Key k="Shift+Ctrl+S" />).
 
-2. Select `CAM_01`, select the marker, and choose **Marker › Bind Camera to Markers** (<kbd>Ctrl</kbd>+<kbd>B</kbd>).
+2. **Remove the losers.** In the Outliner, right-click `CHAR_A_round` › **Delete Hierarchy**. Do the same for `CHAR_C_triangle`. Rename `CHAR_B_square` to `CHAR_keeper` (double-click the name).
 
-3. Repeat for each shot’s start frame and camera.
+3. **Clear out keeper B’s extras.** Inside `CHAR_keeper`, right-click keeper B’s lantern copy (`SM_lantern_base.002` or similar) › **Delete Hierarchy**: in the story the keeper *finds* the lantern. Then click `B_body` and press <Key k="X" /> › **Delete**: the new coat replaces it.
 
-4. Press <kbd>Numpad 0</kbd>, then <kbd>Space</kbd>. The view cuts from camera to camera on time: a rough animatic.
+4. **Add the coat.** Click `CHAR_keeper` in the Outliner so new things land there, and press <Key k="Shift+C" /> to put the 3D cursor back at the centre. Add a cone (<Key k="Shift+A" /> › **Mesh › Cone**). In the **Adjust Last Operation** panel (bottom left) set Radius 1 `0.33 m`, Radius 2 `0.2 m`, Depth `0.95 m` and Location Z `0.775 m`. Rename it `keeper_coat` (<Key k="F2" />).
+
+5. **Refit the parts.** Type these into the <Key k="N" /> sidebar, then rename each part from `B_…` to `keeper_…` (`keeper_head`, `keeper_hat_brim`, `keeper_hat_top`, `keeper_legs`, `keeper_arm_L`, `keeper_arm_R`). Blockout parts keep plain working names; the finished models get the Studio Bible’s `SM_` and `SK_` prefixes when you build them properly from Week 5.
+
+   | Part | Location (m) | Rotation | Dimensions (m) |
+   | --- | --- | --- | --- |
+   | `B_legs` | 0, 0, 0.20 | 0, 0, 0 | 0.36, 0.26, 0.40 |
+   | `B_arm_L` | 0.29, 0, 0.84 | 0, 8, 0 | 0.16, 0.16, 0.55 |
+   | `B_arm_R` | −0.29, 0, 0.84 | 0, −8, 0 | 0.16, 0.16, 0.55 |
+
+6. **Origin on the floor.** Select `keeper_coat` only. Choose **Object › Set Origin › Origin to 3D Cursor**. Its orange dot drops to the floor between the feet: the Studio Bible’s pivot for a character.
+
+7. **Parent everything to the coat.** In the Outliner click `keeper_head`, then <Key k="Ctrl+click" mac="Cmd+click" /> the other five parts, and <Key k="Ctrl+click" mac="Cmd+click" /> `keeper_coat` **last** so it’s the active object (the brightest outline in the viewport). Press <Key k="Ctrl+P" /> › **Object**. **You should see:** moving the coat moves the whole keeper, just like the lantern’s base in Week 1.
+
+8. **Check and save.** The keeper is **1.6 m** tall, about 0.82 m wide across the arms and **196 triangles**. Save (<Key k="Ctrl+S" />).
 
 </Steps>
 
-<Figure src={markers} alt="The Timeline with ten markers, each showing a camera icon and camera name" caption="Bound markers show a camera icon and the camera’s name." />
+<Checkpoint week={3} part="A" state="The combined keeper: B's head, hat, arms and legs on a flared coat, 1.6 m tall, origin on the floor, all parts parented to keeper_coat." />
 
-### Part D: Render the storyboard frames
+### Part B: The turnaround (15 min)
+
+A **turnaround** is a front view and a side view at the same scale. You’ll render them from **orthographic** cameras, which have no perspective, so you can measure straight off the picture.
 
 <Steps>
 
-1. In the **Render** tab, set the engine to **Workbench**: it renders almost instantly.
+1. **Front camera.** Add a camera (<Key k="Shift+A" /> › **Camera**). Rename it `CAM_turn_front`. In the <Key k="N" /> sidebar type Location `0`, `-5`, `0.8` and Rotation `90`, `0`, `0`.
 
-2. Go to each shot’s start frame, press <kbd>F12</kbd>, then **Image › Save As** `LL_shot01_v001.png` and so on.
+2. **Make it orthographic.** In the Properties editor, open the green camera tab (**Object Data**). Set **Type** to **Orthographic** and **Orthographic Scale** to `2`. The scale is how many metres the camera sees across, so 2 m fits a 1.6 m keeper with room to spare.
 
-3. Lay the frames out as panels. Under each, write the shot number, timing, shot type and one line of action. Draw arrows for anything that moves.
+3. **Side camera.** Duplicate it (<Key k="Shift+D" />, then right-click to drop it in place) and rename it `CAM_turn_side`. Type Location `5`, `0`, `0.8` and Rotation `90`, `0`, `90`.
+
+4. **Render settings for sheets.** In **Output** properties, set Resolution X and Y to `1080`. In **Render** properties, set **Render Engine** to **Workbench** (it renders almost instantly), and under **Film** tick **Transparent** so the background drops out.
+
+5. **Render each view.** Select `CAM_turn_front` and press <Key k="Ctrl+Numpad 0" /> to make it the active camera and look through it. Press <Key k="F12" />, then in the render window choose **Image › Save As** (<Key k="Shift+Alt+S" />): `keeper_turn_front_v001.png`. Repeat with `CAM_turn_side`.
 
 </Steps>
 
-<Figure src={grid} alt="Ten greybox storyboard frames from the Last Light cameras, each labelled with shot number, length and shot type" caption="The Last Light storyboard frames, straight from Blender." />
+<Figure src={orthoCam} alt="Blender 5.3 looking through CAM_turn_front at the keeper, flat and with no perspective. A labelled box marks the camera properties: Type Orthographic, scale 2.000" caption="Through the orthographic front camera: no perspective, so the coat’s sides are true lengths." />
 
-### Part E: Reference sheets (self-study)
+**Why this scale works:** 2 m across 1080 pixels is **540 pixels per metre**. So the keeper is exactly 864 pixels tall in the render, and any part can be measured: pixels ÷ 540 = metres. Write the scale on the sheet.
 
-One A4 page each, by hand or in a drawing app, with **real sizes written on**:
+<Checkpoint week={3} part="B" state="The keeper file with the two orthographic turnaround cameras and sheet render settings." />
 
-- **Character turnaround:** front and side views at the same scale, lined up on guide lines (head, eyes, chin, shoulders, hips, knees, feet).
-- **Hero prop sheet:** front, side and top views with height and width.
-- **Environment sheet:** a plan from above and a front elevation. Tip: screenshot your greybox in top and front view and draw over it.
+**Lay out the sheet** in your 2D app (you’ll do this in the Challenge): put the two renders side by side on an A4 page, line their feet up, then draw guide lines across both at the heights that matter, and write the sizes on. Ours is below.
+
+<Figure src={refKeeper} alt="A4 keeper turnaround sheet. Front and side views of the blocky keeper with a square hat and flared coat. Dashed blue guide lines run across both views labelled: top of hat 1.60 m, hat brim 1.37 m, shoulders 1.25 m, chin 1.05 m, coat hem 0.30 m, ground 0 m. Dimension lines below show coat 0.66 m and overall 0.82 m, plus a 0.5 m scale bar" caption="The Last Light keeper turnaround. Every guide line crosses both views, so front and side must agree." />
+
+### Part C: Greybox the room (15 min)
+
+A **greybox** is the location built from plain boxes at real size. It lets you find your camera angles long before anything is modelled properly.
+
+<Steps>
+
+1. **New file.** **File › New › General**. Press <Key k="A" /> then <Key k="X" /> › **Delete** to clear the default objects, then <Key k="Shift+C" />. Save as `LastLight/03_Blender/env_room_greybox_v001.blend`.
+
+2. **A collection for the set.** Right-click **Scene Collection** in the Outliner › **New Collection**, rename it `ENV`, and click it so new objects land there.
+
+3. **Build the room** from these parts. For each: add the primitive, rename it, then type Location and Dimensions in the <Key k="N" /> sidebar.
+
+   | Name | Add | Location (m) | Dimensions (m) |
+   | --- | --- | --- | --- |
+   | `ENV_floor` | Plane | 0, 0, 0 | 4.4, 4.4, 0 |
+   | `ENV_wall_back_L` | Cube | −1.35, 2.1, 1.5 | 1.7, 0.2, 3.0 |
+   | `ENV_wall_back_R` | Cube | 1.35, 2.1, 1.5 | 1.7, 0.2, 3.0 |
+   | `ENV_wall_back_top` | Cube | 0, 2.1, 2.55 | 1.0, 0.2, 0.9 |
+   | `ENV_wall_left` | Cube | −2.1, 0, 1.5 | 0.2, 4.4, 3.0 |
+   | `ENV_stair` | Cylinder | 1.3, 1.2, 1.5 | 1.2, 1.2, 3.0 |
+   | `ENV_table` | Cube | −1.2, 0.6, 0.375 | 1.0, 0.6, 0.75 |
+
+   The three back-wall pieces leave a **door** 1.0 m wide and 2.1 m high. The stair is the room’s **landmark**: the thing you’d recognise it by.
+
+4. **Bring in the cast.** Click **Scene Collection** first (Append puts things in whichever collection is active). Choose **File › Append…**, open `char_keeper_blockout_v001.blend`, go into **Collection** and double-click `CHAR_keeper`. Append again and pick `PROPS`. If the lantern is invisible, click the eye next to `PROPS`.
+
+5. **Place them.** Select `SM_lantern_base` and type Location `-1.2`, `0.6`, `0.75`: on the table top. Select `keeper_coat` and type Location `0`, `2.3`, `0`: standing in the doorway.
+
+</Steps>
+
+<Checkpoint week={3} part="C" state="The greybox room (186 triangles) with the keeper in the doorway and the lantern on the table." />
+
+### Part D: One camera per shot (25 min)
+
+Here is the Last Light shot list. It matches the 8 shots in the treatment, and the frame numbers add up to exactly 720 (30 seconds at 24 fps).
+
+| Shot | Frames | Length | Size · lens | Camera location (m) | Camera rotation | Action |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1–72 | 3 s | Wide · 24 mm | 1.2, −2.6, 1.5 | 85, 0, 14 | Dark room. The door creaks open |
+| 2 | 73–120 | 2 s | Medium · 50 mm | 0.3, −0.9, 1.3 | 86, 0, 6 | The keeper appears in the doorway |
+| 3 | 121–216 | 4 s | High angle, medium wide · 35 mm | 1.8, −1.8, 2.4 | 65, 0, 31 | The keeper steps in and looks round |
+| 4 | 217–288 | 3 s | Over the shoulder · 24 mm | 0.55, 1.95, 1.7 | 68, 0, 128 | The keeper spots the lantern |
+| 5 | 289–360 | 3 s | Medium · 50 mm | 0.4, −1.8, 1.2 | 84, 0, 27 | The keeper walks to the table |
+| 6 | 361–432 | 3 s | Close-up · 85 mm | −0.7, −0.7, 1.05 | 84, 0, 21 | A hand lifts the dusty lantern |
+| 7 | 433–600 | 7 s | Wide · 24 mm | 2.6, −2.8, 2.0 | 78, 0, 42 | It lights; the camera pulls back |
+| 8 | 601–720 | 5 s | Low angle · 24 mm | −0.3, −0.9, 0.5 | 136, 0, −37 | Tilt up the stair into darkness. Title |
+
+<Steps>
+
+1. **A collection for cameras.** Make a new collection `CAMERAS` and click it.
+
+2. **Add shot 1’s camera.** <Key k="Shift+A" /> › **Camera**, rename it `CAM_01`. Type its Location and Rotation from the table. In the camera tab, set **Focal Length** to `24 mm`.
+
+3. **Look through it.** With `CAM_01` selected, press <Key k="Ctrl+Numpad 0" />. Compare with shot 1 on the storyboard below.
+
+4. **Repeat for CAM_02 to CAM_08.** Behind schedule? Build `CAM_01` to `CAM_04`, then open the Part D catch-up file below and carry on from there.
+
+</Steps>
+
+<Aside type="tip" title="Framing your own shots by eye">
+For your own project you won’t have a table of numbers. Look through the camera, open the <Key k="N" /> sidebar’s **View** tab and, under **View Lock**, tick **Camera to View**: now orbiting and zooming moves the camera itself. Frame the shot, then **untick it** straight away, or the next time you orbit you’ll ruin the shot.
+</Aside>
+
+<Checkpoint week={3} part="D" state="All eight shot cameras, CAM_01 to CAM_08, in the CAMERAS collection." />
+
+### Part E: Cut on time and render the frames (15 min)
+
+<Steps>
+
+1. **30 seconds.** In **Output** properties check Resolution `1920` × `1080` and Frame Rate `24 fps` (both are Blender’s defaults), and set Frame Range **End** to `720`.
+
+2. **Markers.** Set the current frame to `1`. Hover the mouse over the Timeline and press <Key k="M" /> to add a marker. Add one at the first frame of every shot: 1, 73, 121, 217, 289, 361, 433, 601.
+
+3. **Bind each camera.** Select `CAM_01`, then click the marker at frame 1 in the Timeline so it’s the only one selected, and choose **Marker › Bind Camera to Markers** (<Key k="Ctrl+B" /> with the mouse over the Timeline). The marker now shows a camera icon and the camera’s name. Repeat for every shot.
+
+4. **Play it.** Press <Key k="Numpad 0" /> for camera view, then <Key k="Space" />. The view cuts from camera to camera on time: a very rough **animatic** (a storyboard played at real speed).
+
+5. **Stage the keeper.** Nothing is animated yet (that’s Week 13), so for each storyboard frame you move the keeper by hand before rendering. Select `keeper_coat` and type:
+
+   | Shots | keeper_coat Location (m) | Rotation Z |
+   | --- | --- | --- |
+   | 1 | Not seen: click the camera icon (**Disable in Renders**) next to `CHAR_keeper` in the Outliner. Click it again after | — |
+   | 2 | 0, 2.3, 0 | 0 |
+   | 3 | 0, 1.2, 0 | 30 |
+   | 4 | 0.3, 1.1, 0 | 0 |
+   | 5–8 | −0.55, 0.6, 0 | −90 |
+
+6. **Render each frame.** In **Render** properties choose **Workbench**. Go to a shot’s first frame (the bound marker picks the camera for you), press <Key k="F12" /> and save as `LL_shot01_v001.png`, `LL_shot02_v001.png` and so on.
+
+</Steps>
+
+<Figure src={shotCam} alt="Blender 5.3 at frame 433 looking through CAM_07. The Timeline has been dragged taller and shows eight markers labelled CAM_01 to CAM_08, each with a small camera icon. Labelled boxes mark the bound markers, the camera view label and the Focal Length field showing 24 mm" caption="Bound markers show the camera’s name. At frame 433 the view switches to CAM_07." />
+
+<Figure src={output} alt="Output properties in Blender 5.3 with labelled boxes on Resolution 1920 by 1080, Frame Rate 24 fps and Frame Range End 720" caption="Output properties: 1920 × 1080, 24 fps, end frame 720. That’s 30 seconds." />
+
+<Checkpoint week={3} part="E" state="Frame range 1–720, eight markers bound to CAM_01–CAM_08 and Workbench set for storyboard renders." />
+
+### The finished storyboard
+
+Lay the frames out as panels, 8 to a landscape A4 page. Under each write the **shot number and time**, the **shot size and lens**, and **one line of action**. Mark every camera move with an arrow **and** a word (PUSH IN, PULL BACK, TILT UP), so it reads in black and white too.
+
+<Figure src={board} alt="The Last Light storyboard: eight greybox frames in two rows of four on a landscape A4 page, each captioned with shot number, timing, shot size and lens, and one line of action. Shot 1 has orange arrows pointing inwards labelled PUSH IN, shot 7 has arrows pointing outwards labelled PULL BACK, and shot 8 has an upward arrow labelled TILT UP and the title LAST LIGHT" caption="Last Light storyboard v001: rendered in Blender, laid out to client-presentation standard." />
+
+<Download file="templates/DE2N35_Storyboard_Template.docx" label="Storyboard template (8 panels, A4 landscape)" kind="Word document" />
+<Download file="examples/LastLight_Storyboard_v001.png" label="Last Light storyboard (example)" kind="PNG image, A4" />
+
+### The other two reference sheets
+
+The prop sheet and the environment sheet use the same method as the turnaround: orthographic renders, a stated scale, sizes written on.
+
+<Figure src={refLantern} alt="A4 lantern prop sheet with front, side and top orthographic views. Dimension lines show height 0.35 m, roof width 0.17 m and base width 0.16 m. Notes give 604 triangles and the origin at the centre of the base" caption="Hero prop sheet: front, side and top." />
+
+<Figure src={refRoom} alt="A4 room sheet. Top: a plan from above with labels for the table 1.0 by 0.6 m, the stair 1.2 m across, the door 1.0 m and the keeper, and 4.4 m dimension lines on two sides. Bottom: a front elevation of the back wall with the door 1.0 m wide and 2.1 m high, walls 3.0 m and the table 0.75 m high" caption="Environment sheet: a plan from above and a front elevation." />
+
+<Download file="examples/LastLight_Ref_Keeper_v001.png" label="Last Light keeper turnaround" kind="PNG image, A4" />
+<Download file="examples/LastLight_Ref_Lantern_v001.png" label="Last Light lantern prop sheet" kind="PNG image, A4" />
+<Download file="examples/LastLight_Ref_Room_v001.png" label="Last Light room sheet" kind="PNG image, A4" />
 
 ## Challenge: board your teaser
 
 <span class="label label-chal">Challenge · assessed project</span>
 
-<Steps>
+Today your idea becomes a plan someone else could shoot, and your hero becomes a design someone else could build. **Counts towards:** Outcome 1 (storyboard of at least 8 key frames; at least three A4 reference drawings) and authentication (log entry 3).
 
-1. **Greybox** your own location with simple boxes.
+Use Parts C–E for the storyboard and Part B for the sheets. Drawing by hand is fine for either, as long as the sizes are real.
 
-2. **Storyboard** your teaser: at least 8 frames (aim for 10–12) adding up to 30 seconds. Drawing by hand is fine.
+### <Tier level="core" />
 
-3. **Reference sheets:** your three A4 sheets, with real sizes.
+- [ ] **Greybox** your location from primitives at real size, with your hero and key prop appended in.
+- [ ] **Storyboard:** at least **8 frames** whose lengths add up to exactly **30 seconds**. Every panel has its shot number and time, shot size and lens, and one line of action.
+- [ ] Every camera move is marked with an arrow **and** a word.
+- [ ] **Three A4 reference sheets**, each with real sizes written on:
+  - your **hero**: front and side at the same scale, lined up with guide lines;
+  - your **hero prop**: front, side and top;
+  - your **location**: a plan and a front elevation.
 
-</Steps>
+### <Tier level="studio" />
+
+- [ ] One camera per shot in your greybox, **bound to markers**, so playback cuts on time.
+- [ ] Your storyboard uses at least **three different shot sizes** and keeps the 180° rule in every scene. Each camera move has a reason you can say in one sentence.
+- [ ] Your hero’s turnaround comes from **orthographic renders** with the scale written on (for example 540 px per metre), so it will load into Blender at the right size in Week 8.
+- [ ] Files saved with version numbers: `env_<name>_greybox_v001.blend`, `<project>_Storyboard_v001.png`.
+
+### <Tier level="stretch" />
+
+- [ ] **Two pacings:** make a second version of your shot list with 11 or 12 shots. Play both against a stopwatch and keep the one that holds attention better. Write why in your log.
+- [ ] **A colour key:** paint over two of your storyboard frames in your 2D app to show the lighting and mood you want in Week 16.
+- [ ] A fourth sheet for one **set-dressing prop**.
+
+## Show-and-tell: storyboards against the clock
+
+Work in pairs. One person reads their storyboard aloud, panel by panel, while the other times it with a stopwatch. Then the listener answers:
+
+1. **What’s the hook?** What made you want to see the next shot?
+2. **Was any shot too short to read, or too long to hold?**
+3. **Where did you lose track of where things were?** (A crossed 180° line usually shows up here.)
+
+Swap. Write the answers and your timing in your log.
+
+## Common problems
+
+| What you see | Why | Fix |
+| --- | --- | --- |
+| The appended keeper lands inside `ENV` | Append puts things in the active collection | Click **Scene Collection** before appending. To fix it now, select the parts, <Key k="M" />, pick **Scene Collection** |
+| <Key k="Ctrl+Numpad 0" /> does nothing | No object is selected | Click the camera first, then press it |
+| The camera moves every time you orbit | **Camera to View** is still ticked | Untick it in the <Key k="N" /> sidebar’s **View** tab. Undo (<Key k="Ctrl+Z" />) to get the shot back |
+| <Key k="F12" /> renders the wrong camera | A bound marker chooses the camera at the current frame | Check which marker is before the current frame. That’s the camera that renders |
+| The marker has no camera icon | The camera wasn’t selected, or the mouse wasn’t over the Timeline | Select the camera, click the marker, hover over the Timeline, <Key k="Ctrl+B" /> |
+| The side turnaround has sloping sides and is smaller | The camera is still **Perspective** | Camera tab: Type **Orthographic**, Orthographic Scale `2` |
+| The turnaround render has no background | **Film › Transparent** is on | That’s right for a sheet: the PNG keeps the transparency, so the page shows through |
+| The keeper is missing from every shot | **Disable in Renders** is still on from shot 1 | Click the camera icon next to `CHAR_keeper` again |
+| Your boards add up to 31 or 28 seconds | Shot lengths rounded as you went | List the frame numbers, not seconds: the last shot must end on frame 720 |
+| No numpad on a laptop | — | Use the **Emulate Numpad** setting from Week 1 |
 
 ## Before you go
 
-- [ ] Production log entry 3: storyboard and one reference sheet
-- [ ] This week (about 1.5 hours): finish your three reference sheets
+- [ ] Production log entry 3 (dated): your storyboard, one reference sheet, the show-and-tell timing and feedback
+- [ ] Save your greybox and keeper files with new version numbers (`_v002`)
+- [ ] This week (about 1.5 hours): finish all three reference sheets and make any storyboard changes from the feedback. Both are part of your Outcome 1 hand-in next week.

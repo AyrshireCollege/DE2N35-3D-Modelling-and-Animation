@@ -203,6 +203,79 @@ def w02_side_render(colname):
     return step
 
 
+# Week 3 ----------------------------------------------------------------------
+def w03_open_shots():
+    bpy.ops.wm.open_mainfile(filepath=str(REPO / "examples/last-light/week03_partE.blend"))
+
+
+def w03_shot7():
+    scene = bpy.context.scene
+    scene.frame_set(433)
+    cam = bpy.data.objects["CAM_07"]
+    for o in bpy.data.objects:
+        o.select_set(False)
+    cam.select_set(True)
+    bpy.context.view_layer.objects.active = cam
+    a, r, s = v3d()
+    s.region_3d.view_perspective = "CAMERA"
+    s.shading.type = "SOLID"
+    area("PROPERTIES").spaces.active.context = "DATA"
+    with bpy.context.temp_override(window=win(), area=a, region=r):
+        bpy.ops.view3d.view_center_camera()
+    t = area("DOPESHEET_EDITOR")
+    with bpy.context.temp_override(window=win(), area=t, region=region(t)):
+        bpy.ops.action.view_all()
+
+
+def drag(x1, y1, x2, y2, steps=8):
+    """Simulated left-drag in image pixels (top-left origin)."""
+    w = win()
+    mouse(x1, y1)
+    w.event_simulate(type="LEFTMOUSE", value="PRESS", x=int(x1), y=int(w.height - y1))
+    for i in range(1, steps + 1):
+        mouse(x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps)
+    w.event_simulate(type="LEFTMOUSE", value="RELEASE", x=int(x2), y=int(w.height - y2))
+
+
+def w03_grow_timeline():
+    """Drag the border between the 3D Viewport and the Timeline upwards."""
+    t = area("DOPESHEET_EDITOR")
+    w = win()
+    top = w.height - (t.y + t.height)  # image y of the Timeline's top edge
+    drag(600, top - 1, 600, top - 170)
+
+
+def w03_timeline_fit():
+    t = area("DOPESHEET_EDITOR")
+    with bpy.context.temp_override(window=win(), area=t, region=region(t)):
+        bpy.ops.action.view_all()
+    a, r, s = v3d()
+    s.region_3d.view_camera_zoom = 0
+    s.region_3d.view_camera_offset = (0, 0)
+
+
+def w03_output():
+    area("PROPERTIES").spaces.active.context = "OUTPUT"
+
+
+def w03_open_turn():
+    bpy.ops.wm.open_mainfile(filepath=str(REPO / "examples/last-light/week03_partB.blend"))
+
+
+def w03_ortho():
+    cam = bpy.data.objects["CAM_turn_front"]
+    bpy.context.scene.camera = cam
+    for o in bpy.data.objects:
+        o.select_set(False)
+    cam.select_set(True)
+    bpy.context.view_layer.objects.active = cam
+    a, r, s = v3d()
+    s.region_3d.view_perspective = "CAMERA"
+    with bpy.context.temp_override(window=win(), area=a, region=r):
+        bpy.ops.view3d.view_center_camera()
+    area("PROPERTIES").spaces.active.context = "DATA"
+
+
 SHOTS = {
     "week01": [
         (1.5, w01_first_run),
@@ -226,6 +299,18 @@ SHOTS = {
         (0.5, w02_side_render("CHAR_A_round")),
         (0.5, w02_side_render("CHAR_B_square")),
         (0.5, w02_side_render("CHAR_C_triangle")),
+    ],
+    "week03": [
+        (1.5, w03_open_shots),
+        (1.0, w03_shot7),
+        (0.5, w03_grow_timeline),
+        (0.8, w03_timeline_fit),
+        (1.5, lambda: shoot("w03_shot_camera")),
+        (0.5, w03_output),
+        (1.0, lambda: shoot("w03_output")),
+        (0.5, w03_open_turn),
+        (1.0, w03_ortho),
+        (1.5, lambda: shoot("w03_ortho_camera")),
     ],
 }
 

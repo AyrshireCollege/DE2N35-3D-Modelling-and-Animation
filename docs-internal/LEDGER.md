@@ -29,16 +29,16 @@ Budgets/stats:  keepers 1.6 m tall (measured); tris without lantern: A 6,720 (7 
 Rubric:         3,3,3,3,3,2,3,3,2,2 = 27/30, pass 1
 Open issues:    Week 3 page still has a 10-camera greybox; the treatment now says 8 shots, so rework W3 to match. Viewport Render saves a grey (World) background, taught as-is. No screenshot of the Append file browser or the Shading popover (popups can't be window-captured); the viewport header is annotated instead. Workbook not yet opened in Excel itself
 
-## Week 03: Shots and turnarounds  [status: built (pre-audit)]
-SQA:            O1 storyboard (≥ 8 frames), O1 reference drawings; log entry 3
-New skills:     cameras, focal length, Lock Camera to View; output resolution, fps and frame range; timeline markers; Bind Camera to Markers; Workbench F12 render and Save As; File › Append; shot sizes, camera moves, the 180° rule, pacing
-Reused skills:  primitives, typed dimensions (W1); keeper collection (W2)
-Last Light:     keeper silhouettes → greybox room, 10 cameras bound to markers, storyboard grid
-Student project: treatment → greybox of their location, 8+ frame storyboard, 3 A4 reference sheets
-Deliverables:   storyboard, 3 reference sheets, log entry 3
-Budgets/stats:  —
-Rubric:         2,2,3,2,3,1,1,3,2,0 = 19/30 (audit)
-Open issues:    tutorial too long for 75 min; no exemplar prop or environment reference sheets
+## Week 03: Shots and turnarounds  [status: reviewed]
+SQA:            O1 storyboard (≥ 8 key frames, client-presentation standard); O1 reference drawings (≥ 3 A4); authentication log entry 3
+New skills:     cameras (Shift+A › Camera, Ctrl+Numpad 0, Focal Length, View Lock › Camera to View); orthographic camera (Type, Orthographic Scale) + Film › Transparent + Workbench F12; timeline markers (M) + Bind Camera to Markers (Ctrl+B) + frame End 720; Outliner Delete Hierarchy. Planning: shot sizes, lenses, moves, 180° rule, pacing, storyboard and reference-sheet layout (540 px per metre)
+Reused skills:  Append and "click Scene Collection first" (W2); typed Location / Rotation / Dimensions, Shift+D, F2, collections and M, Set Origin › Origin to 3D Cursor, parenting (W1); Image › Save As (W2); versioned saves; prior 2D imaging for sheet layout
+Last Light:     week02_partC → char_keeper_blockout_v001 (combined keeper: B head/hat/arms/legs + flared cone coat, parented to keeper_coat) and env_room_greybox_v001 (room, CAM_01–08 bound to markers, 720 frames). Checkpoints week03_partA–E.blend (99–104 KB). Examples: LastLight_Storyboard_v001.png, LastLight_Ref_Keeper/Lantern/Room_v001.png, LastLight_Ref_Keeper_front/side.png (Week 8 reference images)
+Student project: treatment + silhouettes → greybox location with cameras, 8+ frame storyboard, 3 A4 reference sheets
+Deliverables:   storyboard (8+ frames), 3 A4 reference sheets, greybox, log entry 3. Download: templates/DE2N35_Storyboard_Template.docx
+Budgets/stats:  keeper blockout 1.6 m × 0.815 m, 196 tris, 7 parts; room greybox 186 tris; 8 shots averaging 3.75 s (2–7 s); 1920×1080, 24 fps, frames 1–720
+Rubric:         3,3,3,3,3,2,3,3,3,2 = 28/30, pass 2 (pass 1: R4 = 2, 27/30)
+Open issues:    storyboard template .docx not opened in Word (no Word or LibreOffice on the build machine); tutorial timing untested with a class; W8 page still points at the old public/ref keeper sheets (W8 rework will use the W3 front/side PNGs)
 
 ## Week 04: Greenlight  [status: built (pre-audit)]  GATE O1
 SQA:            O1 production plan; **O1 hand-in**; client sign-off; log entry 4
@@ -94,6 +94,8 @@ Deliverables:   character blockout, log entry 8
 Budgets/stats:  —
 Rubric:         1,2,3,1,2,2,1,2,2,0 = 16/30 (audit)
 Open issues:    live Subdivision conflicts with the low-poly budget (decision Q2)
+Direction (lecturer, 2026-12-13): base Weeks 8–9 on Grant Abbitt, "Blender Low Poly Character: PS1 Style Modeling for Beginners" (youtube.com/watch?v=uIHuqFLa_X0): reference image setup → head + Mirror → torso → arms and hands → legs and feet → assembly, built from overlapping pieces, then a simple UV map and texture. Link and credit the video; do not copy its reference image. Teach skills that carry forward beyond animation. Use the W3 keeper front/side sheets (LastLight_Ref_Keeper_front/side.png, 540 px per m) as the reference images.
+Pending decision: overlapping pieces vs the old one-mesh plan; lower the 4–6k target to suit PS1 style.
 
 ## Week 09: Character II  [status: built (pre-audit)]  FORMATIVE check-in
 SQA:            O2; formative check-in; log entry 9
@@ -104,7 +106,7 @@ Student project: blockout → finished character
 Deliverables:   character, wireframe, check-in notes, log entry 9
 Budgets/stats:  keeper 7,960 tris *(claimed, W12 screenshot)*
 Rubric:         1,2,3,1,2,2,1,3,2,0 = 17/30 (audit)
-Open issues:    no clean-up checklist; budget counted with subdivision
+Open issues:    no clean-up checklist; budget counted with subdivision; W9 joint edge-flow content depends on the PS1 decision above (overlapping pieces hide joints instead of bending them)
 
 ## Week 10: UVs  [status: built (pre-audit)]
 SQA:            O2 (surfacing groundwork); log entry 10
@@ -181,11 +183,11 @@ New skills:     (planned) showreel breakdown (turntables, wireframes, shot reel)
 | N sidebar dimensions | 1 | 2, 3, 5, 7 |
 | Duplicate (Shift+D) | 1 | 3, 5 |
 | Rename (F2), naming | 1 | all |
-| Parent (Ctrl+P) | 1 | 12 |
-| Set Origin › Origin to 3D Cursor | 1 | 7 |
+| Parent (Ctrl+P) | 1 | 3, 12 |
+| Set Origin › Origin to 3D Cursor | 1 | 3, 7 |
 | Statistics overlay (reading the count) | 1 | 6, 7, 9, 12 |
 | Emulate Numpad / 3 Button Mouse | 1 | — |
-| Collections (M) | 1 | 2, 4, 5 |
+| Collections (M) | 1 | 2, 3, 4, 5 |
 | Versioned save (Save As `_v001`) | 1 | all |
 | Viewport shading for silhouettes (Flat, Custom colour and background) / overlays | 2 | 9, 10, 12 |
 | Hide (H / Alt+H) | 2 | — |
@@ -194,10 +196,12 @@ New skills:     (planned) showreel breakdown (turntables, wireframes, shot reel)
 | Treatment (7 headings) | 2 | 3, 4 |
 | Viewport Render to image | 2 | 12 |
 | Shape language / silhouette | 2 | 8 |
-| Camera, focal length, Lock Camera to View | 3 | 4, 5, 11, 12 |
+| Camera, focal length, View Lock › Camera to View | 3 | 4, 5, 11, 12 |
 | Output resolution / fps / frame range | 3 | 4, 12 |
 | Timeline markers + Bind Camera to Markers | 3 | 4 |
 | F12 render + Save As | 3 | 11, 12 |
+| Outliner Delete Hierarchy | 3 | — |
+| Storyboard layout, reference sheet at a stated scale | 3 | 4, 8 |
 | File › Append | 2 | 3, (15) |
 | Project folders, relative paths | 4 | 11, 12 |
 | Save Incremental | 4 | all after |
@@ -228,5 +232,5 @@ New skills:     (planned) showreel breakdown (turntables, wireframes, shot reel)
 | Lights (point, area), world colour | 11 | 12 |
 | Insert keyframe, Graph Editor, interpolation | 12 | (13) |
 | Render animation (Ctrl+F12) | 12 | (17) |
-| Orthographic camera | 12 | — |
+| Orthographic camera, Film › Transparent | 3 | 8 (reference images), 12 |
 | **Not yet taught anywhere** (documented in the Studio Bible, still to be taught in a week): apply transforms, Merge by Distance / Recalculate Normals / Non-Manifold, FBX/glTF export, collection instances, sharp edges / Weighted Normal, palette atlas | — | — |
