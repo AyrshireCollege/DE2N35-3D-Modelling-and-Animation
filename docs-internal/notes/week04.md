@@ -41,7 +41,7 @@ Warm-up 10 · key ideas 20 · tutorial 40 (A 10, B 20, C 10) · challenge 45 · 
 
 - Pitch slot: 100 min at 5 min each fits 20 students. A bigger class needs two rooms or a second marker.
 - Students with an absolute output path (C:\…) won't notice until Week 17. The common-problems table and the lecturer check cover it.
-- The resubmission date ("usually the end of Week 5") is a proposed policy for the lecturer to confirm.
+- The resubmission date is the end of Week 5 (confirmed by the lecturer, 2026-12-13).
 
 ## Rubric (pass 1)
 

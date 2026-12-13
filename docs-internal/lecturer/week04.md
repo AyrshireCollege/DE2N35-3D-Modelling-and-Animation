@@ -61,7 +61,7 @@
 ## Marking and "Not yet"
 
 - Mark against [assessment/outcome-1](../../src/content/docs/assessment/outcome-1.mdx): all four evidence items must be present and clear. Artistic quality is not assessed for Outcome 1.
-- "Not yet": write the specific fixes and a resubmission date on the form. The page suggests the end of Week 5; **confirm this policy** (it was proposed during the build, not set by you).
+- "Not yet": write the specific fixes on the form. The resubmission date is the **end of Week 5** (confirmed by the lecturer, 2026-12-13).
 - Week 18 is the final remediation slot.
 
 ## Catch-up route

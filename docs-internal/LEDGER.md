@@ -49,7 +49,7 @@ Student project: O1 paperwork → O1 pack handed in, signed greenlight form, pro
 Deliverables:   production plan, signed form, O1 hand-in, master scene, log entry 4. Downloads: production plan template + example, sign-off form, project folder zip
 Budgets/stats:  Last Light plan: Weeks 5–12 18.0 h of 26.0; Weeks 13–17 19.5 h of 16.25 (3.25 h crunch, covered by booked home study)
 Rubric:         3,3,3,3,3,2,3,3,3,2 = 28/30, pass 1
-Open issues:    resubmission date for "Not yet" (end of Week 5) is a proposal: lecturer to confirm; pitch slot fits about 20 students; Word files not opened in Word
+Open issues:    "Not yet" resubmission date = end of Week 5 (confirmed 2026-12-13); pitch slot fits about 20 students; Word files not opened in Word
 
 ## Week 05: Greybox  [status: built (pre-audit)]
 SQA:            O2 (make and modify models to scale); log entry 5
