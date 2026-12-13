@@ -7,16 +7,16 @@ Triangle counts marked *(claimed)* come from existing screenshots and haven't be
 
 ---
 
-## Week 01: Studio onboarding  [status: built (pre-audit)]
-SQA:            O1 groundwork (idea, mood board); authentication (log entry 1)
-New skills:     interface areas; navigation (orbit, pan, zoom, numpad views); metric units / unit scale; add primitives with the Adjust Last Operation panel (F9); G/R/S with axis lock and typed values; N sidebar; Shift+D; F2 rename; Ctrl+P parent; M move to collection; save with a version number
+## Week 01: Studio onboarding  [status: reviewed, PR open on content/week01]
+SQA:            O1 groundwork (three ideas, chosen idea, mood board); authentication (log entry 1 with dated Statistics screenshot, `_v001` file)
+New skills:     navigate (orbit/pan/zoom, numpad views, Emulate Numpad / 3 Button Mouse); make to size (Add menu, Adjust Last Operation / F9, typed units, N sidebar); transform (G/R/S, axis lock, typed values, Shift+D); organise (F2 rename, Set Origin › Origin to 3D Cursor, Ctrl+P parent, M collection, Save As with version number); Statistics overlay (read only)
 Reused skills:  —
-Last Light:     nothing → lantern blockout from primitives (`prop_lantern_blockout_v001.blend`, not in repo)
-Student project: nothing → 3 ideas, chosen idea, mood board, optional primitive blockout
-Deliverables:   lantern blockout, game idea, mood board, log entry 1
-Budgets/stats:  none measured
-Rubric:         1,2,3,1,2,2,1,2,2,1 = 17/30 (audit, pre-loop)
-Open issues:    SM_ naming; macOS keys; tiers; checkpoint; version string 5.2 LTS → 5.3
+Last Light:     nothing → lantern blockout, 9 objects parented to SM_lantern_base, origin on the floor, collection PROPS (week01_partA/B/C.blend; partC = prop_lantern_v001.blend)
+Student project: nothing → Surname_Teaser folder, 3 ideas, chosen idea, mood board (12+ images, 5 groups); Studio: palette + hero-prop blockout; Stretch: 3 objects + hero stand-in, each < 500 tris
+Deliverables:   lantern blockout, project folder, ideas, mood board, log entry 1
+Budgets/stats:  lantern 604 tris (base 60, glass 60, bars 4×28, roof 60, knob 120, handle 192); base 0.16 × 0.16 × 0.03 m; height 0.35 m; width 0.17 m; origin (0, 0, 0). Blender 5.3.1, stats.json
+Rubric:         3,3,3,3,3,2,3,3,3,2 = 28/30, pass 1
+Open issues:    Add menu and Adjust Last Operation popups have no screenshots (window capture can't see popups); R6 untested with a real class
 
 ## Week 02: The pitch  [status: built (pre-audit)]
 SQA:            O1 treatment (taught and practised); log entry 2
@@ -182,8 +182,11 @@ New skills:     (planned) showreel breakdown (turntables, wireframes, shot reel)
 | Duplicate (Shift+D) | 1 | 3, 5 |
 | Rename (F2), naming | 1 | all |
 | Parent (Ctrl+P) | 1 | 12 |
+| Set Origin › Origin to 3D Cursor | 1 | 7 |
+| Statistics overlay (reading the count) | 1 | 6, 7, 9, 12 |
+| Emulate Numpad / 3 Button Mouse | 1 | — |
 | Collections (M) | 1 | 2, 4, 5 |
-| Versioned save | 1 | all |
+| Versioned save (Save As `_v001`) | 1 | all |
 | Viewport shading options / overlays | 2 | 9, 10, 12 |
 | Hide (H) | 2 | — |
 | Viewport Render to image | 2 | 12 |

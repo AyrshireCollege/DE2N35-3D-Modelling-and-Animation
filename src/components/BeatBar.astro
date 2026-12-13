@@ -1,0 +1,69 @@
+---
+// The five beats of a 30-second teaser as a proportional bar.
+// Every segment is labelled in text; the colours only support the labels.
+const beats = [
+	{ name: 'Hook', from: 0, to: 5, what: 'a mood or a mystery' },
+	{ name: 'Hero', from: 5, to: 12, what: 'who we follow' },
+	{ name: 'Key object', from: 12, to: 18, what: 'what matters' },
+	{ name: 'Reveal', from: 18, to: 25, what: 'the world opens up' },
+	{ name: 'Title', from: 25, to: 30, what: 'name and call to action' },
+];
+const summary = beats.map((b) => `${b.name}, ${b.from} to ${b.to} seconds: ${b.what}`).join('; ');
+---
+
+<div class="beats not-content" role="img" aria-label={`The five beats of a 30-second teaser. ${summary}.`}>
+	{
+		beats.map((b, i) => (
+			<div class={`beat b${i}`} style={`flex: ${b.to - b.from}`}>
+				<span class="name">{b.name}</span>
+				<span class="time">{b.from}–{b.to} s</span>
+				<span class="what">{b.what}</span>
+			</div>
+		))
+	}
+</div>
+
+<style>
+	.beats {
+		display: flex;
+		gap: 3px;
+		margin: 1.5rem 0;
+		max-width: 100%;
+		overflow-x: auto;
+		padding-bottom: 0.25rem;
+	}
+	.beat {
+		display: flex;
+		flex-direction: column;
+		padding: 0.6rem 0.6rem 0.7rem;
+		border-radius: 0.5rem;
+		color: #fff;
+		min-width: 5.5rem;
+		background: var(--ac-teal);
+	}
+	.b1 {
+		background: var(--ac-teal-deep);
+	}
+	.b2 {
+		background: var(--ac-purple);
+	}
+	.b3 {
+		background: var(--ac-teal-deep);
+	}
+	.b4 {
+		background: var(--ac-yellow);
+		color: #111;
+	}
+	.name {
+		font-weight: 800;
+	}
+	.time {
+		font-size: var(--sl-text-sm);
+		font-weight: 700;
+	}
+	.what {
+		font-size: var(--sl-text-xs);
+		line-height: 1.3;
+		margin-top: 0.2rem;
+	}
+</style>

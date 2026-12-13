@@ -1,0 +1,160 @@
+"""Capture real Blender 5.3 interface screenshots for a week page.
+
+Runs Blender WITH its window (not -b), steps through a list of states on
+timers, screenshots each, writes the area/region rectangles next to each
+PNG (for annotate.py), then quits. It only ever captures the Blender
+window (screen.screenshot), never the desktop.
+
+    blender --factory-startup --enable-event-simulate --window-geometry 0 0 1600 900 --python tools/blender/gui_capture.py -- week01 OUTDIR
+
+Each week's shots are defined in SHOTS below.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import bpy
+
+ARGS = sys.argv[sys.argv.index("--") + 1:]
+WEEK, OUT = ARGS[0], Path(ARGS[1])
+OUT.mkdir(parents=True, exist_ok=True)
+REPO = Path(__file__).resolve().parents[2]
+
+
+def win():
+    return bpy.context.window_manager.windows[0]
+
+
+def area(kind):
+    return next(a for a in win().screen.areas if a.type == kind)
+
+
+def region(a, kind="WINDOW"):
+    return next(r for r in a.regions if r.type == kind)
+
+
+def rects(name):
+    """Save every area and region rectangle, in image pixels from the top-left."""
+    w = win()
+    data = {"window": [w.width, w.height], "areas": {}}
+    for a in w.screen.areas:
+        key = a.type if a.type not in data["areas"] else f"{a.type}_{a.x}"
+        data["areas"][key] = {
+            "rect": [a.x, w.height - (a.y + a.height), a.width, a.height],
+            "regions": {r.type: [r.x, w.height - (r.y + r.height), r.width, r.height]
+                        for r in a.regions if r.width > 1 and r.height > 1},
+        }
+    (OUT / f"{name}.json").write_text(json.dumps(data, indent=1))
+
+
+def shoot(name):
+    w = win()
+    with bpy.context.temp_override(window=w, screen=w.screen, area=area("VIEW_3D")):
+        bpy.ops.screen.screenshot(filepath=str(OUT / f"{name}.png"), check_existing=False)
+    rects(name)
+
+
+def v3d():
+    a = area("VIEW_3D")
+    return a, region(a), a.spaces.active
+
+
+def view(axis="FRONT", frame=True, ortho=None):
+    a, r, s = v3d()
+    with bpy.context.temp_override(window=win(), area=a, region=r):
+        bpy.ops.view3d.view_axis(type=axis)
+        if frame:
+            bpy.ops.view3d.view_all(center=False)
+    if ortho is not None:
+        s.region_3d.view_perspective = "ORTHO" if ortho else "PERSP"
+
+
+# Input simulation (needs --enable-event-simulate) ---------------------------
+def mouse(x, y):
+    """Move the simulated mouse to image pixel (x, y), measured from the top-left."""
+    w = win()
+    w.event_simulate(type="MOUSEMOVE", value="NOTHING", x=int(x), y=int(w.height - y))
+
+
+def click(x, y):
+    mouse(x, y)
+    w = win()
+    w.event_simulate(type="LEFTMOUSE", value="PRESS", x=int(x), y=int(w.height - y))
+    w.event_simulate(type="LEFTMOUSE", value="RELEASE", x=int(x), y=int(w.height - y))
+
+
+def key(k, **mods):
+    win().event_simulate(type=k, value="PRESS", **mods)
+    win().event_simulate(type=k, value="RELEASE", **mods)
+
+
+def viewport_centre():
+    a = area("VIEW_3D")
+    w = win()
+    return a.x + a.width * 0.45, w.height - (a.y + a.height * 0.5)
+
+
+# Week 1 ----------------------------------------------------------------------
+def w01_first_run():
+    shoot("w01_first_run")
+
+
+def w01_units_open():
+    area("PROPERTIES").spaces.active.context = "SCENE"
+
+
+def w01_open_lantern():
+    bpy.ops.wm.open_mainfile(filepath=str(REPO / "examples/last-light/week01_partC.blend"))
+
+
+def w01_lantern_view():
+    a, r, s = v3d()
+    base = bpy.data.objects["SM_lantern_base"]
+    for o in bpy.data.objects:
+        o.select_set(False)
+    base.select_set(True)
+    bpy.context.view_layer.objects.active = base
+    view("FRONT", frame=False)
+    s.region_3d.view_distance = 0.75
+    s.region_3d.view_location = (0, 0, 0.17)
+    s.show_region_ui = True
+    s.overlay.show_stats = True
+    o_area = area("OUTLINER")
+    o_area.spaces.active.use_filter_object_content = False
+    with bpy.context.temp_override(window=win(), area=o_area, region=region(o_area)):
+        bpy.ops.outliner.show_one_level(open=True)
+        bpy.ops.outliner.show_one_level(open=True)
+        bpy.ops.outliner.show_one_level(open=True)
+
+SHOTS = {
+    "week01": [
+        (1.5, w01_first_run),
+        (0.5, lambda: bpy.ops.wm.read_homefile()),  # what a student sees after the first-run screen
+        (1.0, lambda: shoot("w01_interface")),
+        (0.5, w01_units_open),
+        (0.5, lambda: click(1390, 410)),  # open the Units panel
+        (1.0, lambda: shoot("w01_units")),
+        (0.5, w01_open_lantern),
+        (1.0, w01_lantern_view),
+        (1.5, lambda: shoot("w01_lantern_done")),
+    ],
+}
+
+steps = list(SHOTS[WEEK])
+
+
+def run():
+    if not steps:
+        bpy.ops.wm.quit_blender()
+        return None
+    delay, fn = steps.pop(0)
+    try:
+        fn()
+        print("CAPTURE step ok:", getattr(fn, "__name__", "lambda"))
+    except Exception as e:  # keep going so one bad shot doesn't block the rest
+        print("CAPTURE step FAILED:", getattr(fn, "__name__", "lambda"), repr(e))
+    return steps[0][0] if steps else 0.5
+
+
+bpy.app.timers.register(run, first_interval=SHOTS[WEEK][0][0], persistent=True)
