@@ -52,6 +52,7 @@ When a choice trades craft quality for speed of writing, choose craft. Every wee
 | Export checks | **Unity 6 is the class standard.** Unreal Engine 5 is a Stretch task. |
 | Blender version | **5.3** everywhere (lab and home). Drop all "5.2 LTS" wording. |
 | Class day rate (budgets) | **£150 a day**, a teaching figure used in the Scope Calculator and every treatment budget (confirmed 2026-12-13). |
+| Visual direction (2026-12-13) | **PS1-era look** for every finished asset and the teaser, from Week 6 onward (Weeks 1–5 stay blockout and pre-production). Characters use the overlapping-pieces method. Grant Abbitt's "Blender Low Poly Character: PS1 Style Modeling for Beginners" (youtube.com/watch?v=uIHuqFLa_X0) may be linked for further study; never copy it. **Budgets and texture sizes: proposal in `docs-internal/PS1_DIRECTION.md`, awaiting approval;** until then the texture and character rows above stand. |
 
 ### Verified Blender 5.3 facts (from the installed 5.3.1 keymap source)
 
