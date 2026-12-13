@@ -1,10 +1,10 @@
-# PS1 visual direction: proposed standards
+# PS1 visual direction: approved standards
 
 **Decision (lecturer, 2026-12-13):** "PS1 should be our aimed visual direction throughout, once we get past the blockout phase. Don't directly copy the Grant Abbitt video but linking to it is fine for further study."
 
 So: Weeks 1–5 (blockout, greybox, pre-production) stay as they are. From Week 6 (hero prop) onward every finished asset, and the final teaser, aims for a PS1-era look: low triangle counts, small pixel-sharp textures, simple surfaces.
 
-The standards below are a **proposal**. They change the Phase 0 texture and budget decisions and what students are assessed against, so they need the lecturer's OK before the Studio Bible page changes.
+**Status: approved by the lecturer, 2026-12-13.** The standards below replace the Phase 0 texture and budget decisions. Items marked "to be tested" or "to be confirmed" still need a build to prove them.
 
 ## 1. Triangle budgets (replaces Studio Bible §2)
 

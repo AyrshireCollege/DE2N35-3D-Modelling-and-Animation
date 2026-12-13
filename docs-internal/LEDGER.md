@@ -95,7 +95,7 @@ Budgets/stats:  —
 Rubric:         1,2,3,1,2,2,1,2,2,0 = 16/30 (audit)
 Open issues:    live Subdivision conflicts with the low-poly budget (decision Q2)
 Direction (lecturer, 2026-12-13): base Weeks 8–9 on Grant Abbitt, "Blender Low Poly Character: PS1 Style Modeling for Beginners" (youtube.com/watch?v=uIHuqFLa_X0): reference image setup → head + Mirror → torso → arms and hands → legs and feet → assembly, built from overlapping pieces, then a simple UV map and texture. Link and credit the video; do not copy its reference image. Teach skills that carry forward beyond animation. Use the W3 keeper front/side sheets (LastLight_Ref_Keeper_front/side.png, 540 px per m) as the reference images.
-Decided 2026-12-13: PS1 is the visual direction for all finished work from Week 6; overlapping pieces for the character; link the video for further study, never copy it. Budgets and texture sizes: proposal in PS1_DIRECTION.md, awaiting approval.
+Decided 2026-12-13: PS1 is the visual direction for all finished work from Week 6; overlapping pieces for the character; link the video for further study, never copy it. Budgets and texture sizes approved 2026-12-13 (PS1_DIRECTION.md): character 800–2,000 / 3,000 tris, hero prop 300–800 / 1,000, small prop 150 / 300, kit 50 / 150; palette 128², character 256², Closest interpolation, Unity Point filter. Studio Bible updated; Weeks 6–9 carry a "being rebuilt for PS1" notice and the new numbers until their rework.
 
 ## Week 09: Character II  [status: built (pre-audit)]  FORMATIVE check-in
 SQA:            O2; formative check-in; log entry 9
