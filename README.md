@@ -21,15 +21,22 @@ npm run build    # outputs to dist/
 | `src/content/docs/` | Pages (`.mdx`). The folder structure sets the URLs. |
 | `src/content/docs/phase-1/week-0N.mdx` | Weekly sessions: tutorial plus challenge |
 | `src/assets/screens/` | Screenshots and renders. Astro converts them to WebP automatically. |
-| `src/components/` | `WeekHeader`, `Figure`, `Gates` (course timeline), `SiteTitle` |
+| `src/components/` | `WeekHeader`, `Figure`, `Gates` (course timeline), `SiteTitle`, `Key` (Windows + macOS shortcut), `Tier` (Core / Studio / Stretch), `Checkpoint` (catch-up `.blend` download) |
 | `src/styles/theme.css` | Ayrshire College palette, Nunito Sans, and component styles |
 | `astro.config.mjs` | Sidebar order and site settings |
+| `public/checkpoints/` | Catch-up `.blend` files, written by the build scripts |
+| `tools/blender/` | Headless Blender 5.3 build scripts for the *Last Light* example (see its README) |
+| `examples/last-light/` | The checkpoint chain and `stats.json` of measured numbers |
+| `docs-internal/` | Not published: SQA spec, audit, ledger, lecturer notes, page templates |
+| `CLAUDE.md` | The course builder brief and the approved Phase 0 decisions |
 
-## Adding a week
+## Adding or reworking a week
 
-1. Copy `phase-1/week-04.mdx` to, say, `phase-2/week-05.mdx` and edit its frontmatter and `<WeekHeader>`.
-2. Add the page to the sidebar in `astro.config.mjs`.
-3. Put any screenshots in `src/assets/screens/` and use them with `<Figure src={...} alt="..." />`. Always write alt text.
+1. Build the *Last Light* example first with `tools/blender/build_weekNN.py`.
+2. Start from `docs-internal/templates/week-template.mdx`.
+3. Add the page to the sidebar in `astro.config.mjs`.
+4. Put any screenshots in `src/assets/screens/` and use them with `<Figure src={...} alt="..." />`. Always write alt text.
+5. `npm run build && npm run check`: zero build errors, no broken links, alt text on every image.
 
 Labels for sections: `<span class="label label-tut">`, `label-chal` and `label-gate`.
 

@@ -1,0 +1,17 @@
+---
+// Challenge tier label. The word carries the meaning; colour only supports it.
+import { Badge } from '@astrojs/starlight/components';
+
+interface Props {
+	level: 'core' | 'studio' | 'stretch';
+}
+const { level } = Astro.props;
+const tiers = {
+	core: { text: 'Core · needed for the outcome', variant: 'note' },
+	studio: { text: 'Studio · professional standard', variant: 'success' },
+	stretch: { text: 'Stretch · for a challenge', variant: 'caution' },
+} as const;
+const t = tiers[level];
+---
+
+<Badge text={t.text} variant={t.variant} size="medium" />

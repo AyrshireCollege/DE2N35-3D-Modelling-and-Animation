@@ -1,0 +1,122 @@
+---
+title: Studio Bible
+description: The production standards every asset in DE2N 35 is built to, so your work is ready for a game engine and for your portfolio.
+sidebar:
+  order: 0
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Key from '../../../components/Key.astro';
+
+Real studios keep a **style bible**: one document that says how every asset is built, named and delivered, so a hundred artists produce work that fits together. This is ours. Every tutorial and challenge points back here.
+
+The aim is simple: **assets you’re proud to show.** A hiring manager looking at your portfolio checks the same things this page lists: clean shapes, sensible triangle counts, tidy topology, good names, and models that drop straight into a game engine.
+
+<Aside type="tip" title="The portfolio test">
+Before you call an asset finished, ask: *would I put this in my portfolio next to its wireframe?* If the wireframe would embarrass you, it isn’t finished yet.
+</Aside>
+
+## 1. Scale and orientation
+
+- **Metric, 1 Blender unit = 1 metre.** Game engines use the same scale, so a 2 m door in Blender is a 2 m door in Unity.
+- **Build to real sizes.** Characters at their real height, props at their real size. Check with the <Key k="N" /> sidebar.
+- **Forward is −Y.** In Front view (<kbd>Numpad 1</kbd>) you look at the front of the asset.
+- **Origins at a logical pivot**, the point the asset is placed or turned from:
+  - props: the middle of the base, on the floor
+  - the character: on the floor, between the feet
+  - kit pieces: the bottom corner on the grid
+- **Apply transforms before export**: **Object › Apply › All Transforms** (<Key k="Ctrl+A" />). The rotation then reads 0 and the scale reads 1, which is what game engines expect.
+
+## 2. Triangle budgets
+
+Game engines draw triangles, and every one costs performance. A budget forces you to **spend triangles where they show**: on the silhouette, and on joints that bend. Don’t waste them on flat areas nobody will notice.
+
+| Asset | Aim for | Never over |
+| --- | --- | --- |
+| Hero character | 4,000–6,000 | 10,000 |
+| Hero prop | up to 2,000 | 2,000 |
+| Small prop | up to 500 | 500 |
+| Kit piece (wall, floor tile) | up to 300 | 300 |
+
+Count triangles with **Viewport Overlays › Statistics**, with modifiers switched on, because that’s what the engine receives. Each week, a screenshot of the Statistics overlay is your evidence.
+
+<Aside>The character is modelled **low-poly from the start**. We don’t deliver a character with a live Subdivision Surface modifier. Its look would depend on a setting, and its triangle count would jump when exported.</Aside>
+
+## 3. Topology
+
+**Topology** is the layout of the faces on your model.
+
+- **Quads (four-sided faces) wherever the mesh bends:** shoulders, elbows, hips, knees, the neck. Quads bend predictably.
+- **Triangles are fine on props that never bend.**
+- **No n-gons (faces with five or more sides) on anything that deforms.**
+- **No errors:** no holes where there shouldn’t be any, no loose vertices, no faces pointing inside-out, and no duplicate faces on top of each other.
+
+### Clean-up checklist (run it on every asset before you hand it in)
+
+In Edit Mode, select everything (<kbd>A</kbd>), then:
+
+1. **Merge by Distance:** **Mesh › Clean Up › Merge by Distance**, or <kbd>M</kbd> › **By Distance**. Removes doubled-up vertices.
+2. **Recalculate Normals:** **Mesh › Normals › Recalculate Outside** (<Key k="Shift+N" />). Makes every face point outwards.
+3. **Find holes and bad edges:** deselect everything, then **Select › Select All by Trait › Non Manifold**. Anything that lights up is a hole or a bad join. Fix it, or be able to explain why it’s there (for example, the open bottom of a wall that sits on the floor).
+4. Check **Statistics** again and screenshot it.
+
+## 4. Shading: hard and soft edges
+
+Low-poly models look professional when you **control which edges look sharp and which look smooth.**
+
+- **Object › Shade Auto Smooth** (also on the right-click menu) smooths gentle curves and keeps sharp corners crisp.
+- **Bevel the edges that catch the light.** Real objects don’t have razor-sharp edges, and a small bevel gives a highlight that makes a model read.
+- A **Weighted Normal** modifier (Add Modifier › Normals) can fix shading on bevelled hard-surface props. We use it where it helps, not everywhere.
+
+## 5. UVs and textures: our class approach
+
+We all use **one approach**, so every asset in a scene looks like it belongs together and textures stay small.
+
+- **Props and kit pieces share a palette atlas:** one small image (512 × 512 pixels) made of colour swatches and gentle gradients. Each part of a model is unwrapped onto the swatch it should be. One texture, many assets, and it looks great in a stylised game.
+- **The character gets one small painted texture** (512 × 512) for details a palette can’t give, such as a face or a badge.
+- **Materials use only Base Color, Roughness and, if something glows, Emission.** These three survive the trip into a game engine.
+- **UV rules:** no stretching (check with the checker texture), islands packed with no overlaps, seams hidden where the camera won’t see them, and the same texel density (pixels per metre) on every painted asset.
+
+<Aside type="caution">Node-based procedural materials (wood made from a Wave Texture, for example) don’t export to game engines. You can try them as a Stretch task, but your assessed assets use the palette atlas and painted textures.</Aside>
+
+## 6. Names and files
+
+| Thing | Pattern | Example |
+| --- | --- | --- |
+| Blend file | `type_name_v###.blend` | `prop_lantern_v002.blend` |
+| Static mesh object | `SM_` | `SM_lantern`, `SM_wall_window_2m` |
+| Character mesh | `SK_` | `SK_keeper` |
+| Material | `M_` | `M_palette`, `M_keeper` |
+| Texture image | `T_` | `T_palette_512`, `T_keeper_basecolor` |
+| Collection | upper-case group | `CHAR`, `PROPS`, `ENV`, `CAMERAS`, `LIGHTS` |
+
+- Save a new version every session: **File › Save Incremental** (<Key k="Ctrl+Alt+S" />). Never save over your only copy, and never call anything `final_final`.
+- Keep the folder structure from [Files and folders](../files-and-folders/).
+
+## 7. Engine-ready export
+
+SQA doesn’t require it, but studios do: **every asset must export cleanly and come into a game engine at the right size, facing the right way, with its materials.**
+
+- **Class standard: Unity 6.** Each asset passes the Unity export check before the Week 12 asset review.
+- **Stretch: Unreal Engine 5** as well.
+- You learn the export settings on your first finished asset in Week 6, and run the check on every asset in Week 12.
+
+## 8. Animation craft
+
+Moving things is easy. Moving them so they feel alive is the craft. We use the principles that matter most at this level:
+
+- **Timing and spacing:** how many frames an action takes, and how the movement is spread across them.
+- **Ease in and ease out:** things speed up and slow down; they don’t start and stop dead.
+- **Anticipation:** a small move the opposite way before a big one.
+- **Follow-through and overlap:** parts keep moving after the main action stops.
+- **Arcs:** natural movement travels on curves, not straight lines.
+- **Holds:** a still moment so the audience can read what happened.
+
+Check every animation test in the **Graph Editor**. Cameras use real lens lengths and the rule of thirds, and **every camera move needs a reason**: to reveal, follow or build tension.
+
+## 9. Lighting and render
+
+- **EEVEE** for everything, because it’s fast in the lab. **Cycles** is a Stretch option.
+- **Three-point lighting** (key, fill and rim) plus world lighting.
+- **Colour management: AgX**, Blender 5.3’s default view transform. Leave it on.
+- Final delivery: 1920 × 1080, 24 fps, 720 frames, as a PNG sequence plus an H.264 MP4.
