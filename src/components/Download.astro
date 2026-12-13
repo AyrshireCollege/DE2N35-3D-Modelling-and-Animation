@@ -1,0 +1,53 @@
+---
+// A download link for a file in public/ (templates, worksheets):
+// <Download file="templates/DE2N35_Scope_Calculator.xlsx" label="Scope Calculator" kind="Excel workbook" />
+//
+// If the file is missing the site build fails, so a page can never link to
+// a file that doesn't exist.
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+	file: string;
+	label: string;
+	kind: string;
+}
+const { file, label, kind } = Astro.props;
+let bytes: number;
+try {
+	bytes = statSync(join(process.cwd(), 'public', file)).size;
+} catch {
+	throw new Error(`Download ${file} is missing from public/. Run its generator in tools/templates/.`);
+}
+const size = bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.ceil(bytes / 1024)} KB`;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+
+<a class="download" href={`${base}${file}`} download>
+	<span class="dl-label">Download: {label}</span>
+	<span class="dl-meta">{kind}, {size}</span>
+</a>
+
+<style>
+	.download {
+		display: inline-flex;
+		flex-direction: column;
+		gap: 0.1rem;
+		padding: 0.6rem 0.9rem;
+		margin: 0.25rem 0.5rem 0.25rem 0;
+		border: 2px solid var(--ac-teal);
+		border-radius: 0.5rem;
+		text-decoration: none;
+	}
+	.download:hover,
+	.download:focus-visible {
+		background: var(--sl-color-gray-6);
+	}
+	.dl-label {
+		font-weight: 700;
+	}
+	.dl-meta {
+		font-size: 0.85em;
+		color: var(--sl-color-gray-2);
+	}
+</style>

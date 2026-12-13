@@ -1,138 +1,267 @@
 ---
 title: 'Week 2: The pitch'
-description: Write a treatment a client would sign, cost the job, and test your hero’s silhouette.
+description: Write a treatment a client would sign, check your idea fits the hours you have, and test your hero by its silhouette.
 sidebar:
   label: 'Week 2 · The pitch'
   order: 2
 ---
 
-import { Aside, Steps, Card, CardGrid } from '@astrojs/starlight/components';
+import { Aside, Steps, CardGrid, Card } from '@astrojs/starlight/components';
 import WeekHeader from '../../../components/WeekHeader.astro';
 import Figure from '../../../components/Figure.astro';
-import keepers from '../../../assets/screens/h2_keepers_solid.jpg';
-import popover from '../../../assets/screens/h2_shading_popover.jpg';
-import sil from '../../../assets/screens/h2_silhouettes.jpg';
+import Key from '../../../components/Key.astro';
+import Tier from '../../../components/Tier.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Download from '../../../components/Download.astro';
+import keepers from '../../../assets/screens/w02_keepers_view.png';
+import silView from '../../../assets/screens/w02_silhouette_view.png';
+import front from '../../../assets/screens/w02_silhouettes_front.png';
+import side from '../../../assets/screens/w02_silhouettes_side.png';
 
 <WeekHeader
 	week={2}
 	phase="Phase 1 · Pre-production"
-	aim="Write a one-page treatment a client would sign, and test a character design by its silhouette before drawing any detail."
-	outputs={['Treatment draft', 'Concept sketches', 'Silhouette test', 'Production log entry 2']}
+	aim="Write a one-page treatment a client would sign, check your idea fits the hours you really have, and test a character design by its silhouette before you draw any detail."
+	outputs={['Treatment draft', 'Scope Calculator', 'Three hero silhouettes', 'Team vote', 'Production log entry 2']}
 />
 
 ## Today
 
-| Time | What we’re doing |
-| --- | --- |
-| 0:00 | Warm-up: speed-model a crate (about 60 cm, primitives only) |
-| 0:15 | Stand-up: your chosen idea |
-| 0:25 | The treatment, and costing a job |
-| 0:50 | Shape language |
-| 1:00 | **Tutorial:** the keeper silhouette test |
-| 2:15 | Break |
-| 2:25 | **Challenge:** sketches, silhouettes and treatment draft |
-| 3:35 | Show-and-tell: silhouette line-up |
-| 3:50 | Production log, entry 2 |
+| Time | Min | What we’re doing |
+| --- | --- | --- |
+| 0:00 | 10 | Warm-up: speed-model a crate about 60 cm across, from primitives |
+| 0:10 | 10 | Stand-up: your chosen idea in one sentence |
+| 0:20 | 25 | Key ideas: the treatment, scope and budget, shape language |
+| 0:45 | 75 | **Tutorial:** the keeper silhouette test (Parts A–D) |
+| 2:00 | 10 | Break |
+| 2:10 | 85 | **Challenge:** your treatment, your scope, your hero’s silhouettes |
+| 3:35 | 15 | Show-and-tell: silhouette line-up |
+| 3:50 | 10 | Production log, entry 2 |
 
-## The treatment
+## Key ideas
 
-Your treatment is one A4 page with seven headings. It’s a communication tool, not an essay: the client should be able to see exactly what they’re paying for.
+### A treatment is what the client signs
 
-| Heading | What it answers | Last Light example |
+A **treatment** is a one-page plan for a film. It isn’t an essay: it tells the client exactly what they’re paying for, so nobody is surprised later. Yours has seven headings, and it’s part of your Outcome 1 hand-in in Week 4.
+
+| Heading | What it answers | Last Light |
 | --- | --- | --- |
 | Title | What is it called? | Last Light: announcement teaser |
-| Duration | How long? | 30 seconds |
-| Target audience | Who is it for? | 12+, cosy puzzle fans on Steam and console |
-| Aims | What should viewers feel and do? | Curious and charmed; wishlist the game |
-| Structure | What happens, beat by beat? | 0–5 s hook, 5–12 s keeper, 12–18 s lantern, 18–26 s reveal, 26–30 s title |
-| Equipment | What hardware and software? | Lab PC, Blender 5.3, drawing tablet |
-| Budget | What will it cost? | Days × day rate, plus equipment and software |
+| Duration | How long, and in what format? | 30 seconds: 720 frames at 24 fps, 1920 × 1080 |
+| Target audience | Who is it for, and where will they see it? | Players aged 12+ who like cosy puzzle games, on Steam and YouTube |
+| Aims | What should viewers feel and do? | Feel curious and fond of the keeper; wishlist the game |
+| Structure | What happens in each beat? | Hook, hero, key object, reveal, title (the five beats from Week 1) |
+| Equipment | What will you use? | Lab PC, Blender 5.3, drawing tablet, one CC0 music track |
+| Budget | What will it cost? | £891.00 (worked out below) |
 
-### Costing the job
+<Download file="templates/DE2N35_Treatment_Template.docx" label="Treatment template" kind="Word document" />
+<Download file="templates/LastLight_Treatment_v002.docx" label="Last Light treatment (example)" kind="Word document" />
 
-**Budget = days of work × day rate + equipment + software.** Blender is free, but your time and hardware aren’t. Estimate the days for pre-production, modelling and surfacing, and animation and rendering, then use the day rate agreed in class.
+### Scope: hours are your real budget
 
-## Shape language
+**Scope** means how much you promise to make. The most common reason student films fail isn’t skill: it’s promising more than there is time to build. Studios plan the job in hours *before* they start, then cut until it fits.
+
+The **Scope Calculator** does the sums for you. You fill in the yellow cells (how many props, how complex, how many shots) and it tells you, in words, whether your plan fits. It keeps 10% of your time spare, because crashes, illness and re-dos always happen.
+
+Here’s how the Last Light team used it:
+
+1. **First draft: 10 shots.** Assets 20 h + shots 17.5 h + edit and render 3 h = **40.5 h**. We can plan 38.0 h, so the verdict was **OVER by 2.5 h**.
+2. **The cut:** we merged two “camera only” shots into one longer move, and dropped one shot of the keeper walking. That left **8 shots** (3 camera only, 4 with the keeper moving, 1 with acting and a camera move).
+3. **Second draft: 37.5 h. Verdict: FITS, 0.5 h spare.**
+
+Then the hours become money for the treatment’s **Budget** line:
+
+| Line | Working | Amount |
+| --- | --- | --- |
+| Labour | 37.5 h ÷ 7 h a day = 5.4 days × £150 class day rate | £810.00 |
+| Equipment and software | College PC and tablet, free Blender, CC0 music | £0.00 |
+| Contingency | 10% of the above, for things going wrong | £81.00 |
+| **Total** | | **£891.00** |
+
+<Download file="templates/DE2N35_Scope_Calculator.xlsx" label="Scope Calculator" kind="Excel workbook (also opens in Google Sheets)" />
+
+<Aside type="note" title="Why £150 a day?">
+It’s a class figure, so everyone costs their teaser the same way. It isn’t a real quote. The point is that the budget follows from the hours, and the client can see how.
+</Aside>
+
+### Shape language and silhouettes
+
+Players recognise a character by its outline long before they notice any detail: across a busy level, in a crowd, or as a tiny thumbnail on a store page. Character artists test designs as solid black **silhouettes** first, because a shape that reads as a silhouette will read in every other situation too. Simple shapes also carry personality:
 
 <CardGrid>
 	<Card title="Circle">Friendly, soft, safe. Helpers and cosy heroes.</Card>
-	<Card title="Square">Sturdy, reliable, stubborn. Tanks and guardians.</Card>
-	<Card title="Triangle">Dangerous, sharp, mysterious. Villains and tricksters.</Card>
+	<Card title="Square">Sturdy, reliable, stubborn. Guardians and workers.</Card>
+	<Card title="Triangle">Sharp, dangerous, mysterious. Villains and tricksters.</Card>
 </CardGrid>
 
 ## Tutorial: the keeper silhouette test
 
 <span class="label label-tut">Tutorial · about 75 minutes</span>
 
-Players recognise characters by outline long before they notice detail. If a character reads well as a black shape at thumbnail size, the design works.
+You’ll build three versions of the Last Light keeper from primitives, each 1.6 m tall and holding the lantern from Week 1, then judge them as silhouettes. Everything uses Week 1 skills, plus three new ones: **Append**, **silhouette shading** and **Local View**.
 
-### Part A: Set up
+<Aside type="tip" title="Left and right">
+In a model, **L** and **R** always mean the character’s own left and right, not yours. The keeper faces you in Front view, so its left hand is on *your* right. Game engines and rigs depend on this.
+</Aside>
+
+### Part A: Set up (10 min)
 
 <Steps>
 
-1. Start a new **General** file, delete the cube and press <kbd>Shift</kbd>+<kbd>C</kbd>.
+1. **New file.** Choose **File › New › General**. Delete the cube (<Key k="X" />) and press <Key k="Shift+C" />.
 
-2. Make a height stick: add a cube, and in the <kbd>N</kbd> sidebar set Dimensions to `10cm`, `10cm`, `1.6m`, Location X `-2.5m` and Z `0.8m`. Rename it `ref_height_1.6m`.
+2. **Bring in the lantern.** Choose **File › Append…** and find your `prop_lantern_v001.blend` (or the Week 1 Part C checkpoint). Double-click it, open the **Collection** folder, and double-click **PROPS**. **Append** copies things from another `.blend` into this one. **You should see:** the lantern at the centre of the grid, and a PROPS collection in the Outliner.
+
+3. **Height stick.** Add a cube (<Key k="Shift+A" /> › **Mesh › Cube**). In the <Key k="N" /> sidebar type Location X `-2.5`, Z `0.8` and Dimensions `0.1`, `0.1`, `1.6` (all in metres). Rename it `REF_height_1.6m` (<Key k="F2" />). A height stick keeps every design honest: no keeper can quietly grow.
+
+4. **Save.** **File › Save As** (<Key k="Shift+Ctrl+S" />): `LastLight/03_Blender/char_keeper_shapes_v001.blend`.
 
 </Steps>
 
-### Part B: Build three keepers
+<Checkpoint week={2} part="A" state="A new file with the lantern appended in PROPS and the 1.6 m height stick." />
 
-Build each keeper at its own X position, from primitives only, **1.6 m tall**, holding a lantern **away from the body**.
+### Part B: Keeper A, the round one (20 min)
 
-| Version | X position | Built mostly from | Personality |
+**How every part is made:** add the primitive, then type its **Location**, **Rotation** and **Dimensions** into the <Key k="N" /> sidebar. Dimensions are the real size in metres, so you don’t need to work out a scale.
+
+<Steps>
+
+1. **A collection first.** In the Outliner, right-click **Scene Collection › New Collection** and rename it `CHAR_A_round`. **Click it**, so it’s highlighted: new objects now go into it.
+
+2. **Build keeper A** from UV spheres (<Key k="Shift+A" /> › **Mesh › UV Sphere**), one row at a time. Rename each part as you go.
+
+	| Part | Dimensions X, Y, Z | Location X, Y, Z |
+	| --- | --- | --- |
+	| `A_body` | 0.70, 0.55, 0.85 | −1.5, 0, 0.55 |
+	| `A_head` | 0.40, 0.40, 0.40 | −1.5, 0, 1.15 |
+	| `A_hat` | 0.50, 0.50, 0.30 | −1.5, 0, 1.45 |
+	| `A_foot_R` | 0.22, 0.30, 0.14 | −1.65, −0.05, 0.07 |
+	| `A_foot_L` | 0.22, 0.30, 0.14 | −1.35, −0.05, 0.07 |
+	| `A_arm_L` (holds the lantern) | 0.50, 0.15, 0.15 | −1.12, 0, 0.80 |
+	| `A_arm_R` | 0.15, 0.15, 0.45 | −1.88, 0, 0.62 |
+
+3. **Give keeper A a lantern.** In the Outliner, right-click **PROPS › Select Objects**. Press <Key k="Shift+D" />, then right-click to drop the copy where the original is. Press <Key k="M" /> and pick `CHAR_A_round`. Now click just the copy’s base (`SM_lantern_base.001`) in the Outliner and type its Location: `-0.96`, `0`, `0.42`. **You should see:** the whole lantern follow its base into keeper A’s hand. That’s the parenting you set up in Week 1 paying off.
+
+</Steps>
+
+<Checkpoint week={2} part="B" state="Keeper A finished in CHAR_A_round, holding its own copy of the lantern." />
+
+### Part C: Keepers B and C (25 min)
+
+Make `CHAR_B_square` and `CHAR_C_triangle` the same way, click each one before you build into it, and give each keeper a lantern copy.
+
+**Keeper B**, from cubes (<Key k="Shift+A" /> › **Mesh › Cube**):
+
+| Part | Dimensions X, Y, Z | Location X, Y, Z |
+| --- | --- | --- |
+| `B_legs` | 0.50, 0.35, 0.45 | 0, 0, 0.225 |
+| `B_body` | 0.70, 0.45, 0.60 | 0, 0, 0.75 |
+| `B_head` | 0.36, 0.34, 0.32 | 0, 0, 1.21 |
+| `B_hat_brim` | 0.50, 0.42, 0.08 | 0, 0, 1.41 |
+| `B_hat_top` | 0.34, 0.30, 0.15 | 0, 0, 1.525 |
+| `B_arm_L` (holds the lantern) | 0.36, 0.16, 0.16 | 0.52, 0, 0.88 |
+| `B_arm_R` | 0.16, 0.16, 0.50 | −0.45, 0, 0.75 |
+| Lantern base copy | (leave as it is) | 0.66, 0, 0.46 |
+
+**Keeper C**, from cones (<Key k="Shift+A" /> › **Mesh › Cone**). Two parts are rotated: type the Rotation too.
+
+| Part | Dimensions X, Y, Z | Location X, Y, Z | Rotation |
 | --- | --- | --- | --- |
-| A: Round | −1.5 m | UV spheres | Friendly, gentle, a bit clumsy |
-| B: Square | 0 m | Cubes | Sturdy, reliable, stubborn |
-| C: Triangle | 1.5 m | Cones | Mysterious, watchful, a little eerie |
+| `C_cloak` | 0.70, 0.50, 1.20 | 1.5, 0, 0.60 | |
+| `C_head` | 0.30, 0.30, 0.30 | 1.5, 0, 1.30 | X `180` (point down) |
+| `C_hat` | 0.50, 0.50, 0.25 | 1.5, 0, 1.475 | |
+| `C_arm_L` (holds the lantern) | 0.12, 0.12, 0.55 | 1.80, 0, 1.15 | Y `-60` |
+| `C_arm_R` | 0.12, 0.12, 0.45 | 1.28, 0, 0.72 | |
+| Lantern base copy | (leave as it is) | 2.04, 0, 0.64 | |
 
-Put each keeper’s parts in its own collection (<kbd>M</kbd> › New Collection): `keeper_A_round`, `keeper_B_square`, `keeper_C_triangle`.
+Finally, click the **eye** next to **PROPS** in the Outliner to hide the original lantern: it’s your master copy. Save.
 
-<Figure src={keepers} alt="Three blocked-out keepers beside a height stick: round, square and triangle versions, each holding a lantern" caption="The three keepers in front view, next to the 1.6 m height stick." />
+<Figure src={keepers} alt="Blender 5.3 front view of the three keepers next to the height stick, each holding a lantern. Labelled boxes mark the 1.6 m stick, A round, B square and C triangle" caption="All three keepers are exactly 1.6 m tall, measured by the build." />
 
-<Aside type="tip">Exaggerate. A stylised head can be a quarter of the body height. Leave gaps between the arms and body, because gaps make a silhouette readable.</Aside>
+<Aside type="note" title="Count the cost">
+Turn on **Statistics** (Week 1) and select each keeper’s parts. Keeper A’s seven spheres cost **6,720 triangles**: more than our whole character target of 4,000–6,000. Keeper B’s seven cubes cost **84**. These are throwaway shape studies, so it doesn’t matter today, but remember it: default spheres are expensive.
+</Aside>
 
-### Part C: Make the silhouettes
+<Checkpoint week={2} part="C" state="All three keepers in their own collections, each with a lantern copy; the original PROPS hidden." />
+
+### Part D: Make and judge the silhouettes (20 min)
 
 <Steps>
 
-1. Open the **Viewport Shading** drop-down in the viewport header. Set **Lighting** to *Flat*, **Color** to *Custom* (choose black), and **Background** to *Custom* (choose white).
+1. **Silhouette shading.** Open the **Viewport Shading** drop-down (the small arrow at the right end of the viewport header). Set **Lighting** to *Flat*, **Color** to *Custom* and pick black, and **Background** to *Custom* and pick white.
 
-	<Figure src={popover} alt="The Viewport Shading popover with Lighting Flat, Object Colour Custom and Background Custom highlighted" width={460} />
+2. **Clear the clutter.** Click the **Overlays** button (two overlapping circles) to turn the grid and outlines off. Select the height stick and press <Key k="H" /> to hide it (<Key k="Alt+H" /> brings hidden things back).
 
-2. Turn off **Overlays** so the grid disappears. Hide the height stick (<kbd>H</kbd>) if you don’t want it in the picture.
+	<Figure src={silView} alt="Blender 5.3 showing the three keepers as solid black shapes on white. Labelled boxes mark the Overlays button, now off, and the Viewport Shading drop-down" />
 
-3. Press <kbd>Numpad 1</kbd> for front view, then <kbd>Home</kbd> to fit all three keepers.
+3. **Front silhouettes.** Press <Key k="Numpad 1" />, then <Key k="Home" />. Choose **View › Render Viewport Preview**. In the window that opens, choose **Image › Save As** (<Key k="Shift+Alt+S" />) and save `keeper_silhouettes_front_v001.png`. The saved picture has a **light grey** background, not white: the render uses the scene’s World colour. Black on grey reads just as well.
 
-4. Choose **View › Render Viewport Preview**. In the window that opens, choose **Image › Save As** and save `keeper_silhouettes_front_v001.png`.
-
-5. Repeat in side view (<kbd>Numpad 3</kbd>).
+4. **Side silhouettes, one keeper at a time.** From the side, the three keepers stand in a line and hide each other. So: right-click `CHAR_A_round` in the Outliner › **Select Objects**, then press <Key k="Numpad Slash" /> for **Local View**, which shows only what’s selected. Press <Key k="Numpad 3" />, render and save as before, then press <Key k="Numpad Slash" /> again to come back. Repeat for B and C.
 
 </Steps>
 
-<Figure src={sil} alt="Rendered black silhouettes of the three keepers" caption="The result: judge the shapes, not the details." />
+<Figure src={front} alt="Front silhouettes, black on light grey. A is a stack of ovals with one arm held out; B is a block shape with a top hat and a straight arm; C is a tall triangle with a pointed hat and an angled arm. Each holds a lantern clear of its body" caption="Front: all three read as “someone holding a lantern”, because the lantern hangs clear of the body." />
 
-### Part D: Judge them
+<Figure src={side} alt="Side silhouettes, black on light grey. A is a stack of ovals, B a tall block with a hat brim, C a cone with a pointed hat. None shows the arm or the lantern" caption="Side: the arm and the lantern disappear behind the body on all three." />
 
-- **Thumbnail test:** zoom out until each keeper is about 2 cm tall. Can you still tell them apart?
+**Judge them.** Use three tests:
+
+- **Thumbnail test:** zoom out until each keeper is about 2 cm tall on screen. Can you still tell them apart?
 - **Squint test:** which one still says “lighthouse keeper with a lantern”?
-- **Team vote:** each team-mate picks one and gives one reason. Write the winner in your log.
+- **Side test:** what’s left when the lantern hides? Our side views are weak: the keepers become plain columns. Real character artists fix this by pushing the pose (lantern held forward, a lean, a bigger hat brim) so the design reads from the angles the camera will use.
 
-## Challenge: shape your game
+**Our vote:** B’s square hat and head say “steady, reliable keeper”, which suits the story. C’s flared cloak gave the best outline at the bottom. So the Last Light keeper takes **B’s head and hat** and **C’s flared coat**. Combining the best parts of two designs is normal: the vote picks a direction, not a finished design.
+
+## Challenge: pitch your game
 
 <span class="label label-chal">Challenge · assessed project</span>
 
-<Steps>
+Today you turn your chosen idea into a plan a client could sign, and you find your hero’s shape. **Counts towards:** Outcome 1 (the treatment draft and the scope you’ll present at Greenlight) and authentication (log entry 2).
 
-1. **Sketch** your hero, hero prop and location. Rough is fine.
+### <Tier level="core" />
 
-2. **Silhouettes:** build three versions of your hero (circle, square, triangle) and run the same tests. Your team votes.
+- [ ] **Treatment draft:** all seven headings filled in on the template, on one A4 page. Your Structure has times for all five beats.
+- [ ] **Scope Calculator:** the *My project* sheet filled in. The verdict says **FITS**. If it says OVER, cut until it fits, and write in your log what you cut.
+- [ ] **Budget:** the treatment’s Budget line matches the calculator’s total.
+- [ ] **Three hero silhouettes:** circle, square and triangle versions of your hero at their real height, beside a height stick, saved as a front silhouette image (Parts B–D).
+- [ ] **Team vote:** each team-mate picks one and gives one reason. Write the winner and the reasons in your log.
 
-3. **Treatment draft:** all seven headings, on one A4 page, using the template.
+### <Tier level="studio" />
 
-</Steps>
+- [ ] Side silhouettes too, one design at a time in Local View, and a sentence on what the side view taught you.
+- [ ] Your hero holds or wears your **key object**, and it stays readable in the front silhouette.
+- [ ] Your treatment reads as one confident page: no heading longer than four lines, no spelling mistakes.
+
+### <Tier level="stretch" />
+
+- [ ] **Action silhouettes:** pose the winning design two ways by rotating parts (<Key k="R" /> on an arm, a lean on the body). Does it still read when it moves? Keep the stronger pose.
+- [ ] Run your Scope Calculator twice: a **Core** version (the brief’s minimum) and a **Dream** version. Bring both to Greenlight so the client can choose.
+
+## Show-and-tell: silhouette line-up
+
+Put your three front silhouettes on screen, with no names on them. The group answers, in this order:
+
+1. **What kind of person is each one?** (one word each)
+2. **Which one fits the game you pitched in one sentence?**
+3. **What would make the winner even clearer?**
+
+The designer only listens. Write the answers in your log.
+
+## Common problems
+
+| What you see | Why | Fix |
+| --- | --- | --- |
+| A part lands in the wrong collection | Another collection was highlighted when you added it | Select the part, <Key k="M" />, pick the right collection. Click the collection before adding the next part |
+| The lantern copy didn’t move with its base | You typed the location of a bar or the glass, not the base | Click `SM_lantern_base.001` (or `.002`, `.003`) in the Outliner and type the location there |
+| The original lantern shows up inside keeper B | PROPS is still visible at the centre of the grid | Click the eye next to PROPS |
+| Silhouettes show grey shading, not flat black | Lighting is still *Studio*, or Color isn’t *Custom* | Viewport Shading drop-down: Lighting *Flat*, Color *Custom*, black |
+| The grid and orange outlines appear in the image | Overlays are on | Click the Overlays button so it isn’t highlighted |
+| The saved image’s background is grey, not white | Viewport Render uses the World colour, not the viewport background | Nothing to fix: black on grey reads fine |
+| <Key k="Numpad Slash" /> does nothing on a laptop | No numpad | Use the <kbd>/</kbd> key on the main keyboard, which does the same |
+| Scope verdict is OVER | Too many shots or complex assets for the hours | Cut shots first (merge camera moves), then simplify props. Never cut the hero |
 
 ## Before you go
 
-- [ ] Production log entry 2: winning silhouette and concept sketches
-- [ ] This week (about 1 hour): finish your treatment draft, ready for peer review
+- [ ] Production log entry 2 (dated): your three silhouettes, the vote and reasons, your first Scope verdict and what you cut
+- [ ] Save your keeper file with a new version number (`_v002`)
+- [ ] This week (about 1 hour): finish the treatment draft, ready for peer review in Week 3

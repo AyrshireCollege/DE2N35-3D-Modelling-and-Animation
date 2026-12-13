@@ -40,5 +40,30 @@
       "SM_lantern_knob": 120,
       "SM_lantern_roof": 60
     }
+  },
+  "week02": {
+    "CHAR_A_round_height_m": 1.6,
+    "CHAR_A_round_parts": 16,
+    "CHAR_A_round_tris": 7324,
+    "CHAR_B_square_height_m": 1.6,
+    "CHAR_B_square_parts": 16,
+    "CHAR_B_square_tris": 688,
+    "CHAR_C_triangle_height_m": 1.6,
+    "CHAR_C_triangle_parts": 14,
+    "CHAR_C_triangle_tris": 914,
+    "_blender": "5.3.1",
+    "_built": "2026-12-13",
+    "checkpoint_A": {
+      "bytes": 96766,
+      "file": "week02_partA.blend"
+    },
+    "checkpoint_B": {
+      "bytes": 132404,
+      "file": "week02_partB.blend"
+    },
+    "checkpoint_C": {
+      "bytes": 141529,
+      "file": "week02_partC.blend"
+    }
   }
 }
