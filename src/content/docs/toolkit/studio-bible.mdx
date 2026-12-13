@@ -31,7 +31,7 @@ Before you call an asset finished, ask: *would I put this in my portfolio next t
   - props: the middle of the base, on the floor
   - the character: on the floor, between the feet
   - kit pieces: the bottom corner on the grid
-- **Apply transforms before export**: **Object › Apply › All Transforms** (<Key k="Ctrl+A" />). The rotation then reads 0 and the scale reads 1, which is what game engines expect.
+- **Apply transforms before export**: **Object › Apply › All Transforms** (<Key k="Ctrl+A" />) on a one-piece asset. The rotation then reads 0 and the scale reads 1, which is what game engines expect. On an asset made of **parented parts** (like the lantern), use **Rotation & Scale** instead, so each part keeps its own pivot (Week 6).
 
 ## 2. Triangle budgets
 
@@ -109,7 +109,8 @@ SQA doesn’t require it, but studios do: **every asset must export cleanly and 
 
 - **Class standard: Unity 6.** Each asset passes the Unity export check before the Week 12 asset review.
 - **Stretch: Unreal Engine 5** as well.
-- You learn the export settings on your first finished asset in Week 6, and run the check on every asset in Week 12.
+- You learn the export settings on your first finished asset in [Week 6](../../phase-2/week-06/#part-e-candle-clean-up-and-export-25-min) (**File › Export › FBX (.fbx)**: Selected Objects, Mesh only, Apply Scalings › FBX Units Scale, Apply Transform, Smoothing › Face), and run the Unity check on every asset in Week 12.
+- Exports go in `03_Blender/exports/`, named like the object: `SM_lantern.fbx`.
 
 ## 8. Animation craft
 

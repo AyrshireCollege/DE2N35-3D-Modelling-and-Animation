@@ -441,5 +441,406 @@
       0.1,
       1.5
     ]
+  },
+  "week06": {
+    "_blender": "5.3.1",
+    "_built": "2026-12-13",
+    "array_circle_defaults": {
+      "axis": "Z",
+      "count": 3,
+      "radius": 0.0,
+      "segment": "Full"
+    },
+    "array_defaults": {
+      "count": 3,
+      "shape": "Line"
+    },
+    "auto_smooth": {
+      "angle_deg": 30.0,
+      "modifier": "Smooth by Angle",
+      "pinned_last": true,
+      "type": "NODES"
+    },
+    "auto_smooth_twice": {
+      "SM_lantern_bars": 1,
+      "SM_lantern_base": 1,
+      "SM_lantern_candle": 1,
+      "SM_lantern_flame": 1,
+      "SM_lantern_glass": 1,
+      "SM_lantern_handle": 1,
+      "SM_lantern_knob": 1,
+      "SM_lantern_lug": 1,
+      "SM_lantern_roof": 1
+    },
+    "bars_bounds": [
+      [
+        -0.076,
+        -0.076,
+        0.03
+      ],
+      [
+        0.076,
+        0.076,
+        0.19
+      ]
+    ],
+    "bars_stack": [
+      "Array",
+      "Smooth by Angle"
+    ],
+    "bars_tris": 112,
+    "bars_tris_count6": 168,
+    "base_stack": [
+      "Bevel",
+      "Smooth by Angle"
+    ],
+    "base_tris_bevel": 124,
+    "base_tris_bevel_no_limit": 188,
+    "bevel_defaults": {
+      "amount": 0.1,
+      "angle_deg": 30.0,
+      "limit_method": "ANGLE",
+      "segments": 1
+    },
+    "checkpoint_A": {
+      "bytes": 102317,
+      "file": "week06_partA.blend"
+    },
+    "checkpoint_B": {
+      "bytes": 272078,
+      "file": "week06_partB.blend"
+    },
+    "checkpoint_C": {
+      "bytes": 272160,
+      "file": "week06_partC.blend"
+    },
+    "checkpoint_D": {
+      "bytes": 270208,
+      "file": "week06_partD.blend"
+    },
+    "checkpoint_E": {
+      "bytes": 271912,
+      "file": "week06_partE.blend"
+    },
+    "evaluated_problems": {
+      "SM_lantern_bars": [
+        0,
+        0
+      ],
+      "SM_lantern_base": [
+        0,
+        0
+      ],
+      "SM_lantern_candle": [
+        0,
+        0
+      ],
+      "SM_lantern_flame": [
+        0,
+        0
+      ],
+      "SM_lantern_glass": [
+        0,
+        0
+      ],
+      "SM_lantern_handle": [
+        0,
+        0
+      ],
+      "SM_lantern_knob": [
+        0,
+        0
+      ],
+      "SM_lantern_lug": [
+        0,
+        0
+      ],
+      "SM_lantern_roof": [
+        0,
+        0
+      ]
+    },
+    "fbx_bytes": 41948,
+    "fbx_global": {
+      "FrontAxis": 2,
+      "FrontAxisSign": 1,
+      "UnitScaleFactor": 100.0,
+      "UpAxis": 1,
+      "UpAxisSign": 1
+    },
+    "fbx_models": {
+      "SM_lantern_bars": {
+        "Lcl Translation": [
+          0.0,
+          0.11,
+          0.0
+        ]
+      },
+      "SM_lantern_base": {},
+      "SM_lantern_candle": {
+        "Lcl Translation": [
+          0.0,
+          0.06,
+          0.0
+        ]
+      },
+      "SM_lantern_flame": {
+        "Lcl Translation": [
+          0.0,
+          0.107,
+          0.0
+        ]
+      },
+      "SM_lantern_glass": {
+        "Lcl Translation": [
+          0.0,
+          0.11,
+          0.0
+        ]
+      },
+      "SM_lantern_handle": {
+        "Lcl Translation": [
+          0.0,
+          0.275,
+          -0.0
+        ]
+      },
+      "SM_lantern_knob": {
+        "Lcl Translation": [
+          0.0,
+          0.265,
+          0.0
+        ]
+      },
+      "SM_lantern_lug": {
+        "Lcl Translation": [
+          0.0,
+          0.28,
+          -0.0075
+        ]
+      },
+      "SM_lantern_roof": {
+        "Lcl Translation": [
+          0.0,
+          0.22,
+          0.0
+        ]
+      }
+    },
+    "fbx_reimport": {
+      "bounds": [
+        [
+          -0.085,
+          -0.085,
+          -0.0
+        ],
+        [
+          0.085,
+          0.085,
+          0.35
+        ]
+      ],
+      "height_m": 0.35,
+      "importer": "wm.fbx_import",
+      "objects": 9,
+      "tris": 708
+    },
+    "final_bounds": [
+      [
+        -0.085,
+        -0.085,
+        0.0
+      ],
+      [
+        0.085,
+        0.085,
+        0.35
+      ]
+    ],
+    "final_height_m": 0.35,
+    "final_objects": 9,
+    "final_per_part": {
+      "SM_lantern_bars": 112,
+      "SM_lantern_base": 124,
+      "SM_lantern_candle": 28,
+      "SM_lantern_flame": 24,
+      "SM_lantern_glass": 128,
+      "SM_lantern_handle": 96,
+      "SM_lantern_knob": 48,
+      "SM_lantern_lug": 24,
+      "SM_lantern_roof": 124
+    },
+    "final_stacks": {
+      "SM_lantern_bars": [
+        "Array",
+        "Smooth by Angle"
+      ],
+      "SM_lantern_base": [
+        "Bevel",
+        "Smooth by Angle"
+      ],
+      "SM_lantern_candle": [
+        "Smooth by Angle"
+      ],
+      "SM_lantern_flame": [
+        "Smooth by Angle"
+      ],
+      "SM_lantern_glass": [
+        "Solidify",
+        "Smooth by Angle"
+      ],
+      "SM_lantern_handle": [
+        "Smooth by Angle"
+      ],
+      "SM_lantern_knob": [
+        "Smooth by Angle"
+      ],
+      "SM_lantern_lug": [
+        "Mirror",
+        "Smooth by Angle"
+      ],
+      "SM_lantern_roof": [
+        "Solidify",
+        "Smooth by Angle"
+      ]
+    },
+    "final_tris": 708,
+    "flame_scale_before_apply": [
+      1.0,
+      1.0,
+      1.875
+    ],
+    "glass_bounds": [
+      [
+        -0.065,
+        -0.065,
+        0.03
+      ],
+      [
+        0.065,
+        0.065,
+        0.19
+      ]
+    ],
+    "glass_caps_deleted": 2,
+    "glass_evaluated_problems": [
+      0,
+      0
+    ],
+    "glass_open_problems": [
+      32,
+      0
+    ],
+    "glass_tris": 128,
+    "handle_origin": [
+      0.0,
+      0.0,
+      0.275
+    ],
+    "lug_bounds": [
+      [
+        -0.006,
+        -0.009,
+        0.27
+      ],
+      [
+        0.006,
+        0.009,
+        0.29
+      ]
+    ],
+    "merge_removed": 0,
+    "mirror_defaults": {
+      "axis": [
+        true,
+        false,
+        false
+      ],
+      "mirror_object": null
+    },
+    "non_manifold_selected": {
+      "SM_lantern_glass": 32,
+      "SM_lantern_roof": 16
+    },
+    "partA_tris": 668,
+    "partB_tris": 668,
+    "partC_per_part": {
+      "SM_lantern_bars": 112,
+      "SM_lantern_base": 124,
+      "SM_lantern_glass": 128,
+      "SM_lantern_handle": 192,
+      "SM_lantern_knob": 120,
+      "SM_lantern_roof": 124
+    },
+    "partC_tris": 800,
+    "partD_before_per_part": {
+      "SM_lantern_bars": 112,
+      "SM_lantern_base": 124,
+      "SM_lantern_glass": 128,
+      "SM_lantern_handle": 192,
+      "SM_lantern_knob": 120,
+      "SM_lantern_roof": 124
+    },
+    "partD_per_part": {
+      "SM_lantern_bars": 112,
+      "SM_lantern_base": 124,
+      "SM_lantern_glass": 128,
+      "SM_lantern_handle": 96,
+      "SM_lantern_knob": 48,
+      "SM_lantern_lug": 24,
+      "SM_lantern_roof": 124
+    },
+    "partD_tris": 656,
+    "roof_bottom_deleted": 1,
+    "roof_evaluated_problems": [
+      0,
+      0
+    ],
+    "roof_stack": [
+      "Solidify",
+      "Smooth by Angle"
+    ],
+    "roof_tris": 124,
+    "roof_tris_open": 46,
+    "roof_tris_solidify": 124,
+    "roof_try_bevel_above": {
+      "stack": [
+        "Bevel",
+        "Solidify",
+        "Smooth by Angle"
+      ],
+      "tris": 188
+    },
+    "roof_try_bevel_below": {
+      "stack": [
+        "Solidify",
+        "Bevel",
+        "Smooth by Angle"
+      ],
+      "tris": 252
+    },
+    "rotations_before_apply": {
+      "SM_lantern_handle": [
+        90.0,
+        -0.0,
+        0.0
+      ]
+    },
+    "solidify_defaults": {
+      "offset": -1.0,
+      "thickness": 0.01
+    },
+    "start_per_part": {
+      "SM_lantern_bar_01": 28,
+      "SM_lantern_bar_02": 28,
+      "SM_lantern_bar_03": 28,
+      "SM_lantern_bar_04": 28,
+      "SM_lantern_base": 60,
+      "SM_lantern_glass": 60,
+      "SM_lantern_handle": 192,
+      "SM_lantern_knob": 120,
+      "SM_lantern_roof": 60
+    },
+    "start_tris": 604
   }
 }

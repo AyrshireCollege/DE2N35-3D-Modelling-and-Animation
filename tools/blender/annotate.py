@@ -94,6 +94,35 @@ WEEKS = {
             ((62, 784, 224, 808), "Extrude Region and Move", (240, 790)),
         ]),
     },
+    "week06": {
+        "w06_bevel": ("w06_bevel", None, [
+            ((60, 132, 186, 216), "Triangles: this object / whole scene", (200, 196)),
+            ((1352, 254, 1590, 276), "Add Modifier", (1180, 238)),
+            ((1360, 364, 1562, 410), "Amount 4 mm, Segments 1", (1080, 318)),
+            ((1360, 426, 1562, 468), "Limit Method: Angle 30°", (1090, 478)),
+            ((1354, 554, 1590, 578), "Smooth by Angle, pinned last", (1040, 594)),
+        ]),
+        "w06_array": ("w06_array", None, [
+            ((60, 132, 186, 216), "112 triangles: four bars, one object", (200, 196)),
+            ((1360, 322, 1545, 344), "Shape: Circle", (1180, 300)),
+            ((1360, 372, 1545, 394), "Count 4", (1240, 372)),
+            ((1360, 447, 1545, 469), "Radius 0.07 m", (1180, 490)),
+        ]),
+        "w06_solidify": ("w06_solidify", None, [
+            ((60, 132, 186, 216), "800 triangles: top of the aim", (200, 196)),
+            ((1360, 342, 1562, 390), "Thickness 4 mm, Offset −1", (1070, 300)),
+            ((1360, 418, 1562, 438), "Rim: Fill closes the edge", (1070, 440)),
+        ]),
+        "w06_mirror": ("w06_mirror", None, [
+            ((612, 408, 700, 522), "One lug: Mirror makes the other", (720, 560)),
+            ((1360, 317, 1562, 338), "Axis: Y only", (1200, 290)),
+            ((1360, 391, 1562, 413), "Mirror Object: the base", (1100, 424)),
+        ]),
+        "w06_stats": ("w06_stats", None, [
+            ((60, 132, 186, 216), "708 triangles: inside the 300–800 aim", (200, 196)),
+            ((1320, 94, 1596, 114), "Every part parented to SM_lantern_base", (900, 128)),
+        ]),
+    },
     "week04": {
         "w04_render": ("w04_render", None, [
             ((1356, 248, 1594, 278), "Render Engine: EEVEE", (1020, 300)),
